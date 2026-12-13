@@ -1,0 +1,101 @@
+.grid-motion {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  user-select: none;
+  contain: layout style paint;
+}
+
+.grid-motion__stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.grid-motion__plane {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform-style: preserve-3d;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.grid-motion__row {
+  position: absolute;
+  left: 0;
+  display: flex;
+  align-items: center;
+  will-change: transform;
+}
+
+.grid-motion__tile {
+  position: relative;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--grid-tile, #161968);
+  color: var(--grid-text, #f2e7e1);
+  opacity: calc(1 - var(--grid-dim, 0.35) * (1 - var(--spot, 0)));
+  transform: scale(calc(1 + var(--spot, 0) * 0.045));
+  transition: background-color 0.25s ease, color 0.25s ease;
+  will-change: transform, opacity;
+}
+
+.grid-motion__tile--rounded {
+  border-radius: var(--grid-radius, 14px);
+  border: 1px solid var(--grid-border, rgba(255, 255, 255, 0.08));
+  overflow: hidden;
+}
+
+.grid-motion__tile--m3 {
+  background-color: transparent;
+  overflow: visible;
+}
+
+.grid-motion__m3-surface {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--tile-fill, var(--grid-tile, #161968));
+  color: var(--tile-ink, var(--grid-text, #f2e7e1));
+  transform: scale(1.13);
+  transform-origin: center center;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.grid-motion__m3-outline {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: scale(1.13);
+  transform-origin: center center;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.grid-motion__tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+
+.grid-motion__tile--grayscale {
+  filter: grayscale(calc(1 - var(--spot, 0)));
+}
+
+.grid-motion__text {
+  padding: 0.75rem;
+  text-align: center;
+  font-weight: 800;
+  line-height: 1.2;
+}

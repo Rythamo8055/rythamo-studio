@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="valGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2563EB" />
+      <stop offset="100%" stop-color="#6D28D9" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="#F8FAFC" />
+  <rect x="14" y="14" width="484" height="484" rx="84" fill="none" stroke="#CBD5E1" stroke-width="4" />
+  <text x="256" y="268" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="94" font-weight="900" letter-spacing="-0.03em">
+    <tspan fill="url(#valGrad)">VALOR</tspan><tspan fill="#111827">IX</tspan>
+  </text>
+  <text x="256" y="330" text-anchor="middle" fill="#475569" font-family="ui-monospace, SFMono-Regular, monospace" font-size="22" font-weight="700" letter-spacing="0.18em">24H HACKATHON</text>
+</svg>

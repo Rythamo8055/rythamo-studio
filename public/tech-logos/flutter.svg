@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <rect width="256" height="256" fill="#F7F2EE" />
+  <rect x="8" y="8" width="240" height="240" rx="28" fill="none" stroke="rgba(35,41,168,0.14)" stroke-width="2" />
+  <g transform="translate(72, 44) scale(4.6667)">
+    <path d="M14.314 0L2.3 12 6 15.7 21.684.013h-7.357zm.014 11.072L7.857 17.53l6.47 6.47H21.7l-6.46-6.468 6.46-6.46h-7.37z" fill="#02569B" />
+  </g>
+  <text x="128" y="210" text-anchor="middle" fill="#161968" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="22" font-weight="800" letter-spacing="0.03em">Flutter</text>
+</svg>
