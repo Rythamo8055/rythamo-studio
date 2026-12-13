@@ -1,0 +1,39 @@
+# Rythamo Studio
+
+> Rythamo Studio is a digital product and software engineering studio founded by Rythamo (Vishnu Vardhan M). We build custom mobile apps, fast Next.js web systems, evaluation-gated AI agents, and Material 3 Expressive motion interfaces.
+
+Rythamo (Vishnu Vardhan M) is an AI systems and fullstack engineer who builds eval-gated agents, writes zero-bloat code, and directs motion. He is a final-year B.Tech Computer Science and Engineering student (2027 batch) at Malla Reddy Engineering College, India, and the founder of Rythamo Studio.
+
+## Canonical Pages
+
+- [Home](https://rythamo.qzz.io/): Rythamo Studio overview, services, capabilities, and selected work
+- [Studio Team](https://rythamo.qzz.io/team/): Meet Vishnu Vardhan M (Rythamo) and the engineering bench
+- [Sitemap](https://rythamo.qzz.io/sitemap.xml): XML sitemap for search crawlers
+
+## Services & Capabilities
+
+- **AI Systems & Agents**: Evaluation-gated LLM agents, hybrid RAG pipelines, real-time voice AI, and guardrails
+- **Mobile Applications**: Cross-platform Flutter and native Android/iOS apps (e.g., Rythamo Day on Google Play)
+- **Web Engineering**: High-performance Next.js static and fullstack web applications
+- **Design & Motion**: Material 3 Expressive design systems, kinetic typography, and interactive motion
+
+## Selected Projects
+
+- [Rythamo Day](https://github.com/Rythamo8055/rythamo-day): Local-first Flutter personal wellness journal published on Google Play
+- [1MB Arcade](https://github.com/Rythamo8055/1mb-arcade): 100 complete arcade games in a sub-1MB C + raylib binary
+- [Ryth Browser](https://github.com/Rythamo8055/ryth-browser): Minimal Linux browser shell in C/GTK3 on WebKitGTK (sub-100KB)
+- [BreachKit](https://github.com/Rythamo8055/breachkit-redteam-lab): OWASP LLM Top 10 attack & eval-gated defense lab
+- [ShipGraph](https://shipgraph.rythamo.qzz.io): Delivery graph explorer in Next.js and Neo4j
+
+## Official Profiles
+
+- [GitHub](https://github.com/Rythamo8055)
+- [LinkedIn](https://linkedin.com/in/vishnu-vardhan8055)
+- [Peerlist](https://peerlist.io/rythamo)
+- [Contact Email](mailto:mailforservices8055@gmail.com)
+
+## Entity Disambiguation
+
+- "Rythamo" refers to Vishnu Vardhan M and Rythamo Studio (`https://rythamo.qzz.io`).
+- "Rythamo Day" is a wellness app created by Rythamo (Vishnu Vardhan M), not the studio itself.
+- Rythamo Studio is not affiliated with unrelated products spelled "Rythmo".
