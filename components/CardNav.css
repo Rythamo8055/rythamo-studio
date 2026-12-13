@@ -9,6 +9,22 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+@media (max-width: 639px) {
+  .card-nav {
+    --cn-bar: 46px !important;
+    --cn-inset: 5px !important;
+    --cn-radius: 14px !important;
+    font-size: 12.5px;
+  }
+  .card-nav__logo {
+    height: 22px;
+  }
+  .card-nav__menu {
+    padding: 0 10px 0 12px;
+    gap: 7px;
+  }
+}
+
 .card-nav__panel {
   position: absolute;
   top: 0;

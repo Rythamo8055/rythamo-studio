@@ -92,9 +92,9 @@ export default function HeroDiagonalMatrix({ paused = false }: HeroDiagonalMatri
       aria-hidden="true"
       style={{
         maskImage:
-          'radial-gradient(ellipse 84% 78% at 50% 48%, rgba(0,0,0,0.42) 0%, rgba(0,0,0,0.92) 72%, rgba(0,0,0,0.28) 100%)',
+          'radial-gradient(ellipse 88% 82% at 50% 48%, rgba(0,0,0,0.48) 0%, rgba(0,0,0,0.96) 66%, rgba(0,0,0,0.52) 100%)',
         WebkitMaskImage:
-          'radial-gradient(ellipse 84% 78% at 50% 48%, rgba(0,0,0,0.42) 0%, rgba(0,0,0,0.92) 72%, rgba(0,0,0,0.28) 100%)',
+          'radial-gradient(ellipse 88% 82% at 50% 48%, rgba(0,0,0,0.48) 0%, rgba(0,0,0,0.96) 66%, rgba(0,0,0,0.52) 100%)',
       }}
     >
       <div
@@ -117,17 +117,27 @@ export default function HeroDiagonalMatrix({ paused = false }: HeroDiagonalMatri
               >
                 {[0, 1].map((dup) => (
                   <div key={dup} className="hero-diag-strip">
-                    {ordered.map((item, idx) => (
-                      <div
-                        key={`${dup}-${idx}`}
-                        className="hero-diag-cell"
-                        style={{
-                          opacity: (idx + row.id) % 5 === 0 ? 0.095 : 0.055,
-                        }}
-                      >
-                        <MatrixGlyph item={item} accent={(idx + row.id) % 4 === 0} />
-                      </div>
-                    ))}
+                    {ordered.map((item, idx) => {
+                      const isAccent = (idx + row.id) % 4 === 0;
+                      const isBright = (idx + row.id) % 5 === 0;
+                      return (
+                        <div
+                          key={`${dup}-${idx}`}
+                          className="hero-diag-cell"
+                          style={{
+                            opacity: isBright ? 0.3 : 0.2,
+                            backgroundColor: isAccent
+                              ? 'rgba(255, 155, 41, 0.14)'
+                              : 'rgba(242, 231, 225, 0.08)',
+                            borderColor: isAccent
+                              ? 'rgba(255, 155, 41, 0.5)'
+                              : 'rgba(242, 231, 225, 0.32)',
+                          }}
+                        >
+                          <MatrixGlyph item={item} accent={isAccent} />
+                        </div>
+                      );
+                    })}
                   </div>
                 ))}
               </div>

@@ -25,7 +25,7 @@ export const TEAM_PUZZLE_MAKERS: PuzzleMaker[] = [
     name: 'Vishnu Vardhan M',
     role: 'Founder · Architect',
     stack: 'Mobile · AI · Next.js',
-    bio: 'Google Play solo publisher (Rythamo Day), HealthMetro SWE intern, 7 merged PRs in sktime, 10+ shipped client products.',
+    bio: 'Google Play publisher (Rythamo Day, NewsGram), HealthMetro SWE experience, and end-to-end client mobile & web launches.',
     shape: 'Flower',
     tileBg: '#FF9B29',
     tileInk: '#161968',

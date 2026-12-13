@@ -34,6 +34,7 @@ export default function Navbar({
         bgColor: '#2329A8',
         textColor: '#F2E7E1',
         links: [
+          { label: 'Tech & Ecosystem', href: '/#stack', slideIdx: 1 },
           { label: 'Why Rythamo', href: '/#story', slideIdx: 2 },
           { label: 'Capabilities', href: '/#services', slideIdx: 3 },
           { label: 'Selected Work', href: '/#work', slideIdx: 5 },
@@ -97,7 +98,7 @@ export default function Navbar({
   };
 
   return (
-    <header className="fixed top-3.5 inset-x-0 z-[90] px-3 sm:px-6 lg:px-8">
+    <header className="fixed top-2 inset-x-0 z-[90] px-2.5 sm:top-3.5 sm:px-6 lg:px-8">
       <CardNav
         logo={logoElement}
         logoAlt="Rythamo Studio Home"

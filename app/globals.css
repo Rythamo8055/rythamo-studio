@@ -46,15 +46,23 @@ html {
   background-color: #2329A8;
   color: #F2E7E1;
   font-family: var(--font-sans);
+  overflow-x: clip;
+  scrollbar-width: none;
 }
 
 body {
   background-color: #2329A8;
   color: #F2E7E1;
   font-family: var(--font-sans);
-  overflow-x: hidden;
+  overflow-x: clip;
+  scrollbar-width: none;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
 }
 
 /* Tactile hover & press states */
@@ -179,33 +187,19 @@ body {
   }
 }
 
-@keyframes mascotFaceBlink {
-  0%, 72%, 100% {
-    transform: scaleY(1) translateY(0px);
-  }
-  76% {
-    transform: scaleY(0.16) translateY(2px);
-  }
-  80% {
-    transform: scaleY(1) translateY(-1px);
-  }
-  84% {
-    transform: scaleY(0.18) translateY(2px);
-  }
-  88% {
-    transform: scaleY(1) translateY(0px);
-  }
-}
-
 .mascot-alive-float {
-  animation: mascotAliveFloat 3.1s cubic-bezier(0.37, 0, 0.63, 1) infinite;
-  will-change: transform;
+  animation: mascotAliveFloat 3.4s cubic-bezier(0.37, 0, 0.63, 1) infinite;
 }
 
 .mascot-face-alive {
   transform-box: fill-box;
   transform-origin: center center;
-  animation: mascotFaceBlink 4.2s ease-in-out infinite;
+}
+
+/* Crisp SVG rendering for Razor-Sharp vector mascot & brand glyphs */
+[data-mascot-morph-rotate],
+[data-mascot-morph-face] {
+  shape-rendering: geometricPrecision;
 }
 
 /* Subtle diagonal matrix conveyor on Slide 0 Hero */
@@ -282,18 +276,26 @@ body {
   outline-offset: 3px;
 }
 
-::-webkit-scrollbar {
-  width: 8px;
-}
-::-webkit-scrollbar-track {
-  background: #161968;
-}
-::-webkit-scrollbar-thumb {
-  background: rgba(242, 231, 225, 0.35);
-  border-radius: 999px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #FF9B29;
+@media (pointer: fine) and (min-width: 1024px) {
+  html,
+  body {
+    scrollbar-width: thin;
+  }
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    display: block;
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #161968;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(242, 231, 225, 0.35);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #FF9B29;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

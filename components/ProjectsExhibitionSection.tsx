@@ -3,14 +3,17 @@
 import React, { useState } from 'react';
 import PushpaMascot from '@/components/PushpaMascot';
 import type { MascotStyleVariant } from '@/lib/mascotTypes';
-import { FolderGit2, Smartphone, Globe, Sparkles } from 'lucide-react';
+import { ExternalLink, Globe, Smartphone, Sparkles } from 'lucide-react';
 
 interface ProjectSlot {
   id: string;
   slot: string;
-  category: 'mobile' | 'web' | 'opensource';
+  category: 'mobile' | 'web';
   title: string;
   badge: string;
+  logo: string;
+  screenshots?: string[];
+  url: string;
   summary: string;
   stack: string;
   frameAccent: string;
@@ -23,43 +26,66 @@ const PROJECT_SLOTS: ProjectSlot[] = [
     category: 'mobile',
     title: 'Rythamo Day',
     badge: 'Published Android App',
+    logo: '/projects/rythamo-day-logo.png',
+    screenshots: ['/projects/rythamo-day-shot-1.png', '/projects/rythamo-day-shot-2.png'],
+    url: 'https://play.google.com/store/apps/details?id=com.rythamo.journal.journal_app',
     summary:
-      'Solo-engineered local-first Flutter journal with curated themes, daily prompts, mood tracking, and calm offline speed.',
-    stack: 'Flutter · Dart · Local Persistence · Google Play Console',
+      'Personal wellness journal with mood tracking, daily prompts, and streaks — engineered and published on Google Play.',
+    stack: 'Flutter · Dart · Offline Persistence · Google Play',
     frameAccent: '#FF9B29',
   },
   {
-    id: 'edtech-client',
-    slot: 'CASE 02 · CLIENT PRODUCT',
+    id: 'newsgram',
+    slot: 'CASE 02 · GOOGLE PLAY LIVE',
     category: 'mobile',
-    title: 'Custom EdTech Mobile Platform',
-    badge: 'Client Launch',
+    title: 'NewsGram · Ramannapalli',
+    badge: 'Community App',
+    logo: '/projects/newsgram-logo.png',
+    url: 'https://play.google.com/store/apps/details?id=cc.rythamo.newsgram',
     summary:
-      'Structured mobile video learning and student workflow application built end-to-end for a private coaching client.',
-    stack: 'Mobile UI · Video Streaming · Student Progress Workflows',
+      'Village and community updates Android application delivering local news and announcements directly to residents.',
+    stack: 'Android · Realtime Updates · Google Play',
     frameAccent: '#2329A8',
   },
   {
-    id: 'sktime-oss',
-    slot: 'CASE 03 · OPEN SOURCE',
-    category: 'opensource',
-    title: 'sktime Upstream Engineering',
-    badge: '7 Merged PRs · 7.8k+ ★',
+    id: 'zyro',
+    slot: 'CASE 03 · TEAM RELEASE',
+    category: 'mobile',
+    title: 'Zyro',
+    badge: 'Studio Team App',
+    logo: '/projects/zyro-logo.png',
+    url: 'https://play.google.com/store/apps/details?id=com.pavanabharath.zyro',
     summary:
-      'Production Python time-series machine learning pull requests reviewed and merged upstream with clean test coverage.',
-    stack: 'Python · Time-Series ML · Open Source Collaboration',
+      'Offline-first habit tracker and task manager engineered by our studio team and published on Google Play.',
+    stack: 'Android · Offline-First · Habit & Task Workflows',
     frameAccent: '#FF9B29',
   },
   {
-    id: 'next-showcase',
-    slot: 'SLOT 04 · CURATING NEXT LAUNCHES',
+    id: 'healthmetro',
+    slot: 'CASE 04 · HEALTHTECH',
     category: 'web',
-    title: 'Upcoming Studio Case Studies',
-    badge: 'Visual Frames Ready',
+    title: 'Health Metro',
+    badge: 'Live Web Platform',
+    logo: '/projects/healthmetro-logo.png',
+    url: 'https://healthmetro.in',
     summary:
-      'Dedicated angled exhibition slots reserved for live client websites, mobile case studies, and interactive M3 showcases as you share screenshots.',
-    stack: 'Next.js · GSAP ScrollTrigger · Material 3 Expressive',
+      'Healthcare digital connectivity linking 330+ cities for medical coordination, emergency records, and care workflows.',
+    stack: 'Web Platform · Healthcare Infrastructure · Live',
     frameAccent: '#2329A8',
+  },
+  {
+    id: 'valorix',
+    slot: 'CASE 05 · HACKATHON WEB',
+    category: 'web',
+    title: 'VALORIX Hackathon',
+    badge: '24H National Event',
+    logo: '/projects/valorix-logo.svg',
+    screenshots: ['/projects/valorix-shot.png'],
+    url: 'https://hackvalorix.vercel.app',
+    summary:
+      'National-level 24-hour hackathon website featuring live schedule, countdown, prize showcase, and team registration.',
+    stack: 'Next.js · Interactive Event UI · Production Web',
+    frameAccent: '#FF9B29',
   },
 ];
 
@@ -70,7 +96,7 @@ interface ProjectsExhibitionSectionProps {
 export default function ProjectsExhibitionSection({
   mascotStyle,
 }: ProjectsExhibitionSectionProps) {
-  const [filter, setFilter] = useState<'all' | 'mobile' | 'web' | 'opensource'>('all');
+  const [filter, setFilter] = useState<'all' | 'mobile' | 'web'>('all');
 
   const items =
     filter === 'all'
@@ -101,16 +127,15 @@ export default function ProjectsExhibitionSection({
             {(
               [
                 { id: 'all', label: 'All Work' },
-                { id: 'mobile', label: 'Mobile Apps' },
-                { id: 'opensource', label: 'Open Source' },
-                { id: 'web', label: 'Web & Slots' },
+                { id: 'mobile', label: 'Android & Play' },
+                { id: 'web', label: 'Web Platforms' },
               ] as const
             ).map((tab) => (
               <button
                 key={tab.id}
                 type="button"
                 onClick={() => setFilter(tab.id)}
-                className={`min-h-[44px] px-4 py-2 rounded-full font-mono text-xs font-bold uppercase tracking-wider cursor-pointer transition-colors ${
+                className={`min-h-[44px] px-4 py-2 rounded-[10px] font-mono text-xs font-bold uppercase tracking-wider cursor-pointer transition-colors ${
                   filter === tab.id
                     ? 'bg-[#2329A8] text-[#F2E7E1]'
                     : 'bg-[#F2E7E1] text-[#2329A8] hover:bg-[#FF9B29]'
@@ -130,17 +155,12 @@ export default function ProjectsExhibitionSection({
                 ? 'hover:-rotate-[0.6deg]'
                 : 'hover:rotate-[0.6deg]';
             const darkCard = idx % 2 === 1;
-            const Icon =
-              proj.category === 'mobile'
-                ? Smartphone
-                : proj.category === 'opensource'
-                  ? FolderGit2
-                  : Globe;
+            const Icon = proj.category === 'mobile' ? Smartphone : Globe;
 
             return (
               <article
                 key={proj.id}
-                className={`ry-interactive group rounded-[2.2rem] p-7 sm:p-9 border-2 flex flex-col justify-between gap-6 ${tiltClass} ${
+                className={`ry-interactive group rounded-[2rem] p-7 sm:p-9 border-2 flex flex-col justify-between gap-6 ${tiltClass} ${
                   darkCard
                     ? 'bg-[#2329A8] text-[#F2E7E1] border-[#2329A8]'
                     : 'bg-[#F2E7E1] text-[#2329A8] border-[#2329A8]'
@@ -156,7 +176,7 @@ export default function ProjectsExhibitionSection({
                       {proj.slot}
                     </span>
                     <span
-                      className={`font-mono text-xs font-bold px-3.5 py-1 rounded-full ${
+                      className={`font-mono text-xs font-bold px-3.5 py-1 rounded-[8px] ${
                         darkCard
                           ? 'bg-[#FF9B29] text-[#2329A8]'
                           : 'bg-[#2329A8] text-[#F2E7E1]'
@@ -166,45 +186,59 @@ export default function ProjectsExhibitionSection({
                     </span>
                   </div>
 
-                  {/* Mock Exhibition Preview Strip inside Card */}
+                  {/* Brand Logo + Exhibition Strip inside Card */}
                   <div
-                    className={`mt-6 rounded-3xl p-5 border flex items-center justify-between gap-4 ${
+                    className={`mt-6 rounded-2xl p-5 border flex items-center justify-between gap-4 ${
                       darkCard
                         ? 'bg-[#161968] border-[#F2E7E1]/20'
                         : 'bg-white border-[#2329A8]/18'
                     }`}
                   >
-                    <div className="flex items-center gap-3.5">
-                      <div
-                        className={`w-12 h-12 rounded-2xl flex items-center justify-center ${
-                          darkCard
-                            ? 'bg-[#2329A8] text-[#FF9B29]'
-                            : 'bg-[#F2E7E1] text-[#2329A8]'
-                        }`}
-                      >
-                        <Icon className="w-6 h-6" />
+                    <div className="flex items-center gap-3.5 min-w-0">
+                      <div className="w-12 h-12 rounded-xl bg-white border border-[#2329A8]/15 p-1 flex items-center justify-center flex-shrink-0">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={proj.logo}
+                          alt={`${proj.title} logo`}
+                          className="w-full h-full object-contain"
+                        />
                       </div>
-                      <div>
-                        <h3 className="text-2xl font-extrabold leading-tight">
-                          {proj.title}
+                      <div className="min-w-0">
+                        <h3 className="text-2xl font-extrabold leading-tight truncate flex items-center gap-2">
+                          <Icon className="w-4 h-4 flex-shrink-0 opacity-70" />
+                          <span className="truncate">{proj.title}</span>
                         </h3>
-                        <div className="font-mono text-[11px] opacity-75 mt-0.5">
+                        <div className="font-mono text-[11px] opacity-75 mt-0.5 truncate">
                           {proj.stack}
                         </div>
                       </div>
                     </div>
 
-                    {idx === 3 && (
+                    {idx === 4 && (
                       <PushpaMascot
                         styleVariant={mascotStyle}
-                        expression="surprised"
+                        expression="happy"
                         hoverExpression="delight"
                         surface={darkCard ? 'indigo' : 'khadi'}
-                        size={56}
-                        label="Pushpa-CLI reserving upcoming portfolio slot"
+                        size={52}
+                        label="Pushpa-CLI mascot badge"
                       />
                     )}
                   </div>
+
+                  {proj.screenshots && proj.screenshots.length > 0 && (
+                    <div className="mt-4 flex items-center gap-3 overflow-x-auto pb-1">
+                      {proj.screenshots.map((shot, sIdx) => (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          key={shot}
+                          src={shot}
+                          alt={`${proj.title} screenshot ${sIdx + 1}`}
+                          className="h-28 w-auto rounded-xl border border-[#2329A8]/20 bg-[#111633] object-cover"
+                        />
+                      ))}
+                    </div>
+                  )}
 
                   <p
                     className={`text-sm sm:text-base leading-relaxed mt-5 ${
@@ -222,13 +256,16 @@ export default function ProjectsExhibitionSection({
                 >
                   <span className="inline-flex items-center gap-2">
                     <Sparkles className="w-3.5 h-3.5 text-[#FF9B29]" />
-                    Built in rhythm with users
+                    Live Studio Release
                   </span>
                   <a
-                    href="#contact-cta"
-                    className="underline decoration-[#FF9B29] decoration-2 underline-offset-4 hover:text-[#FF9B29]"
+                    href={proj.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 underline decoration-[#FF9B29] decoration-2 underline-offset-4 hover:text-[#FF9B29]"
                   >
-                    Request similar build &rarr;
+                    <span>Visit Launch</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
                   </a>
                 </div>
               </article>

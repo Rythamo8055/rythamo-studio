@@ -180,17 +180,20 @@
 .flowing-menu__image {
   display: block;
   flex-shrink: 0;
-  height: calc(56cqh * var(--flowing-menu-band, 1));
-  aspect-ratio: 2.2 / 1;
+  height: calc(58cqh * var(--flowing-menu-band, 1));
+  aspect-ratio: 1.35 / 1;
   margin: 0 calc(3.5cqh * var(--flowing-menu-band, 1));
   border-radius: 999px;
+  background-color: #ffffff;
   background-position: center;
-  background-size: cover;
+  background-repeat: no-repeat;
+  background-size: contain;
+  box-shadow: inset 0 0 0 2px #ffffff;
 }
 
 .flowing-menu[data-shape='rounded'] .flowing-menu__image {
-  aspect-ratio: 3 / 2;
-  border-radius: calc(10cqh * var(--flowing-menu-band, 1));
+  aspect-ratio: 1.25 / 1;
+  border-radius: calc(12cqh * var(--flowing-menu-band, 1));
 }
 
 .flowing-menu[data-shape='circle'] .flowing-menu__image {

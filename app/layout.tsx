@@ -46,7 +46,24 @@ export const metadata: Metadata = {
       "Accessible software, mobile apps, and modern web systems built to help businesses serve customers smoothly.",
     url: "https://rythamo.qzz.io",
     siteName: "Rythamo Studio",
+    locale: "en_US",
     type: "website",
+    images: [
+      {
+        url: "https://rythamo.qzz.io/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Rythamo Studio — Digital Product & Software Agency",
+        type: "image/png",
+      },
+      {
+        url: "https://rythamo.qzz.io/icon-512.png",
+        width: 512,
+        height: 512,
+        alt: "Rythamo Studio Logo",
+        type: "image/png",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
@@ -54,12 +71,19 @@ export const metadata: Metadata = {
     description:
       "Digital product & software engineering studio building mobile apps, fast websites, and Material 3 motion systems.",
     creator: "@Rythamo8055",
+    images: ["https://rythamo.qzz.io/og-image.png"],
   },
   other: {
     "google-site-verification": "zOOj--hb4C2SawK-7BPeqrCavYMLjEHaIXc7wpvULZ8",
   },
   icons: {
-    icon: "/logo.svg",
+    icon: [
+      { url: "/logo.svg", type: "image/svg+xml" },
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    shortcut: "/favicon.ico",
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
   robots: {
     index: true,
@@ -76,11 +100,19 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "WebSite",
+        "@id": "https://rythamo.qzz.io/#website",
+        name: "Rythamo Studio",
+        url: "https://rythamo.qzz.io",
+        publisher: { "@id": "https://rythamo.qzz.io/#studio" },
+      },
+      {
         "@type": "ProfessionalService",
         "@id": "https://rythamo.qzz.io/#studio",
         name: "Rythamo Studio",
         url: "https://rythamo.qzz.io",
-        logo: "https://rythamo.qzz.io/logo.svg",
+        logo: "https://rythamo.qzz.io/icon-512.png",
+        image: "https://rythamo.qzz.io/og-image.png",
         email: "mailforservices8055@gmail.com",
         description:
           "Software & app engineering studio building custom mobile applications, fast websites, and Material 3 UI systems to digitize businesses in rhythm with their customers.",

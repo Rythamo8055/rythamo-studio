@@ -11,6 +11,7 @@ import { useGSAP } from '@gsap/react';
 import Preloader from '@/components/Preloader';
 import Navbar from '@/components/Navbar';
 import BrandLockupHero from '@/components/BrandLockupHero';
+import DomeGallery from '@/components/DomeGallery';
 import HeroDiagonalMatrix from '@/components/HeroDiagonalMatrix';
 import PushpaMascot from '@/components/PushpaMascot';
 import {
@@ -21,6 +22,7 @@ import {
 } from '@/components/SlideSections';
 import ClosingSlideContent from '@/components/ClosingSlideContent';
 import { buildMorphingMascotState } from '@/lib/m3MorphShapes';
+import { TECH_LOGO_TILES } from '@/lib/techLogos';
 import {
   MASCOT_STYLE_OPTIONS,
   type MascotExpression,
@@ -44,49 +46,12 @@ const SLIDE_META: {
   expression: MascotExpression;
 }[] = [
   { id: 'top', label: 'Hero', surface: 'indigo', expression: 'happy' },
-  { id: 'contents', label: 'Contents', surface: 'indigo', expression: 'happy' },
+  { id: 'stack', label: 'Tech Stack', surface: 'indigo', expression: 'happy' },
   { id: 'story', label: 'Origin Story', surface: 'indigo', expression: 'delight' },
   { id: 'services', label: 'Services', surface: 'indigo', expression: 'excited' },
   { id: 'team', label: 'Studio Team', surface: 'indigo', expression: 'happy' },
   { id: 'work', label: 'Work Showcase', surface: 'indigo', expression: 'excited' },
   { id: 'contact-cta', label: 'Contact', surface: 'indigo', expression: 'wink' },
-];
-
-const CHAPTERS: {
-  num: string;
-  label: string;
-  sub: string;
-  slideIdx: number;
-  exp: MascotExpression;
-}[] = [
-  {
-    num: '01.',
-    label: 'WHY RYTHAMO',
-    sub: 'Digitizing Indian businesses with coherent rhythm',
-    slideIdx: 2,
-    exp: 'delight',
-  },
-  {
-    num: '02.',
-    label: 'SERVICES',
-    sub: 'Mobile apps, Next.js sites, M3 motion & applied AI',
-    slideIdx: 3,
-    exp: 'wink',
-  },
-  {
-    num: '03.',
-    label: 'THE TEAM',
-    sub: 'Founding builders & specialist collaborator collective',
-    slideIdx: 4,
-    exp: 'happy',
-  },
-  {
-    num: '04.',
-    label: 'SELECTED WORK',
-    sub: 'Google Play releases, EdTech delivery & showcase slots',
-    slideIdx: 5,
-    exp: 'excited',
-  },
 ];
 
 const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
@@ -111,7 +76,6 @@ export default function RythamoSlideStoryPage() {
   const [isNearTeam, setIsNearTeam] = useState(false);
   const [isNearWork, setIsNearWork] = useState(false);
   const [isNearClose, setIsNearClose] = useState(false);
-  const [tocHoverExp, setTocHoverExp] = useState<MascotExpression | null>(null);
   const [workTrickNonce, setWorkTrickNonce] = useState(0);
   const isReduced = useSyncExternalStore(
     subscribeReducedMotion,
@@ -295,7 +259,7 @@ export default function RythamoSlideStoryPage() {
         const scaleXYForSlide = (idx: number): { sx: number; sy: number } => {
           if (idx === 0) return { sx: 0.28, sy: 0.28 };
           if (idx === 1) {
-            const s1 = isMobile ? 3.35 : 2.75;
+            const s1 = isMobile ? 1.15 : 1.35;
             return { sx: s1, sy: s1 };
           }
           if (idx === 2) {
@@ -610,8 +574,7 @@ export default function RythamoSlideStoryPage() {
   }, [jumpToSlide]);
 
   const meta = SLIDE_META[activeSlide] ?? SLIDE_META[0];
-  const mascotExp: MascotExpression =
-    activeSlide === 1 && tocHoverExp ? tocHoverExp : meta.expression;
+  const mascotExp: MascotExpression = meta.expression;
 
   const slideBaseCls = isReduced
     ? 'relative min-h-dvh w-full flex items-center justify-center'
@@ -758,90 +721,83 @@ export default function RythamoSlideStoryPage() {
             </div>
           </section>
 
-          {/* SLIDE 1: TABLE OF CONTENTS + OPEN MASCOT STAGE */}
+          {/* SLIDE 1: 3D TECH & ECOSYSTEM BRAND DOME GALLERY */}
           <section
-            id="contents"
+            id="stack"
             data-slide="1"
-            className={`${slideContainerCls} bg-[#2329A8] border-t border-[#F2E7E1]/15 text-[#F2E7E1] z-[20]`}
+            className={`${slideBaseCls} bg-[#2329A8] border-t border-[#F2E7E1]/15 text-[#F2E7E1] z-[20] overflow-clip`}
           >
-            <div className="w-full min-h-full sm:min-h-0 mx-auto px-5 sm:px-8 lg:px-14 xl:px-16 grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-8 lg:gap-14 items-center pb-3 sm:pb-0">
-              <div className="lg:col-span-7 flex flex-col gap-3 sm:gap-5 lg:gap-7">
-                <div>
-                  <div className="font-mono text-xs lg:text-sm font-bold uppercase tracking-[0.2em] text-[#FF9B29]">
-                    STORY OVERVIEW
+            {/* Interactive 3D Hemisphere of Tech, Cloud, AI & Language Logos */}
+            <div className="absolute inset-0">
+              <DomeGallery
+                images={TECH_LOGO_TILES}
+                fit={0.58}
+                fitBasis="auto"
+                minRadius={440}
+                maxRadius={920}
+                padFactor={0.18}
+                overlayBlurColor="#2329A8"
+                maxVerticalRotationDeg={6}
+                dragSensitivity={18}
+                enlargeTransitionMs={280}
+                segments={34}
+                dragDampening={1.5}
+                openedImageWidth="340px"
+                openedImageHeight="340px"
+                imageBorderRadius="22px"
+                openedImageBorderRadius="28px"
+                grayscale={false}
+              />
+            </div>
+
+            {/* Foreground Floating Editorial Header + Travelling Mascot Waypoint + Companion Controls */}
+            <div className="relative z-10 w-full h-full pointer-events-none flex flex-col justify-between px-5 sm:px-8 lg:px-14 xl:px-16 pt-20 sm:pt-24 pb-5 sm:pb-7">
+              <div className="flex items-start justify-between gap-4">
+                <div className="max-w-2xl">
+                  <div className="font-mono text-[11px] sm:text-xs lg:text-sm font-bold uppercase tracking-[0.2em] text-[#FF9B29]">
+                    ECOSYSTEM &amp; STACK
                   </div>
-                  <h2 className="text-2xl sm:text-5xl lg:text-6xl font-black uppercase tracking-tight mt-1">
-                    Table of Contents
+                  <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight mt-1 drop-shadow-[0_2px_16px_rgba(22,25,104,0.88)]">
+                    Built across global platforms.
                   </h2>
                 </div>
 
-                <div className="flex flex-col divide-y divide-[#F2E7E1]/15 border-y border-[#F2E7E1]/15">
-                  {CHAPTERS.map((ch) => (
-                    <button
-                      key={ch.num}
-                      type="button"
-                      onClick={() => jumpToSlide(ch.slideIdx)}
-                      onMouseEnter={() => setTocHoverExp(ch.exp)}
-                      onMouseLeave={() => setTocHoverExp(null)}
-                      className="group py-2 sm:py-3.5 lg:py-6 text-left flex items-center justify-between gap-4 hover:pl-3 transition-all cursor-pointer"
-                    >
-                      <div className="flex items-baseline gap-3 sm:gap-5">
-                        <span className="font-mono text-xs sm:text-sm lg:text-base font-bold text-[#FF9B29]">
-                          {ch.num}
-                        </span>
-                        <div>
-                          <div className="text-base sm:text-xl lg:text-3xl font-extrabold group-hover:text-[#FF9B29]">
-                            {ch.label}
-                          </div>
-                          <div className="text-[11px] sm:text-sm lg:text-base text-[#F2E7E1]/70">
-                            {ch.sub}
-                          </div>
-                        </div>
-                      </div>
-                      <ArrowRight className="w-4 h-4 lg:w-5 lg:h-5 text-[#F2E7E1]/40 group-hover:text-[#FF9B29] flex-shrink-0" />
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {/* Open Floating Mascot Stage (Generous compact hero presence on both Mobile & Desktop) */}
-              <div className="lg:col-span-5 flex flex-col items-center justify-between gap-4 sm:gap-6 lg:gap-8">
+                {/* Travelling Mascot Landing Waypoint on Slide 1 */}
                 <div
                   data-mascot-marker="1"
-                  className="flex w-44 h-44 sm:w-56 sm:h-56 lg:w-64 lg:h-64 items-center justify-center"
+                  className="flex w-16 h-16 sm:w-24 sm:h-24 lg:w-28 lg:h-28 items-center justify-center flex-shrink-0"
                   aria-hidden="true"
                 />
+              </div>
 
-                <div className="w-full pt-3 lg:pt-5 border-t border-[#F2E7E1]/15 text-center">
-                  <div className="font-mono text-[11px] sm:text-xs lg:text-sm text-[#FF9B29] font-bold mb-2.5 lg:mb-3.5 uppercase">
-                    Companion Mode
-                  </div>
+              <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2">
+                <div className="font-mono text-[11px] sm:text-xs text-[#F2E7E1]/90 bg-[#161968]/88 px-3.5 py-1.5 rounded-[8px] border border-[#F2E7E1]/15">
+                  Drag dome to explore 29 stack logos &middot; Click any tile to inspect
+                </div>
 
-                  {/* Clean Underlined Editorial Style Switcher (No Dark Box / Pill Container!) */}
-                  <div
-                    role="group"
-                    aria-label="Mascot visual style selector"
-                    className="flex flex-wrap justify-center gap-x-4 lg:gap-x-6 gap-y-2"
-                  >
-                    {MASCOT_STYLE_OPTIONS.map((opt) => {
-                      const active = mascotStyle === opt.id;
-                      return (
-                        <button
-                          key={opt.id}
-                          type="button"
-                          onClick={() => setMascotStyle(opt.id)}
-                          aria-pressed={active}
-                          className={`pb-1 font-mono text-xs lg:text-sm font-bold cursor-pointer border-b-2 transition-colors whitespace-nowrap ${
-                            active
-                              ? 'text-[#FF9B29] border-[#FF9B29]'
-                              : 'text-[#F2E7E1]/75 border-transparent hover:text-[#FFFFFF] hover:border-[#F2E7E1]/40'
-                          }`}
-                        >
-                          {opt.label}
-                        </button>
-                      );
-                    })}
-                  </div>
+                <div
+                  role="group"
+                  aria-label="Mascot visual style selector"
+                  className="pointer-events-auto flex flex-wrap justify-center gap-x-4 lg:gap-x-5 gap-y-1.5 bg-[#161968]/90 px-4 py-1.5 rounded-[10px] border border-[#F2E7E1]/15"
+                >
+                  {MASCOT_STYLE_OPTIONS.map((opt) => {
+                    const active = mascotStyle === opt.id;
+                    return (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        onClick={() => setMascotStyle(opt.id)}
+                        aria-pressed={active}
+                        className={`pb-0.5 font-mono text-[11px] lg:text-xs font-bold cursor-pointer border-b-2 transition-colors whitespace-nowrap ${
+                          active
+                            ? 'text-[#FF9B29] border-[#FF9B29]'
+                            : 'text-[#F2E7E1]/80 border-transparent hover:text-[#FFFFFF] hover:border-[#F2E7E1]/40'
+                        }`}
+                      >
+                        {opt.label}
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
             </div>

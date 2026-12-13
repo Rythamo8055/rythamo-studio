@@ -3,7 +3,6 @@
 import React, { useRef, useState } from 'react';
 import Link from 'next/link';
 import CardSwap, { Card, type CardSwapHandle } from '@/components/CardSwap';
-import GradientBlinds from '@/components/GradientBlinds';
 import PushpaMascot from '@/components/PushpaMascot';
 import TeamM3Puzzle, { TEAM_PUZZLE_MAKERS } from '@/components/TeamM3Puzzle';
 import type { MascotStyleVariant } from '@/lib/mascotTypes';
@@ -16,7 +15,7 @@ const CORE_ROSTER = [
     handle: 'Rythamo · Founder & Architect',
     focus: 'Mobile, AI Systems, Next.js & M3 Motion',
     verified:
-      'Solo Google Play publisher (Rythamo Day), HealthMetro SWE intern, 7 merged PRs in sktime, 10+ client deliveries.',
+      'Google Play publisher (Rythamo Day, NewsGram), HealthMetro SWE experience, and full-cycle web & mobile launches.',
     Icon: Cpu,
     accent: '#FF9B29',
   },
@@ -93,36 +92,11 @@ export default function TeamSection({
         </div>
       </div>
 
-      {/* Edge-to-Edge <GradientBlinds /> Team Feature Band + 4-Piece Interlocking M3 Puzzle */}
-      <div
-        data-team-blinds-band
-        className="relative w-full overflow-hidden bg-[#161968] text-[#F2E7E1] border-y-2 border-[#111457]"
-      >
-        <div className="absolute inset-0 z-0">
-          <GradientBlinds
-            gradientColors={['#161968', '#2329A8', '#FF9B29', '#161968']}
-            angle={20}
-            blindCount={18}
-            blindMinWidth={56}
-            spotlightRadius={0.55}
-            shine={0.44}
-            relief={0.55}
-            glow={0.42}
-            sway={0.38}
-            hoverTilt={0.62}
-            clickEffect="ripple"
-            noise={0.22}
-            intro={false}
-          />
-          <div
-            className="absolute inset-0 bg-[#161968]/42 pointer-events-none"
-            aria-hidden="true"
-          />
-        </div>
-
-        <div className="relative z-10 w-full px-5 sm:px-8 lg:px-14 xl:px-16 py-10 sm:py-14 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+      {/* Clean Open-Canvas Team Feature + 4-Piece Interlocking M3 Puzzle (Zero Dark Gradient Blinds) */}
+      <div className="relative w-full text-[#2329A8]">
+        <div className="relative z-10 w-full px-5 sm:px-8 lg:px-14 xl:px-16 pb-10 sm:pb-14 lg:pb-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           {/* Left Founder + Selected Puzzle Maker Bio Card */}
-          <div className="lg:col-span-5 rounded-[28px] bg-[#161968]/84 backdrop-blur-md border border-[#F2E7E1]/22 p-6 sm:p-9 flex flex-col justify-between gap-6 shadow-2xl">
+          <div className="lg:col-span-5 rounded-[28px] bg-[#2329A8] text-[#F2E7E1] border-2 border-[#111457] p-6 sm:p-9 flex flex-col justify-between gap-6 shadow-xl">
             <div className="flex items-start justify-between gap-4">
               <div>
                 <span className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#FF9B29]">
