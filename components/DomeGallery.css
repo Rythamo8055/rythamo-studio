@@ -181,7 +181,7 @@
   position: absolute;
   left: 0;
   right: 0;
-  height: 120px;
+  height: min(84px, 16%);
   z-index: 5;
   pointer-events: none;
   background: linear-gradient(to bottom, transparent, var(--overlay-blur-color, #120f17));
@@ -197,5 +197,5 @@
 }
 
 body.dg-scroll-lock {
-  overflow: hidden;
+  touch-action: none;
 }

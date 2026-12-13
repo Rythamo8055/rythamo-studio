@@ -28,7 +28,7 @@ export default function Preloader({ onComplete }: PreloaderProps) {
         }
         gsap.to(containerRef.current, {
           yPercent: -100,
-          duration: 0.4,
+          duration: 0.24,
           ease: 'power3.inOut',
           onComplete,
         });
@@ -37,12 +37,12 @@ export default function Preloader({ onComplete }: PreloaderProps) {
 
     tl.to(state, {
       val: 100,
-      duration: 0.72,
-      ease: 'power2.inOut',
+      duration: 0.36,
+      ease: 'power2.out',
       onUpdate: () => {
         setProgress(Math.max(1, Math.min(100, Math.round(state.val))));
       },
-    }).to({}, { duration: 0.38 });
+    }).to({}, { duration: 0.24 });
 
     return () => {
       tl.kill();

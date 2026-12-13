@@ -2,12 +2,14 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import Dither from '@/components/Dither';
+import dynamic from 'next/dynamic';
 import PushpaMascot from '@/components/PushpaMascot';
-import SlideCommit from '@/components/SlideCommit';
-import TechText from '@/components/TechText';
 import { RY_CENTERED_PATHS } from '@/lib/brandVectors';
 import { Check, Copy, Mail } from 'lucide-react';
+
+const Dither = dynamic(() => import('@/components/Dither'), { ssr: false });
+const SlideCommit = dynamic(() => import('@/components/SlideCommit'), { ssr: false });
+const TechText = dynamic(() => import('@/components/TechText'), { ssr: false });
 
 export default function ClosingSlideContent({ isActive = true }: { isActive?: boolean }) {
   const [copied, setCopied] = useState(false);
@@ -24,28 +26,31 @@ export default function ClosingSlideContent({ isActive = true }: { isActive?: bo
   };
 
   return (
-    <div className="relative w-full min-h-full sm:h-full flex flex-col justify-between overflow-hidden text-[#F2E7E1]">
-      {/* Full-Bleed Interactive React Bits <Dither /> Canvas in Rythamo Palette (No Boxed Card!) */}
-      <div className="absolute inset-0 z-0">
-        <Dither
-          palette={['#161968', '#2329A8', '#FF9B29', '#F2E7E1']}
-          backgroundColor="#161968"
-          ditherMode="bayer"
-          colorNum={4}
-          pixelSize={3}
-          waveSpeed={0.045}
-          waveFrequency={2.6}
-          waveAmplitude={0.32}
-          contrast={1.12}
-          brightness={-0.02}
-          enableMouseInteraction={true}
-          mouseEffect="reveal"
-          mouseRadius={0.28}
-          mouseStrength={0.95}
-          clickRipple={true}
-          intro={false}
-          paused={!isActive}
-        />
+    <div className="relative w-full h-full flex flex-col justify-between overflow-hidden text-[#F2E7E1]">
+      {/* Full-Bleed Interactive React Bits <Dither /> Canvas in Rythamo Palette (Active Slide Only) */}
+      <div className="absolute inset-0 z-0 bg-[#161968]">
+        {isActive && (
+          <Dither
+            palette={['#161968', '#2329A8', '#FF9B29', '#F2E7E1']}
+            backgroundColor="#161968"
+            ditherMode="bayer"
+            colorNum={4}
+            pixelSize={3}
+            waveSpeed={0.045}
+            waveFrequency={2.6}
+            waveAmplitude={0.32}
+            contrast={1.12}
+            brightness={-0.02}
+            enableMouseInteraction={true}
+            mouseEffect="reveal"
+            mouseRadius={0.28}
+            mouseStrength={0.95}
+            clickRipple={true}
+            intro={false}
+            dpr={1.25}
+            paused={!isActive}
+          />
+        )}
         <div
           className="absolute inset-0 bg-gradient-to-b from-[#161968]/72 via-[#161968]/52 to-[#161968]/82 pointer-events-none"
           aria-hidden="true"
@@ -57,7 +62,7 @@ export default function ClosingSlideContent({ isActive = true }: { isActive?: bo
         className="pointer-events-none absolute inset-0 z-[2] flex items-center justify-center overflow-hidden"
         aria-hidden="true"
       >
-        <div className="w-[330px] h-[330px] sm:w-[520px] sm:h-[520px] lg:w-[640px] lg:h-[640px] flex items-center justify-center opacity-[0.17]">
+        <div className="w-[240px] h-[240px] sm:w-[520px] sm:h-[520px] lg:w-[640px] lg:h-[640px] flex items-center justify-center opacity-[0.17]">
           <PushpaMascot
             ghostWhite={true}
             expression="wink"
@@ -72,39 +77,45 @@ export default function ClosingSlideContent({ isActive = true }: { isActive?: bo
       {/* Top-Right Mascot Finale Waypoint tucked cleanly below navbar */}
       <div
         data-mascot-marker="6"
-        className="flex absolute top-22 right-5 sm:top-24 sm:right-12 lg:right-16 w-14 h-14 sm:w-24 sm:h-24 lg:w-28 lg:h-28 rounded-2xl pointer-events-none z-20"
+        className="flex absolute top-[66px] right-4 sm:top-24 sm:right-12 lg:right-16 w-12 h-12 sm:w-24 sm:h-24 lg:w-28 lg:h-28 rounded-2xl pointer-events-none z-20"
         aria-hidden="true"
       />
 
       {/* Main Open-Canvas Closing CTA Content */}
-      <div className="relative z-10 w-full mx-auto px-5 sm:px-8 lg:px-14 xl:px-16 my-auto pt-24 pb-6 sm:pt-24 sm:pb-10 text-center flex flex-col justify-center items-center gap-4 sm:gap-5 lg:gap-6">
-        <div className="w-full max-w-5xl h-[136px] sm:h-[210px] lg:h-[250px] relative mx-auto">
-          <TechText
-            text="IN RHYTHM."
-            fontWeight={800}
-            fontSize={165}
-            letterSpacing={-0.04}
-            color="#F2E7E1"
-            accentColor="#FF9B29"
-            reveal="letter"
-            dashLength={5}
-            dashGap={3}
-            strokeWidth={2}
-            specks={16}
-            intro="none"
-            clickKick={true}
-            draggable={true}
-            guides={false}
-            paused={!isActive}
-          />
+      <div className="relative z-10 w-full mx-auto px-5 sm:px-8 lg:px-14 xl:px-16 my-auto pt-[64px] pb-3 sm:pt-24 sm:pb-10 text-center flex flex-col justify-center items-center gap-2.5 sm:gap-5 lg:gap-6">
+        <div className="w-full max-w-5xl h-[82px] sm:h-[210px] lg:h-[250px] relative mx-auto">
+          {isActive ? (
+            <TechText
+              text="IN RHYTHM."
+              fontWeight={800}
+              fontSize={165}
+              letterSpacing={-0.04}
+              color="#F2E7E1"
+              accentColor="#FF9B29"
+              reveal="letter"
+              dashLength={5}
+              dashGap={3}
+              strokeWidth={2}
+              specks={16}
+              intro="none"
+              clickKick={true}
+              draggable={true}
+              guides={false}
+              paused={!isActive}
+            />
+          ) : (
+            <h2 className="text-4xl sm:text-7xl font-black tracking-tight text-[#F2E7E1] h-full flex items-center justify-center">
+              IN RHYTHM.
+            </h2>
+          )}
         </div>
 
-        <p className="text-sm sm:text-lg lg:text-xl text-[#F2E7E1]/92 max-w-2xl leading-relaxed drop-shadow-sm">
+        <p className="text-[13px] sm:text-lg lg:text-xl text-[#F2E7E1]/92 max-w-2xl leading-snug sm:leading-relaxed drop-shadow-sm">
           Bring your product into rhythm — reach out directly for a custom app, high-speed Next.js site, or sprint.
         </p>
 
         {/* High-Contrast Radiant Saffron <SlideCommit /> CTA + Copy Action */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 pt-2 w-full">
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-3.5 pt-1 w-full">
           <SlideCommit
             label="Slide to Email Studio"
             doneLabel="Opening Mail"
@@ -112,9 +123,9 @@ export default function ClosingSlideContent({ isActive = true }: { isActive?: bo
             handleColor="#FFFFFF"
             labelColor="#161968"
             successColor="#22c55e"
-            width={320}
-            height={58}
-            radius={29}
+            width={300}
+            height={52}
+            radius={26}
             icon={<Mail className="w-5 h-5" />}
             onConfirm={handleSlideEmail}
             holdMs={1500}
@@ -124,7 +135,7 @@ export default function ClosingSlideContent({ isActive = true }: { isActive?: bo
           <button
             type="button"
             onClick={handleCopy}
-            className="m3-btn-outlined min-h-[58px] px-6 py-2.5 border-2 border-[#F2E7E1]/60 bg-[#161968]/88 text-[#F2E7E1] hover:border-[#FF9B29] hover:text-[#FF9B29] font-mono text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer backdrop-blur-[2px] shadow-lg"
+            className="m3-btn-outlined min-h-[48px] sm:min-h-[58px] px-5 sm:px-6 py-2 border-2 border-[#F2E7E1]/60 bg-[#161968]/88 text-[#F2E7E1] hover:border-[#FF9B29] hover:text-[#FF9B29] font-mono text-[11px] sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer backdrop-blur-[2px] shadow-lg"
           >
             {copied ? <Check className="w-4 h-4 text-[#FF9B29]" /> : <Copy className="w-4 h-4" />}
             <span>{copied ? 'Copied!' : 'Copy mailforservices8055@gmail.com'}</span>
@@ -133,7 +144,7 @@ export default function ClosingSlideContent({ isActive = true }: { isActive?: bo
       </div>
 
       {/* Minimal Footer Strip */}
-      <footer className="relative z-10 w-full px-5 sm:px-8 lg:px-14 xl:px-16 pb-5 pt-4 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-[#F2E7E1]/20 text-xs font-mono text-[#F2E7E1]/85">
+      <footer className="relative z-10 w-full px-5 sm:px-8 lg:px-14 xl:px-16 pb-3 pt-2.5 sm:pb-5 sm:pt-4 flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-4 border-t border-[#F2E7E1]/20 text-[11px] sm:text-xs font-mono text-[#F2E7E1]/85">
         <div className="flex items-center gap-2.5">
           <svg viewBox="0 0 440 440" className="w-6 h-6" aria-hidden="true">
             {RY_CENTERED_PATHS.map((d, i) => (

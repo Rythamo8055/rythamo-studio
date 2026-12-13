@@ -2,6 +2,7 @@
 
 import React, { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
+import dynamic from 'next/dynamic';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { MotionPathPlugin } from 'gsap/MotionPathPlugin';
@@ -11,7 +12,6 @@ import { useGSAP } from '@gsap/react';
 import Preloader from '@/components/Preloader';
 import Navbar from '@/components/Navbar';
 import BrandLockupHero from '@/components/BrandLockupHero';
-import DomeGallery from '@/components/DomeGallery';
 import HeroDiagonalMatrix from '@/components/HeroDiagonalMatrix';
 import PushpaMascot from '@/components/PushpaMascot';
 import {
@@ -31,13 +31,15 @@ import {
 } from '@/lib/mascotTypes';
 import { ArrowDownRight, ArrowRight } from 'lucide-react';
 
+const DomeGallery = dynamic(() => import('@/components/DomeGallery'), { ssr: false });
+
 gsap.registerPlugin(ScrollTrigger, MotionPathPlugin, ScrollToPlugin, useGSAP);
 
 const SLIDE_COUNT = 7;
-const SCROLL_VH_PER_SLIDE = 1.48;
-const WHEEL_DRAG_GAIN = 0.34;
-const MAX_WHEEL_IMPULSE = 88;
-const DRAG_FOLLOW_RATE = 4.6;
+const SCROLL_VH_PER_SLIDE = 1.42;
+const WHEEL_DRAG_GAIN = 0.42;
+const MAX_WHEEL_IMPULSE = 92;
+const DRAG_FOLLOW_RATE = 6.0;
 
 const SLIDE_META: {
   id: string;
@@ -256,28 +258,37 @@ export default function RythamoSlideStoryPage() {
         }
 
         const isMobile = window.innerWidth < 640;
+        // Native base box is w-44 (176px) mobile / w-64 (256px) desktop so all slide scales stay <= 1.0 (zero blur)
         const scaleXYForSlide = (idx: number): { sx: number; sy: number } => {
-          if (idx === 0) return { sx: 0.28, sy: 0.28 };
+          if (idx === 0) return { sx: isMobile ? 0.12 : 0.1, sy: isMobile ? 0.12 : 0.1 };
           if (idx === 1) {
-            const s1 = isMobile ? 1.15 : 1.35;
+            const s1 = isMobile ? 0.36 : 0.44;
             return { sx: s1, sy: s1 };
           }
           if (idx === 2) {
-            const s2 = isMobile ? 2.0 : 2.35;
+            const s2 = isMobile ? 0.46 : 0.86;
             return { sx: s2, sy: s2 };
           }
+          if (idx === 3) {
+            const s3 = isMobile ? 0.26 : 0.4;
+            return { sx: s3, sy: s3 };
+          }
+          if (idx === 4) {
+            const s4 = isMobile ? 0.28 : 0.38;
+            return { sx: s4, sy: s4 };
+          }
           if (idx === 5) {
-            const s5 = isMobile ? 2.55 : 2.95;
+            const s5 = isMobile ? 0.64 : 1.02;
             return { sx: s5, sy: s5 };
           }
-          return { sx: 1, sy: 1 };
+          return { sx: isMobile ? 0.28 : 0.38, sy: isMobile ? 0.28 : 0.38 };
         };
 
         const s0 = scaleXYForSlide(0);
         gsap.set(mascot, { x: points[0].x, y: points[0].y, scaleX: s0.sx, scaleY: s0.sy });
         gsap.set(slides.slice(1), { yPercent: 100 });
 
-        // Weighted continuous scroll distance (~148vh per transition + viscous wheel drag)
+        // Native CSS position:sticky viewport + ScrollTrigger scrub (never locks mobile Chrome 100dvh to pixel height)
         const tl = gsap.timeline({
           onUpdate: () => {
             syncMorphAtProgress(tl.progress());
@@ -285,10 +296,9 @@ export default function RythamoSlideStoryPage() {
           scrollTrigger: {
             trigger: pinWrap,
             start: 'top top',
-            end: () => `+=${(SLIDE_COUNT - 1) * Math.round(window.innerHeight * SCROLL_VH_PER_SLIDE)}`,
-            pin: stage,
-            pinSpacing: true,
-            scrub: 1.35,
+            end: 'bottom bottom',
+            pin: false,
+            scrub: 0.9,
             invalidateOnRefresh: true,
             snap: {
               snapTo: (value: number) => {
@@ -445,6 +455,10 @@ export default function RythamoSlideStoryPage() {
       };
 
       const onWheelDrag = (e: WheelEvent) => {
+        if (document.body.classList.contains('dg-scroll-lock')) {
+          e.preventDefault();
+          return;
+        }
         if (e.ctrlKey || e.metaKey || Math.abs(e.deltaY) < 0.1) return;
         if (!stRef.current) return;
         if (canScrollInner(e.target as HTMLElement | null, e.deltaY)) return;
@@ -578,11 +592,11 @@ export default function RythamoSlideStoryPage() {
 
   const slideBaseCls = isReduced
     ? 'relative min-h-dvh w-full flex items-center justify-center'
-    : 'absolute inset-0 h-dvh w-full flex items-start sm:items-center justify-center overflow-y-auto sm:overflow-clip will-change-transform';
+    : 'absolute inset-0 h-dvh w-full flex items-start sm:items-center justify-center overflow-hidden will-change-transform';
 
   const slideContainerCls = isReduced
     ? `${slideBaseCls} py-24`
-    : `${slideBaseCls} pt-24 pb-6 sm:pt-20 sm:pb-8`;
+    : `${slideBaseCls} pt-[64px] pb-3 sm:pt-20 sm:pb-6`;
 
   return (
     <div className="relative min-h-screen w-full bg-[#2329A8] text-[#F2E7E1] selection:bg-[#FF9B29] selection:text-[#2329A8]">
@@ -620,18 +634,26 @@ export default function RythamoSlideStoryPage() {
         </nav>
       )}
 
-      <main id="main-content" ref={pinWrapRef}>
+      <main
+        id="main-content"
+        ref={pinWrapRef}
+        style={
+          !isReduced
+            ? { height: `calc(100dvh + ${Math.round((SLIDE_COUNT - 1) * SCROLL_VH_PER_SLIDE * 100)}svh)` }
+            : undefined
+        }
+      >
         <div
           ref={stageRef}
-          className={isReduced ? 'relative w-full' : 'relative h-dvh w-full overflow-clip'}
+          className={isReduced ? 'relative w-full' : 'fixed inset-0 z-[10] w-full h-dvh overflow-clip'}
         >
           {/* ================================================================= */}
-          {/* TRAVELLING M3-MORPHING STUDIO COMPANION (FLOATS ON TOP LAYER)     */}
+          {/* TRAVELLING M3-MORPHING STUDIO COMPANION (RETINA BASE <= 1x SCALE) */}
           {/* ================================================================= */}
           {!isReduced && (
             <div
               ref={mascotRef}
-              className="flex absolute left-0 top-0 z-[80] w-14 h-14 sm:w-[88px] sm:h-[88px] lg:w-[98px] lg:h-[98px] items-center justify-center"
+              className="flex absolute left-0 top-0 z-[80] w-44 h-44 sm:w-64 sm:h-64 items-center justify-center pointer-events-none"
             >
               <div
                 ref={trickLayerRef}
@@ -644,7 +666,8 @@ export default function RythamoSlideStoryPage() {
                   hoverExpression="wink"
                   surface={meta.surface}
                   nonScalingStroke={true}
-                  size={188}
+                  alive={false}
+                  size={320}
                   className="w-full h-full"
                   label="Rythamo Studio mascot"
                   onClick={() => {
@@ -662,18 +685,18 @@ export default function RythamoSlideStoryPage() {
             data-slide="0"
             className={`${slideContainerCls} bg-[#2329A8] text-[#F2E7E1] z-[10]`}
           >
-            {/* Subtle Diagonally Moving Profile-Style Tech & Brand Icons Background */}
+            {/* Clearly Visible Diagonally Moving Profile-Style Tech & Brand Icons Background */}
             <HeroDiagonalMatrix paused={activeSlide !== 0} />
 
             {/* Mobile-only clean unstretched peeking cheerful mascot */}
             <div
-              className="sm:hidden absolute inset-x-0 bottom-0 h-[144px] overflow-hidden pointer-events-none flex items-end justify-center z-0"
+              className="sm:hidden absolute inset-x-0 bottom-0 h-[108px] overflow-hidden pointer-events-none flex items-end justify-center z-0"
               aria-hidden="true"
             >
               <div
-                className="w-[224px] h-[224px] flex-shrink-0"
+                className="w-[184px] h-[184px] flex-shrink-0"
                 style={{
-                  transform: 'translateY(84px)',
+                  transform: 'translateY(76px)',
                   transformOrigin: 'center center',
                 }}
               >
@@ -682,7 +705,7 @@ export default function RythamoSlideStoryPage() {
                   expression="happy"
                   surface="indigo"
                   nonScalingStroke={true}
-                  alive={true}
+                  alive={false}
                   size={224}
                   className="w-full h-full"
                   label=""
@@ -690,7 +713,7 @@ export default function RythamoSlideStoryPage() {
               </div>
             </div>
 
-            <div className="w-full min-h-full sm:min-h-0 mx-auto px-5 sm:px-8 lg:px-14 xl:px-16 flex flex-col justify-evenly sm:justify-center items-center text-center gap-6 sm:gap-6 lg:gap-7 relative z-10 pt-6 pb-32 sm:pt-0 sm:pb-6">
+            <div className="w-full h-full sm:h-auto mx-auto px-5 sm:px-8 lg:px-14 xl:px-16 flex flex-col justify-evenly sm:justify-center items-center text-center gap-3.5 sm:gap-6 lg:gap-7 relative z-10 pt-2 pb-24 sm:pt-0 sm:pb-6">
               <BrandLockupHero />
 
               <h1 className="text-[1.6rem] sm:text-4xl lg:text-[2.65rem] font-extrabold tracking-tight leading-[1.12] max-w-5xl px-1 sm:px-0">
@@ -725,81 +748,58 @@ export default function RythamoSlideStoryPage() {
           <section
             id="stack"
             data-slide="1"
-            className={`${slideBaseCls} bg-[#2329A8] border-t border-[#F2E7E1]/15 text-[#F2E7E1] z-[20] overflow-clip`}
+            className={`${slideBaseCls} bg-[#2329A8] border-t border-[#F2E7E1]/15 text-[#F2E7E1] z-[20] overflow-clip flex flex-col justify-between`}
           >
-            {/* Interactive 3D Hemisphere of Tech, Cloud, AI & Language Logos */}
-            <div className="absolute inset-0">
-              <DomeGallery
-                images={TECH_LOGO_TILES}
-                fit={0.58}
-                fitBasis="auto"
-                minRadius={440}
-                maxRadius={920}
-                padFactor={0.18}
-                overlayBlurColor="#2329A8"
-                maxVerticalRotationDeg={6}
-                dragSensitivity={18}
-                enlargeTransitionMs={280}
-                segments={34}
-                dragDampening={1.5}
-                openedImageWidth="340px"
-                openedImageHeight="340px"
-                imageBorderRadius="22px"
-                openedImageBorderRadius="28px"
-                grayscale={false}
+            {/* Clean Dedicated Header Strip Above Dome (Zero Collision Over Tiles) */}
+            <div className="relative z-10 w-full flex-shrink-0 border-b border-[#F2E7E1]/14 px-5 sm:px-8 lg:px-14 xl:px-16 pt-[66px] sm:pt-[86px] pb-2.5 sm:pb-3.5 flex items-center justify-between gap-4">
+              <div className="min-w-0">
+                <div className="font-mono text-[10px] sm:text-xs font-bold uppercase tracking-[0.22em] text-[#FF9B29]">
+                  01 &middot; ECOSYSTEM &amp; PLATFORMS
+                </div>
+                <h2 className="text-xl sm:text-3xl lg:text-[2.35rem] font-black tracking-tight leading-tight text-[#F2E7E1] mt-0.5">
+                  Our Technical Stack
+                </h2>
+              </div>
+
+              {/* Travelling Mascot Landing Waypoint on Slide 1 */}
+              <div
+                data-mascot-marker="1"
+                className="flex w-14 h-14 sm:w-20 sm:h-20 lg:w-24 lg:h-24 items-center justify-center flex-shrink-0"
+                aria-hidden="true"
               />
             </div>
 
-            {/* Foreground Floating Editorial Header + Travelling Mascot Waypoint + Companion Controls */}
-            <div className="relative z-10 w-full h-full pointer-events-none flex flex-col justify-between px-5 sm:px-8 lg:px-14 xl:px-16 pt-20 sm:pt-24 pb-5 sm:pb-7">
-              <div className="flex items-start justify-between gap-4">
-                <div className="max-w-2xl">
-                  <div className="font-mono text-[11px] sm:text-xs lg:text-sm font-bold uppercase tracking-[0.2em] text-[#FF9B29]">
-                    ECOSYSTEM &amp; STACK
-                  </div>
-                  <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight mt-1 drop-shadow-[0_2px_16px_rgba(22,25,104,0.88)]">
-                    Built across global platforms.
-                  </h2>
-                </div>
+            {/* Interactive Monochrome 3D Hemisphere of Tech, Cloud, AI & Language Logos */}
+            <div className="relative flex-1 min-h-0 w-full overflow-hidden">
+              <DomeGallery
+                images={TECH_LOGO_TILES}
+                fit={0.62}
+                fitBasis="auto"
+                minRadius={280}
+                maxRadius={820}
+                padFactor={0.08}
+                overlayBlurColor="#2329A8"
+                maxVerticalRotationDeg={6}
+                dragSensitivity={18}
+                enlargeTransitionMs={260}
+                segments={22}
+                dragDampening={1.5}
+                openedImageWidth="min(340px, 82vw)"
+                openedImageHeight="min(340px, 82vw)"
+                imageBorderRadius="20px"
+                openedImageBorderRadius="26px"
+                grayscale={true}
+              />
+            </div>
 
-                {/* Travelling Mascot Landing Waypoint on Slide 1 */}
-                <div
-                  data-mascot-marker="1"
-                  className="flex w-16 h-16 sm:w-24 sm:h-24 lg:w-28 lg:h-28 items-center justify-center flex-shrink-0"
-                  aria-hidden="true"
-                />
-              </div>
-
-              <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2">
-                <div className="font-mono text-[11px] sm:text-xs text-[#F2E7E1]/90 bg-[#161968]/88 px-3.5 py-1.5 rounded-[8px] border border-[#F2E7E1]/15">
-                  Drag dome to explore 29 stack logos &middot; Click any tile to inspect
-                </div>
-
-                <div
-                  role="group"
-                  aria-label="Mascot visual style selector"
-                  className="pointer-events-auto flex flex-wrap justify-center gap-x-4 lg:gap-x-5 gap-y-1.5 bg-[#161968]/90 px-4 py-1.5 rounded-[10px] border border-[#F2E7E1]/15"
-                >
-                  {MASCOT_STYLE_OPTIONS.map((opt) => {
-                    const active = mascotStyle === opt.id;
-                    return (
-                      <button
-                        key={opt.id}
-                        type="button"
-                        onClick={() => setMascotStyle(opt.id)}
-                        aria-pressed={active}
-                        className={`pb-0.5 font-mono text-[11px] lg:text-xs font-bold cursor-pointer border-b-2 transition-colors whitespace-nowrap ${
-                          active
-                            ? 'text-[#FF9B29] border-[#FF9B29]'
-                            : 'text-[#F2E7E1]/80 border-transparent hover:text-[#FFFFFF] hover:border-[#F2E7E1]/40'
-                        }`}
-                      >
-                        {opt.label}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
+            {/* Minimal Clean Unboxed Footer Label */}
+            <div className="relative z-10 w-full flex-shrink-0 border-t border-[#F2E7E1]/14 px-5 sm:px-8 lg:px-14 xl:px-16 py-2 sm:py-2.5 flex items-center justify-between gap-3">
+              <span className="font-mono text-[11px] sm:text-xs font-bold uppercase tracking-[0.16em] text-[#F2E7E1]/90">
+                Our Technical Stack
+              </span>
+              <span className="font-mono text-[10px] sm:text-[11px] text-[#FF9B29]/90">
+                Drag sphere &middot; Tap any tile
+              </span>
             </div>
           </section>
 
@@ -820,13 +820,13 @@ export default function RythamoSlideStoryPage() {
             id="services"
             data-slide="3"
             className={`${slideBaseCls} ${
-              isReduced ? 'py-24' : 'pt-24 pb-0 sm:pt-20 lg:pb-8'
+              isReduced ? 'py-24' : 'pt-[64px] pb-0 sm:pt-20 lg:pb-8'
             } bg-[#2329A8] z-[40]`}
           >
             <ServicesSlideContent onJumpToSlide={jumpToSlide} isActive={isNearServices} />
           </section>
 
-          {/* SLIDE 4: 03. DEDICATED TEAM SECTION (EDGE-TO-EDGE GRADIENT BLINDS + M3 PUZZLE) */}
+          {/* SLIDE 4: 03. DEDICATED TEAM SECTION (KHADI OPEN CANVAS + M3 PUZZLE) */}
           <section
             id="team"
             data-slide="4"

@@ -2,6 +2,7 @@
 
 import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
+import dynamic from 'next/dynamic';
 import gsap from 'gsap';
 import { ArrowRight, ArrowUpRight, Cpu, Globe, Layers, Smartphone } from 'lucide-react';
 import {
@@ -10,15 +11,18 @@ import {
   type M3MorphShapeId,
 } from '@/lib/m3MorphShapes';
 import type { MascotStyleVariant } from '@/lib/mascotTypes';
-import FlowingMenu, { type FlowingMenuItem } from '@/components/FlowingMenu';
-import GradientASCII from '@/components/GradientASCII';
-import GridMotion from '@/components/GridMotion';
-import Heatwave, { type HeatwaveSource } from '@/components/Heatwave';
+import type { FlowingMenuItem } from '@/components/FlowingMenu';
+import type { HeatwaveSource } from '@/components/Heatwave';
 import PushpaMascot from '@/components/PushpaMascot';
 import ScrollFloat from '@/components/ScrollFloat';
-import SlideCommit from '@/components/SlideCommit';
 import TeamM3Puzzle, { TEAM_PUZZLE_MAKERS } from '@/components/TeamM3Puzzle';
 import { CompactFullLogo } from '@/components/MascotTraceLoader';
+
+const FlowingMenu = dynamic(() => import('@/components/FlowingMenu'), { ssr: false });
+const GradientASCII = dynamic(() => import('@/components/GradientASCII'), { ssr: false });
+const GridMotion = dynamic(() => import('@/components/GridMotion'), { ssr: false });
+const Heatwave = dynamic(() => import('@/components/Heatwave'), { ssr: false });
+const SlideCommit = dynamic(() => import('@/components/SlideCommit'), { ssr: false });
 
 interface SlideDeckContentProps {
   mascotStyle: MascotStyleVariant;
@@ -87,8 +91,8 @@ export const SHOWCASE_ITEMS: ShowcaseProjectItem[] = [
     title: 'Rythamo Day',
     meta: 'Google Play',
     marquee: 'RYTHAMO DAY · JOURNAL & STREAKS · GOOGLE PLAY',
-    image: '/projects/rythamo-day-logo.png',
-    screenshots: ['/projects/rythamo-day-shot-1.png', '/projects/rythamo-day-shot-2.png'],
+    image: '/projects/rythamo-day-logo.webp',
+    screenshots: ['/projects/rythamo-day-shot-1.webp', '/projects/rythamo-day-shot-2.webp'],
     url: 'https://play.google.com/store/apps/details?id=com.rythamo.journal.journal_app',
     ctaLabel: 'Open Google Play',
     summary: 'Personal wellness journal with daily prompts, mood tracking & streaks — live on Google Play.',
@@ -104,7 +108,7 @@ export const SHOWCASE_ITEMS: ShowcaseProjectItem[] = [
     title: 'NewsGram · Ramannapalli',
     meta: 'Google Play',
     marquee: 'RAMANNAPALLI NEWSGRAM · COMMUNITY UPDATES',
-    image: '/projects/newsgram-logo.png',
+    image: '/projects/newsgram-logo.webp',
     screenshots: [],
     url: 'https://play.google.com/store/apps/details?id=cc.rythamo.newsgram',
     ctaLabel: 'Open Google Play',
@@ -121,7 +125,7 @@ export const SHOWCASE_ITEMS: ShowcaseProjectItem[] = [
     title: 'Zyro',
     meta: 'Team Release',
     marquee: 'ZYRO · OFFLINE HABIT & TASK TRACKER · PLAY',
-    image: '/projects/zyro-logo.png',
+    image: '/projects/zyro-logo.webp',
     screenshots: [],
     url: 'https://play.google.com/store/apps/details?id=com.pavanabharath.zyro',
     ctaLabel: 'Open Google Play',
@@ -138,7 +142,7 @@ export const SHOWCASE_ITEMS: ShowcaseProjectItem[] = [
     title: 'Health Metro',
     meta: 'HealthTech',
     marquee: 'HEALTH METRO · CONNECTING HEALTH GLOBALLY',
-    image: '/projects/healthmetro-logo.png',
+    image: '/projects/healthmetro-logo.webp',
     screenshots: [],
     url: 'https://healthmetro.in',
     ctaLabel: 'Visit healthmetro.in',
@@ -156,7 +160,7 @@ export const SHOWCASE_ITEMS: ShowcaseProjectItem[] = [
     meta: 'Hackathon Web',
     marquee: 'VALORIX · 24H NATIONAL HACKATHON WEB',
     image: '/projects/valorix-logo.svg',
-    screenshots: ['/projects/valorix-shot.png'],
+    screenshots: ['/projects/valorix-shot.webp'],
     url: 'https://hackvalorix.vercel.app',
     ctaLabel: 'Visit hackvalorix.vercel.app',
     summary: 'Official website for VALORIX — National Level 24-Hour Hackathon at Mallareddy University, Hyderabad.',
@@ -176,44 +180,48 @@ export function OriginStorySlideContent({
   storyProgressRef?: React.MutableRefObject<((progress: number) => void) | null>;
 }) {
   return (
-    <div className="w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 lg:gap-14 items-center pl-0 pr-5 sm:pr-8 lg:pr-14 xl:pr-16">
+    <div className="w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-8 lg:gap-14 items-center pl-0 pr-5 sm:pr-8 lg:pr-14 xl:pr-16">
       {/* Left Bleed-to-Edge Interactive React Bits <GradientASCII /> Origin Story Card */}
       <div className="lg:col-span-6 relative">
         <div
           data-story-bleed-card
-          className="relative rounded-l-none rounded-r-[28px] sm:rounded-r-[40px] lg:rounded-r-[52px] overflow-hidden bg-[#161968] text-[#F2E7E1] min-h-[290px] sm:min-h-[440px] lg:min-h-[550px] shadow-xl border-2 border-l-0 border-[#2329A8]"
+          className="relative rounded-l-none rounded-r-[24px] sm:rounded-r-[40px] lg:rounded-r-[52px] overflow-hidden bg-[#161968] text-[#F2E7E1] min-h-[168px] sm:min-h-[440px] lg:min-h-[550px] shadow-xl border-2 border-l-0 border-[#2329A8]"
         >
-          {/* Interactive GradientASCII Shader Layer in Rythamo Brand Colors */}
+          {/* Interactive GradientASCII Shader Layer mounted only when Slide 2 is active */}
           <div className="absolute inset-0 z-0">
-            <GradientASCII
-              colors={['#161968', '#2329A8', '#FF9B29', '#F2E7E1']}
-              shape="horizon"
-              characters=" =+xX0>_"
-              cellSize={16}
-              density={0.85}
-              glyphOpacity={0.92}
-              gradientOpacity={0.9}
-              glow={0.28}
-              flicker={0.22}
-              speed={1.0}
-              mouseInteraction={true}
-              clickEffect="wave"
-              paused={!isActive}
-            />
+            {isActive && (
+              <GradientASCII
+                colors={['#161968', '#2329A8', '#FF9B29', '#F2E7E1']}
+                shape="horizon"
+                characters=" =+xX0>_"
+                cellSize={18}
+                density={0.82}
+                glyphOpacity={0.92}
+                gradientOpacity={0.9}
+                glow={0.22}
+                flicker={0.18}
+                speed={0.95}
+                dpr={1.25}
+                intro={false}
+                mouseInteraction={true}
+                clickEffect="wave"
+                paused={!isActive}
+              />
+            )}
           </div>
 
-          <div className="relative z-10 pl-5 sm:pl-8 lg:pl-14 xl:pl-16 pr-6 sm:pr-10 lg:pr-12 py-4 sm:py-6 lg:py-8 flex flex-col justify-between gap-2 min-h-[300px] sm:min-h-[460px] lg:min-h-[560px]">
+          <div className="relative z-10 pl-4 sm:pl-8 lg:pl-14 xl:pl-16 pr-5 sm:pr-10 lg:pr-12 py-3 sm:py-6 lg:py-8 flex flex-col justify-between gap-1.5 min-h-[168px] sm:min-h-[460px] lg:min-h-[560px]">
             {/* Top Bar: Clean GradientASCII field + Prominent Slide 2 Mascot Landing Waypoint */}
             <div className="flex items-start justify-end">
               <div
                 data-mascot-marker="2"
-                className="w-28 h-28 sm:w-44 sm:h-44 lg:w-56 lg:h-56 rounded-2xl flex items-center justify-center flex-shrink-0"
+                className="w-20 h-20 sm:w-44 sm:h-44 lg:w-56 lg:h-56 rounded-2xl flex items-center justify-center flex-shrink-0"
                 aria-hidden="true"
               />
             </div>
 
             {/* Bold Full-Card Rythamo Wordmark centered generously across card + bottom caption */}
-            <div data-story-card-logo className="w-full my-auto py-1.5 sm:py-2 flex items-center">
+            <div data-story-card-logo className="w-[78%] sm:w-full my-auto py-0.5 sm:py-2 flex items-center">
               <CompactFullLogo
                 width="100%"
                 fgColor="#F2E7E1"
@@ -222,7 +230,7 @@ export function OriginStorySlideContent({
               />
             </div>
 
-            <p className="font-mono text-xs sm:text-sm text-[#F2E7E1]/90 max-w-[38ch]">
+            <p className="font-mono text-[11px] sm:text-sm text-[#F2E7E1]/90 max-w-[38ch]">
               Connecting growing Indian businesses and customers in one digital rhythm.
             </p>
           </div>
@@ -230,8 +238,8 @@ export function OriginStorySlideContent({
       </div>
 
       {/* Right Clean Editorial Narrative */}
-      <div className="lg:col-span-6 pl-5 sm:pl-8 lg:pl-0 flex flex-col gap-5 lg:gap-7 text-[#2329A8]">
-        <span className="font-mono text-xs lg:text-sm font-bold uppercase tracking-[0.22em] text-[#2329A8]/75">
+      <div className="lg:col-span-6 pl-5 sm:pl-8 lg:pl-0 flex flex-col gap-2.5 sm:gap-5 lg:gap-7 text-[#2329A8]">
+        <span className="font-mono text-[11px] sm:text-xs lg:text-sm font-bold uppercase tracking-[0.22em] text-[#2329A8]/75">
           WHY RYTHAMO EXISTS
         </span>
         <ScrollFloat
@@ -242,15 +250,15 @@ export function OriginStorySlideContent({
           order="start"
           animationDuration={1}
           ease="back.inOut(2)"
-          stagger={0.03}
-          distance={120}
-          stretch={2.3}
+          stagger={0.024}
+          distance={95}
+          stretch={1.9}
           containerClassName="!my-0 !overflow-visible text-left"
-          textClassName="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.06] text-left text-[#2329A8]"
+          textClassName="text-[1.45rem] sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.06] text-left text-[#2329A8]"
         >
           Digitizing India with software that moves in coherent rhythm.
         </ScrollFloat>
-        <p className="text-base sm:text-lg lg:text-xl leading-relaxed text-[#2329A8]/85 max-w-2xl">
+        <p className="text-[13px] sm:text-lg lg:text-xl leading-snug sm:leading-relaxed text-[#2329A8]/85 max-w-2xl">
           Rythamo Studio began with a direct mission: make fast, reliable software accessible to Indian businesses and founders worldwide — bridging engineering clarity with how real customers work every day.
         </p>
       </div>
@@ -670,7 +678,7 @@ export function WorkShowcaseSlideContent({
         </div>
 
         {/* Borderless FlowingMenu sitting flush on the Khadi surface */}
-        <div className="w-full h-[185px] sm:h-[285px] lg:h-[325px]">
+        <div className="w-full h-[192px] sm:h-[285px] lg:h-[325px]">
           <FlowingMenu
             items={menuItems}
             speed={66}
@@ -783,7 +791,7 @@ export function WorkShowcaseSlideContent({
 
         <div
           ref={stageScaleRef}
-          className="relative w-full max-w-[200px] sm:max-w-[440px] lg:max-w-none lg:w-[780px] xl:w-[880px] lg:translate-x-[32%] aspect-square flex items-center justify-center mx-auto lg:mx-0"
+          className="relative w-full max-w-[164px] sm:max-w-[440px] lg:max-w-none lg:w-[780px] xl:w-[880px] lg:translate-x-[32%] aspect-square flex items-center justify-center mx-auto lg:mx-0"
         >
           {/* Visually Centered Enlarged Landing Waypoint inside Visible Portion of Right-Bleed Heatwave Stage */}
           <div

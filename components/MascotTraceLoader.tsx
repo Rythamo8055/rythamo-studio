@@ -33,13 +33,13 @@ export function MascotTraceLoop({ size = 340, progress }: TraceMascotAndLogoProp
       gsap.fromTo(
         face,
         { scale: 0.86, rotate: -6 },
-        { scale: 1.06, rotate: 0, duration: 0.42, ease: 'back.out(2.2)' }
+        { scale: 1.06, rotate: 0, duration: 0.24, ease: 'back.out(2.2)' }
       );
       if (svgRef.current) {
         gsap.fromTo(
           svgRef.current,
           { scale: 0.96 },
-          { scale: 1.04, duration: 0.45, ease: 'back.out(1.8)' }
+          { scale: 1.04, duration: 0.25, ease: 'back.out(1.8)' }
         );
       }
       return;

@@ -26,8 +26,8 @@ const PROJECT_SLOTS: ProjectSlot[] = [
     category: 'mobile',
     title: 'Rythamo Day',
     badge: 'Published Android App',
-    logo: '/projects/rythamo-day-logo.png',
-    screenshots: ['/projects/rythamo-day-shot-1.png', '/projects/rythamo-day-shot-2.png'],
+    logo: '/projects/rythamo-day-logo.webp',
+    screenshots: ['/projects/rythamo-day-shot-1.webp', '/projects/rythamo-day-shot-2.webp'],
     url: 'https://play.google.com/store/apps/details?id=com.rythamo.journal.journal_app',
     summary:
       'Personal wellness journal with mood tracking, daily prompts, and streaks — engineered and published on Google Play.',
@@ -40,7 +40,7 @@ const PROJECT_SLOTS: ProjectSlot[] = [
     category: 'mobile',
     title: 'NewsGram · Ramannapalli',
     badge: 'Community App',
-    logo: '/projects/newsgram-logo.png',
+    logo: '/projects/newsgram-logo.webp',
     url: 'https://play.google.com/store/apps/details?id=cc.rythamo.newsgram',
     summary:
       'Village and community updates Android application delivering local news and announcements directly to residents.',
@@ -53,7 +53,7 @@ const PROJECT_SLOTS: ProjectSlot[] = [
     category: 'mobile',
     title: 'Zyro',
     badge: 'Studio Team App',
-    logo: '/projects/zyro-logo.png',
+    logo: '/projects/zyro-logo.webp',
     url: 'https://play.google.com/store/apps/details?id=com.pavanabharath.zyro',
     summary:
       'Offline-first habit tracker and task manager engineered by our studio team and published on Google Play.',
@@ -66,7 +66,7 @@ const PROJECT_SLOTS: ProjectSlot[] = [
     category: 'web',
     title: 'Health Metro',
     badge: 'Live Web Platform',
-    logo: '/projects/healthmetro-logo.png',
+    logo: '/projects/healthmetro-logo.webp',
     url: 'https://healthmetro.in',
     summary:
       'Healthcare digital connectivity linking 330+ cities for medical coordination, emergency records, and care workflows.',
@@ -80,7 +80,7 @@ const PROJECT_SLOTS: ProjectSlot[] = [
     title: 'VALORIX Hackathon',
     badge: '24H National Event',
     logo: '/projects/valorix-logo.svg',
-    screenshots: ['/projects/valorix-shot.png'],
+    screenshots: ['/projects/valorix-shot.webp'],
     url: 'https://hackvalorix.vercel.app',
     summary:
       'National-level 24-hour hackathon website featuring live schedule, countdown, prize showcase, and team registration.',

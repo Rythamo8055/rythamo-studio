@@ -219,12 +219,13 @@ body::-webkit-scrollbar {
   width: 210vmax;
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 44px;
 }
 
 .hero-diag-row-wrap {
   width: 100%;
   overflow: hidden;
+  contain: layout paint style;
 }
 
 .hero-diag-track {
