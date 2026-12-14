@@ -37,9 +37,9 @@ gsap.registerPlugin(ScrollTrigger, MotionPathPlugin, ScrollToPlugin, useGSAP);
 
 const SLIDE_COUNT = 7;
 const SCROLL_VH_PER_SLIDE = 1.42;
-const WHEEL_DRAG_GAIN = 0.42;
-const MAX_WHEEL_IMPULSE = 92;
-const DRAG_FOLLOW_RATE = 6.0;
+const WHEEL_DRAG_GAIN = 0.64;
+const MAX_WHEEL_IMPULSE = 148;
+const DRAG_FOLLOW_RATE = 7.2;
 
 const SLIDE_META: {
   id: string;
@@ -289,7 +289,7 @@ export default function RythamoSlideStoryPage() {
         gsap.set(mascot, { x: points[0].x, y: points[0].y, scaleX: s0.sx, scaleY: s0.sy });
         gsap.set(slides.slice(1), { yPercent: 100 });
 
-        // Native CSS position:sticky viewport + ScrollTrigger scrub (never locks mobile Chrome 100dvh to pixel height)
+        // Native CSS position:sticky viewport + ScrollTrigger scrub (unified idle snap runs after wheel deceleration)
         const tl = gsap.timeline({
           onUpdate: () => {
             syncMorphAtProgress(tl.progress());
@@ -301,24 +301,6 @@ export default function RythamoSlideStoryPage() {
             pin: false,
             scrub: 0.9,
             invalidateOnRefresh: true,
-            snap: {
-              snapTo: (value: number) => {
-                const steps = SLIDE_COUNT - 1;
-                const scaled = value * steps;
-                const nearest = Math.round(scaled) / steps;
-                if (Math.abs(scaled - Math.round(scaled)) < 0.08) return nearest;
-                const frac = scaled - Math.floor(scaled);
-                const dir = stRef.current?.direction ?? 1;
-                if (dir > 0 && frac > 0.2) return Math.min(1, Math.ceil(scaled) / steps);
-                if (dir < 0 && frac < 0.8) return Math.max(0, Math.floor(scaled) / steps);
-                return nearest;
-              },
-              directional: false,
-              inertia: false,
-              delay: 0.18,
-              duration: { min: 0.35, max: 0.72 },
-              ease: 'power3.out',
-            },
             onUpdate: (self) => {
               const nearest = Math.round(self.progress * (SLIDE_COUNT - 1));
               if (nearest !== activeSlideRef.current) {
@@ -400,20 +382,62 @@ export default function RythamoSlideStoryPage() {
       };
       window.addEventListener('resize', onResize);
 
-      // Non-blocking viscous wheel drag so scrolling feels physical and weighted instead of slippery
+      // Non-blocking viscous wheel drag + unified idle settle snap (async scrollTo-safe)
       let targetY = window.scrollY;
       let renderedY = window.scrollY;
+      let lastDrivenY = window.scrollY;
+      let lastDrivenAt = 0;
+      let lastScrollYSeen = window.scrollY;
+      let lastScrollDir = 1;
       let rafId = 0;
       let lastTs = 0;
+      let snapTimer = 0;
       let isDrivingScroll = false;
 
+      const clearSnapTimer = () => {
+        if (snapTimer) {
+          window.clearTimeout(snapTimer);
+          snapTimer = 0;
+        }
+      };
+
+      const scheduleSnap = (delayMs = 300) => {
+        clearSnapTimer();
+        snapTimer = window.setTimeout(() => {
+          snapTimer = 0;
+          if (rafId || gsap.isTweening(window)) return;
+          const st = stRef.current;
+          if (!st) return;
+          const span = Math.max(1, st.end - st.start);
+          const progress = Math.max(0, Math.min(1, (window.scrollY - st.start) / span));
+          const steps = SLIDE_COUNT - 1;
+          const scaled = progress * steps;
+          const distToNearest = Math.abs(scaled - Math.round(scaled));
+          let targetIdx = Math.round(scaled);
+          if (distToNearest >= 0.05) {
+            const frac = scaled - Math.floor(scaled);
+            if (lastScrollDir > 0 && frac >= 0.12) targetIdx = Math.min(steps, Math.ceil(scaled));
+            else if (lastScrollDir < 0 && frac <= 0.88) targetIdx = Math.max(0, Math.floor(scaled));
+          }
+          const snapY = st.start + (targetIdx / steps) * span;
+          if (Math.abs(window.scrollY - snapY) < 2) return;
+          gsap.to(window, {
+            duration: 0.45,
+            scrollTo: { y: snapY, autoKill: true },
+            ease: 'power3.out',
+          });
+        }, delayMs);
+      };
+
       const cancelWheelDrag = () => {
+        clearSnapTimer();
         if (rafId) {
           window.cancelAnimationFrame(rafId);
           rafId = 0;
         }
         renderedY = window.scrollY;
         targetY = window.scrollY;
+        lastDrivenY = window.scrollY;
       };
       cancelWheelDragRef.current = cancelWheelDrag;
 
@@ -423,18 +447,21 @@ export default function RythamoSlideStoryPage() {
         const alpha = 1 - Math.exp(-DRAG_FOLLOW_RATE * dt);
         renderedY += (targetY - renderedY) * alpha;
 
-        const done = Math.abs(targetY - renderedY) < 0.6;
+        const done = Math.abs(targetY - renderedY) < 0.75;
         if (done) {
           renderedY = targetY;
         }
 
         isDrivingScroll = true;
+        lastDrivenY = renderedY;
+        lastDrivenAt = performance.now();
         window.scrollTo({ top: renderedY, behavior: 'instant' as ScrollBehavior });
         ScrollTrigger.update();
         isDrivingScroll = false;
 
         if (done) {
           rafId = 0;
+          scheduleSnap(240);
           return;
         }
         rafId = window.requestAnimationFrame(stepWheelDrag);
@@ -473,7 +500,9 @@ export default function RythamoSlideStoryPage() {
           -MAX_WHEEL_IMPULSE,
           Math.min(MAX_WHEEL_IMPULSE, rawDelta * WHEEL_DRAG_GAIN)
         );
+        if (impulse !== 0) lastScrollDir = impulse > 0 ? 1 : -1;
 
+        clearSnapTimer();
         gsap.killTweensOf(window);
         if (!rafId) {
           renderedY = window.scrollY;
@@ -490,12 +519,28 @@ export default function RythamoSlideStoryPage() {
 
       const onExternalScroll = () => {
         if (isDrivingScroll) return;
+        const currY = window.scrollY;
+        const dtDriven = performance.now() - lastDrivenAt;
+        // Ignore asynchronous DOM scroll notifications emitted by stepWheelDrag's window.scrollTo
+        if ((rafId || dtDriven < 120) && Math.abs(currY - lastDrivenY) <= 6) {
+          return;
+        }
+        if (gsap.isTweening(window)) {
+          renderedY = currY;
+          targetY = currY;
+          return;
+        }
+        if (Math.abs(currY - lastScrollYSeen) > 1) {
+          lastScrollDir = currY >= lastScrollYSeen ? 1 : -1;
+          lastScrollYSeen = currY;
+        }
         if (rafId) {
           window.cancelAnimationFrame(rafId);
           rafId = 0;
         }
-        renderedY = window.scrollY;
-        targetY = window.scrollY;
+        renderedY = currY;
+        targetY = currY;
+        scheduleSnap(320);
       };
 
       window.addEventListener('wheel', onWheelDrag, { passive: false });
@@ -694,24 +739,24 @@ export default function RythamoSlideStoryPage() {
             <div className="pointer-events-none absolute inset-0 z-0 opacity-75" aria-hidden="true">
               <PixelBlast
                 variant="square"
-                pixelSize={4}
+                pixelSize={5}
                 color="#4B53E8"
                 accentColor="#FF9B29"
                 patternScale={2.4}
-                patternDensity={0.58}
+                patternDensity={0.55}
                 softness={0.82}
                 smoothing={1}
                 glow={0.12}
-                twinkle={0.06}
-                speed={0.12}
-                drift={0.04}
+                twinkle={0.03}
+                speed={0.08}
+                drift={0.03}
                 hoverEffect="reveal"
                 hoverRadius={130}
                 enableRipples={false}
                 edgeFade={0.36}
                 intro={false}
                 transparent={true}
-                dpr={1.25}
+                dpr={1}
                 paused={activeSlide > 1}
               />
             </div>
