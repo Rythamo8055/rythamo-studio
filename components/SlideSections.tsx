@@ -15,7 +15,7 @@ import type { FlowingMenuItem } from '@/components/FlowingMenu';
 import type { HeatwaveSource } from '@/components/Heatwave';
 import PushpaMascot from '@/components/PushpaMascot';
 import ScrollFloat from '@/components/ScrollFloat';
-import TeamM3Puzzle, { TEAM_PUZZLE_MAKERS } from '@/components/TeamM3Puzzle';
+import TeamMorphStage, { TEAM_MAKERS } from '@/components/TeamMorphStage';
 import { CompactFullLogo } from '@/components/MascotTraceLoader';
 
 const FlowingMenu = dynamic(() => import('@/components/FlowingMenu'), { ssr: false });
@@ -239,9 +239,6 @@ export function OriginStorySlideContent({
 
       {/* Right Clean Editorial Narrative */}
       <div className="lg:col-span-6 pl-5 sm:pl-8 lg:pl-0 flex flex-col gap-2.5 sm:gap-5 lg:gap-7 text-[#2329A8]">
-        <span className="font-mono text-[11px] sm:text-xs lg:text-sm font-bold uppercase tracking-[0.22em] text-[#2329A8]/75">
-          WHY RYTHAMO EXISTS
-        </span>
         <ScrollFloat
           externalProgressRef={storyProgressRef}
           effect="float"
@@ -305,7 +302,7 @@ export function ServicesSlideContent({
           key={`${badge.idx}-${i}`}
           type="button"
           onClick={() => setSelected(badge.idx)}
-          aria-label={`Select capability 0${badge.idx + 1}: ${badge.short}`}
+          aria-label={`Select capability: ${badge.short}`}
           className={`w-full h-full flex flex-col items-center justify-center text-center px-3 sm:px-5 py-2 cursor-pointer transition-colors duration-200 ${
             isSel
               ? 'bg-[#FF9B29] text-[#161968]'
@@ -314,15 +311,8 @@ export function ServicesSlideContent({
                 : 'bg-[#1D228E] text-[#F2E7E1] hover:bg-[#FF9B29]/20'
           }`}
         >
-          <div className="flex items-center gap-1.5 mb-1.5">
+          <div className="flex items-center justify-center mb-1.5">
             <Icon className={`w-4 h-4 sm:w-5 sm:h-5 ${isSel ? 'text-[#161968]' : 'text-[#FF9B29]'}`} />
-            <span
-              className={`font-mono text-[11px] sm:text-xs font-bold ${
-                isSel ? 'text-[#161968]/80' : 'text-[#FF9B29]'
-              }`}
-            >
-              0{badge.idx + 1}
-            </span>
           </div>
           <div className="text-sm sm:text-base lg:text-xl font-black leading-tight tracking-tight max-w-[10ch]">
             {badge.short}
@@ -386,10 +376,10 @@ export function ServicesSlideContent({
           </h2>
         </div>
 
-        {/* Landing waypoint for floating mascot on Slide 3 */}
+        {/* Large guiding mascot landing waypoint on Slide 3 */}
         <div
           data-mascot-marker="3"
-          className="flex w-11 h-11 sm:w-24 sm:h-24 lg:w-28 lg:h-28 rounded-2xl flex-shrink-0"
+          className="flex w-16 h-16 sm:w-36 sm:h-36 lg:w-44 lg:h-44 rounded-2xl flex-shrink-0"
           aria-hidden="true"
         />
       </div>
@@ -440,7 +430,7 @@ export function ServicesSlideContent({
                       type="button"
                       onClick={() => setSelected(idx)}
                       aria-pressed={isSel}
-                      aria-label={`Select capability ${item.num}: ${item.title}`}
+                      aria-label={`Select capability: ${item.title}`}
                       className={`group relative w-11 h-11 sm:w-14 sm:h-14 lg:w-[60px] lg:h-[60px] flex-shrink-0 flex flex-col items-center justify-center cursor-pointer transition-transform duration-300 ${
                         isSel ? 'scale-105' : 'hover:scale-105 opacity-80 hover:opacity-100'
                       }`}
@@ -512,71 +502,85 @@ export function ServicesSlideContent({
 
 export function TeamSlideContent({ isActive = true }: { isActive?: boolean }) {
   const [activeIdx, setActiveIdx] = useState(0);
-  const maker = TEAM_PUZZLE_MAKERS[activeIdx] ?? TEAM_PUZZLE_MAKERS[0];
-  void isActive;
+  const maker = TEAM_MAKERS[activeIdx] ?? TEAM_MAKERS[0];
 
   return (
-    <div className="w-full h-full lg:h-auto mx-0 px-5 sm:px-8 lg:px-14 xl:px-16 flex flex-col justify-evenly lg:justify-center gap-2.5 sm:gap-5 lg:gap-6">
-      <div className="flex flex-wrap items-end justify-between gap-2 sm:gap-4">
-        <div>
-          <span className="font-mono text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#2329A8]/75">
-            03. STUDIO TEAM
-          </span>
-          <h2 className="text-xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[#2329A8] mt-0.5 sm:mt-1 leading-tight">
-            Built directly with the makers.
-          </h2>
-        </div>
-
-        <Link
-          href="/team"
-          className="m3-btn-primary group min-h-[40px] sm:min-h-[46px] lg:min-h-[54px] pl-4 pr-2 sm:pl-5 sm:pr-2.5 py-1.5 sm:py-2 bg-[#2329A8] text-[#F2E7E1] hover:bg-[#161968] font-bold text-xs sm:text-sm lg:text-base inline-flex items-center gap-2.5 sm:gap-3"
-        >
-          <span>Full Team &amp; Roster</span>
-          <span className="w-6 h-6 sm:w-7 sm:h-7 lg:w-8 lg:h-8 rounded-[8px] bg-[#FF9B29] text-[#2329A8] flex items-center justify-center">
-            <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[2.4]" />
-          </span>
-        </Link>
+    <div className="w-full h-full lg:h-auto mx-0 pl-0 pr-5 sm:pr-8 lg:pr-14 xl:pr-16 grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-8 lg:gap-10 items-center overflow-x-clip">
+      {/* Left: Morphing M3 Silhouette Bleed with React Bits <Grainient /> + Mascot Waypoint Only */}
+      <div className="lg:col-span-6 relative flex items-center justify-start">
+        <TeamMorphStage
+          activeIdx={activeIdx}
+          isActive={isActive}
+          embeddedMascot={false}
+        />
       </div>
 
-      {/* Clean Open-Canvas Team Feature on Khadi Surface (No GradientBlinds Background) */}
-      <div className="relative w-full grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-6 lg:gap-10 items-center">
-        {/* Left Readout Card + Animated Mascot Landing Marker */}
-        <div className="lg:col-span-5 relative rounded-[20px] sm:rounded-[28px] bg-[#2329A8] text-[#F2E7E1] border-2 border-[#111457] p-4 sm:p-7 lg:p-8 flex flex-col justify-between gap-2.5 sm:gap-4 shadow-xl">
-          <div
-            data-mascot-marker="4"
-            className="flex absolute right-3 top-3 sm:right-6 sm:top-6 w-12 h-12 sm:w-24 sm:h-24 lg:w-28 lg:h-28 rounded-2xl"
-            aria-hidden="true"
-          />
+      {/* Right: Clean Khadi Team Details + Mascot Maker Switcher (Zero Numbers) */}
+      <div className="lg:col-span-6 pl-5 sm:pl-8 lg:pl-0 flex flex-col gap-3.5 sm:gap-5 text-[#2329A8]">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <h2 className="text-2xl sm:text-5xl lg:text-[3.25rem] font-black tracking-tight leading-[1.04]">
+            Built directly with the makers.
+          </h2>
 
-          <div className="pr-14 sm:pr-28 lg:pr-32">
-            <div className="font-mono text-[10px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#FF9B29]">
-              COLLECTIVE · {maker.code} / 04
-            </div>
-            <h3 className="text-lg sm:text-4xl font-black text-[#FFFFFF] mt-1 leading-tight">
-              {maker.name}
-            </h3>
-            <div className="font-mono text-[11px] sm:text-sm font-bold text-[#FF9B29] mt-0.5 sm:mt-1">
-              {maker.role} · {maker.stack}
-            </div>
-            <p className="text-xs sm:text-base text-[#F2E7E1]/90 mt-1.5 sm:mt-3 leading-snug sm:leading-relaxed">
-              {maker.bio}
-            </p>
-          </div>
-
-          <div className="border-t border-[#F2E7E1]/18 pt-2 sm:pt-4 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] sm:text-xs text-[#F2E7E1]/85">
-            <span>Vishnu Vardhan M · @Rythamo8055</span>
-            <span className="text-[#FF9B29] font-bold">Tap puzzle piece &rarr;</span>
-          </div>
+          <Link
+            href="/team"
+            className="m3-btn-primary group min-h-[42px] sm:min-h-[48px] pl-4 pr-2 sm:pl-5 sm:pr-2.5 py-1.5 bg-[#2329A8] text-[#F2E7E1] hover:bg-[#161968] font-bold text-xs sm:text-sm inline-flex items-center gap-2.5"
+          >
+            <span>Full Team &amp; Roster</span>
+            <span className="w-6 h-6 sm:w-7 sm:h-7 rounded-[8px] bg-[#FF9B29] text-[#161968] flex items-center justify-center">
+              <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[2.4]" />
+            </span>
+          </Link>
         </div>
 
-        {/* Right: 4-Piece Interlocking Official M3 Shapes Team Puzzle */}
-        <div className="lg:col-span-7 flex items-center justify-center">
-          <div className="w-full max-w-[295px] sm:max-w-[520px] lg:max-w-[560px]">
-            <TeamM3Puzzle
-              activeIndex={activeIdx}
-              onSelectMaker={(idx) => setActiveIdx(idx)}
-              compact={true}
-            />
+        {/* Maker Switcher Chips using Mascot Expressions Only (No Numbers) */}
+        <div
+          role="group"
+          aria-label="Team maker selector"
+          className="flex flex-wrap items-center gap-2.5 sm:gap-3"
+        >
+          {TEAM_MAKERS.map((m, idx) => {
+            const isSel = idx === activeIdx;
+            return (
+              <button
+                key={m.id}
+                type="button"
+                onClick={() => setActiveIdx(idx)}
+                aria-pressed={isSel}
+                className={`inline-flex items-center gap-2 px-3 py-1.5 sm:px-4 sm:py-2 rounded-[14px] border-2 font-sans text-xs sm:text-sm font-extrabold cursor-pointer transition-all ${
+                  isSel
+                    ? 'bg-[#FF9B29] border-[#161968] text-[#161968] shadow-md -translate-y-0.5'
+                    : 'bg-white/75 border-[#2329A8]/22 text-[#2329A8] hover:border-[#2329A8]'
+                }`}
+              >
+                <PushpaMascot
+                  styleVariant="solid"
+                  surface={isSel ? 'saffron' : 'khadi'}
+                  expression={m.expression}
+                  alive={false}
+                  size={28}
+                  className="w-5 h-5 sm:w-6 sm:h-6 flex-shrink-0"
+                  label=""
+                />
+                <span>{m.name}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Open Editorial Readout on Khadi (No Boxed Dark Card) */}
+        <div className="border-t border-[#2329A8]/20 pt-3.5 sm:pt-5 flex flex-col gap-2 sm:gap-3">
+          <h3 className="text-xl sm:text-4xl font-black text-[#161968] leading-tight">
+            {maker.name}
+          </h3>
+          <div className="font-mono text-xs sm:text-sm font-bold text-[#2329A8]/80">
+            {maker.role} &middot; {maker.stack}
+          </div>
+          <p className="text-xs sm:text-base lg:text-lg text-[#2329A8]/85 leading-snug sm:leading-relaxed max-w-xl">
+            {maker.bio}
+          </p>
+          <div className="font-mono text-[11px] sm:text-xs font-bold text-[#2329A8]/70 pt-1">
+            Vishnu Vardhan M &middot; @Rythamo8055
           </div>
         </div>
       </div>
@@ -697,7 +701,7 @@ export function WorkShowcaseSlideContent({
             dividers={true}
             dimInactive={false}
             align="left"
-            showIndex={true}
+            showIndex={false}
             showArrow={true}
             imageShape="rounded"
             intro={false}

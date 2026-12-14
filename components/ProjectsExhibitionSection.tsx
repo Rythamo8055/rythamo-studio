@@ -22,7 +22,7 @@ interface ProjectSlot {
 const PROJECT_SLOTS: ProjectSlot[] = [
   {
     id: 'rythamo-day',
-    slot: 'CASE 01 · GOOGLE PLAY LIVE',
+    slot: 'GOOGLE PLAY LIVE',
     category: 'mobile',
     title: 'Rythamo Day',
     badge: 'Published Android App',
@@ -36,7 +36,7 @@ const PROJECT_SLOTS: ProjectSlot[] = [
   },
   {
     id: 'newsgram',
-    slot: 'CASE 02 · GOOGLE PLAY LIVE',
+    slot: 'GOOGLE PLAY LIVE',
     category: 'mobile',
     title: 'NewsGram · Ramannapalli',
     badge: 'Community App',
@@ -49,7 +49,7 @@ const PROJECT_SLOTS: ProjectSlot[] = [
   },
   {
     id: 'zyro',
-    slot: 'CASE 03 · TEAM RELEASE',
+    slot: 'TEAM RELEASE',
     category: 'mobile',
     title: 'Zyro',
     badge: 'Studio Team App',
@@ -62,7 +62,7 @@ const PROJECT_SLOTS: ProjectSlot[] = [
   },
   {
     id: 'healthmetro',
-    slot: 'CASE 04 · HEALTHTECH',
+    slot: 'HEALTHTECH',
     category: 'web',
     title: 'Health Metro',
     badge: 'Live Web Platform',
@@ -75,7 +75,7 @@ const PROJECT_SLOTS: ProjectSlot[] = [
   },
   {
     id: 'valorix',
-    slot: 'CASE 05 · HACKATHON WEB',
+    slot: 'HACKATHON WEB',
     category: 'web',
     title: 'VALORIX Hackathon',
     badge: '24H National Event',
@@ -111,14 +111,11 @@ export default function ProjectsExhibitionSection({
       <div className="max-w-6xl mx-auto">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div>
-            <span className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.2em] px-4 py-1.5 rounded-full bg-[#FF9B29] text-[#2329A8]">
-              04 &middot; Selected Work &amp; Exhibition Slots
-            </span>
-            <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight mt-4 leading-tight">
-              Verified proof &amp; showcase frames.
+            <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+              Verified releases &amp; product launches.
             </h2>
             <p className="text-base text-[#2329A8]/80 max-w-2xl mt-2">
-              Real products already shipped alongside ready project frames designed for upcoming screenshots and client case studies.
+              Real Android apps on Google Play and production web platforms shipped directly with teams and businesses.
             </p>
           </div>
 
@@ -221,7 +218,7 @@ export default function ProjectsExhibitionSection({
                         hoverExpression="delight"
                         surface={darkCard ? 'indigo' : 'khadi'}
                         size={52}
-                        label="Pushpa-CLI mascot badge"
+                        label="Rythamo mascot badge"
                       />
                     )}
                   </div>

@@ -89,7 +89,7 @@ export default function ScrollFloat({
   stretch = 2.3,
   smoothing = 0,
 }: ScrollFloatProps) {
-  const containerRef = useRef<HTMLHeadingElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
   const textRef = useRef<HTMLSpanElement>(null);
   const timelineRef = useRef<gsap.core.Timeline | null>(null);
 
@@ -283,19 +283,30 @@ export default function ScrollFloat({
     smoothing,
   ]);
 
+  if (text !== null) {
+    return (
+      <>
+        <h2 className="sr-only">{text}</h2>
+        <div
+          ref={containerRef}
+          aria-hidden="true"
+          className={`scroll-float ${effect === 'float' ? '' : 'scroll-float--open'} ${containerClassName}`}
+        >
+          <span ref={textRef} className={`scroll-float-text ${textClassName}`}>
+            {splitText}
+          </span>
+        </div>
+      </>
+    );
+  }
+
   return (
     <h2
-      ref={containerRef}
+      ref={containerRef as React.RefObject<HTMLHeadingElement>}
       className={`scroll-float ${effect === 'float' ? '' : 'scroll-float--open'} ${containerClassName}`}
     >
-      {text !== null && <span className="scroll-float-sr">{text}</span>}
-      <span
-        ref={textRef}
-        className={`scroll-float-text ${textClassName}`}
-        style={text === null ? shiftStyle : undefined}
-        aria-hidden={text !== null ? true : undefined}
-      >
-        {splitText ?? children}
+      <span ref={textRef} className={`scroll-float-text ${textClassName}`} style={shiftStyle}>
+        {children}
       </span>
     </h2>
   );

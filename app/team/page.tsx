@@ -24,13 +24,14 @@ export default function DedicatedTeamPage() {
             <div className="lg:col-span-7 flex flex-col gap-5">
               <Link
                 href="/"
-                className="inline-flex self-start items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-[#FF9B29] hover:underline"
+                className="inline-flex self-start items-center gap-2 font-mono text-xs font-bold tracking-wide text-[#FF9B29] hover:underline"
               >
                 <ArrowLeft className="w-4 h-4" />
-                <span>Back to Studio Story</span>
+                <span>Studio Story</span>
               </Link>
 
               <h1 className="text-4xl sm:text-6xl xl:text-7xl font-black tracking-tight leading-[1.03]">
+                <span className="sr-only">Rythamo Studio Team &mdash; </span>
                 Small team. Global-level performance.
               </h1>
 

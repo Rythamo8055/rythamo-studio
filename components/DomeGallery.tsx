@@ -24,6 +24,8 @@ export interface DomeGalleryProps {
   imageBorderRadius?: string;
   openedImageBorderRadius?: string;
   grayscale?: boolean;
+  autoRotate?: boolean;
+  autoRotateSpeed?: number;
   className?: string;
   style?: React.CSSProperties;
 }
@@ -152,6 +154,8 @@ export default function DomeGallery({
   imageBorderRadius = '30px',
   openedImageBorderRadius = '30px',
   grayscale = true,
+  autoRotate = false,
+  autoRotateSpeed = 5,
   className = '',
   style,
 }: DomeGalleryProps) {
@@ -194,12 +198,12 @@ export default function DomeGallery({
 
   const items = useMemo(() => buildItems(images, segments), [images, segments]);
 
-  const applyTransform = (xDeg: number, yDeg: number) => {
+  const applyTransform = useCallback((xDeg: number, yDeg: number) => {
     const el = sphereRef.current;
     if (el) {
       el.style.transform = `translateZ(calc(var(--radius) * -1)) rotateX(${xDeg}deg) rotateY(${yDeg}deg)`;
     }
-  };
+  }, []);
 
   const lockedRadiusRef = useRef<number | null>(null);
 
@@ -645,6 +649,62 @@ export default function DomeGallery({
     },
     [openItemFromElement]
   );
+
+  useEffect(() => {
+    if (!autoRotate) return undefined;
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const root = rootRef.current;
+    let raf = 0;
+    let last = performance.now();
+    let inView = true;
+
+    const tick = (now: number) => {
+      raf = 0;
+      const dt = Math.min(0.05, Math.max(0, (now - last) / 1000));
+      last = now;
+      if (
+        inView &&
+        !document.hidden &&
+        !draggingRef.current &&
+        !inertiaRAF.current &&
+        !openingRef.current &&
+        !focusedElRef.current &&
+        root?.getAttribute('data-enlarging') !== 'true'
+      ) {
+        const nextY = wrapAngleSigned(rotationRef.current.y + autoRotateSpeed * dt);
+        rotationRef.current = { x: rotationRef.current.x, y: nextY };
+        applyTransform(rotationRef.current.x, nextY);
+      }
+      if (inView && !document.hidden) {
+        raf = requestAnimationFrame(tick);
+      }
+    };
+
+    const wake = () => {
+      if (!raf && inView && !document.hidden) {
+        last = performance.now();
+        raf = requestAnimationFrame(tick);
+      }
+    };
+
+    const io = root
+      ? new IntersectionObserver((entries) => {
+          inView = entries.some((e) => e.isIntersecting);
+          if (inView) wake();
+        })
+      : null;
+    if (root && io) io.observe(root);
+
+    const onVis = () => wake();
+    document.addEventListener('visibilitychange', onVis);
+    raf = requestAnimationFrame(tick);
+
+    return () => {
+      cancelAnimationFrame(raf);
+      io?.disconnect();
+      document.removeEventListener('visibilitychange', onVis);
+    };
+  }, [autoRotate, autoRotateSpeed, applyTransform]);
 
   useEffect(() => {
     return () => {

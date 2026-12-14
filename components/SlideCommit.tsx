@@ -340,7 +340,7 @@ export default function SlideCommit({
     }
   };
 
-  const fontSize = clamp(Math.round(height * 0.25), 13, 17);
+  const fontSize = clamp(Math.round(height * 0.28), 11, 16);
   const iconSize = Math.round(GRIP * 0.42);
   const done = phase === 'done';
 

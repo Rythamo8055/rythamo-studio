@@ -74,10 +74,10 @@ export default function ClosingSlideContent({ isActive = true }: { isActive?: bo
         </div>
       </div>
 
-      {/* Top-Right Mascot Finale Waypoint tucked cleanly below navbar */}
+      {/* Top-Right Guiding Mascot Waypoint tucked cleanly below navbar */}
       <div
         data-mascot-marker="6"
-        className="flex absolute top-[66px] right-4 sm:top-24 sm:right-12 lg:right-16 w-12 h-12 sm:w-24 sm:h-24 lg:w-28 lg:h-28 rounded-2xl pointer-events-none z-20"
+        className="flex absolute top-[62px] right-4 sm:top-20 sm:right-10 lg:right-14 w-16 h-16 sm:w-32 sm:h-32 lg:w-40 lg:h-40 rounded-2xl pointer-events-none z-20"
         aria-hidden="true"
       />
 
@@ -153,8 +153,14 @@ export default function ClosingSlideContent({ isActive = true }: { isActive?: bo
           </svg>
           <span>RYTHAMO STUDIO &middot; INDIA &rarr; GLOBAL</span>
         </div>
-        <nav aria-label="Footer links" className="flex gap-6 font-bold">
-          <Link href="/team" className="hover:text-[#FF9B29]">
+        <nav aria-label="Footer links" className="flex flex-wrap gap-5 sm:gap-6 font-bold">
+          <Link href="/services/" className="hover:text-[#FF9B29]">
+            Services
+          </Link>
+          <Link href="/work/" className="hover:text-[#FF9B29]">
+            Work
+          </Link>
+          <Link href="/team/" className="hover:text-[#FF9B29]">
             Team
           </Link>
           <a

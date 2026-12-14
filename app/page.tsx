@@ -1,8 +1,8 @@
 'use client';
 
 import React, { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import Link from 'next/link';
 import dynamic from 'next/dynamic';
+import { useRouter } from 'next/navigation';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { MotionPathPlugin } from 'gsap/MotionPathPlugin';
@@ -12,7 +12,6 @@ import { useGSAP } from '@gsap/react';
 import Preloader from '@/components/Preloader';
 import Navbar from '@/components/Navbar';
 import BrandLockupHero from '@/components/BrandLockupHero';
-import HeroDiagonalMatrix from '@/components/HeroDiagonalMatrix';
 import PushpaMascot from '@/components/PushpaMascot';
 import {
   OriginStorySlideContent,
@@ -29,9 +28,10 @@ import {
   type MascotStyleVariant,
   type MascotSurface,
 } from '@/lib/mascotTypes';
-import { ArrowDownRight, ArrowRight } from 'lucide-react';
 
 const DomeGallery = dynamic(() => import('@/components/DomeGallery'), { ssr: false });
+const PixelBlast = dynamic(() => import('@/components/PixelBlast'), { ssr: false });
+const SlideCommit = dynamic(() => import('@/components/SlideCommit'), { ssr: false });
 
 gsap.registerPlugin(ScrollTrigger, MotionPathPlugin, ScrollToPlugin, useGSAP);
 
@@ -70,6 +70,7 @@ function getReducedMotionSnapshot() {
 }
 
 export default function RythamoSlideStoryPage() {
+  const router = useRouter();
   const [showPreloader, setShowPreloader] = useState(true);
   const [mascotStyle, setMascotStyle] = useState<MascotStyleVariant>('outline');
   const [activeSlide, setActiveSlide] = useState(0);
@@ -258,30 +259,30 @@ export default function RythamoSlideStoryPage() {
         }
 
         const isMobile = window.innerWidth < 640;
-        // Native base box is w-44 (176px) mobile / w-64 (256px) desktop so all slide scales stay <= 1.0 (zero blur)
+        // Native base box is w-48 (192px) mobile / w-72 (288px) desktop so enlarged guiding mascot scales stay <= 1.0 (zero blur)
         const scaleXYForSlide = (idx: number): { sx: number; sy: number } => {
-          if (idx === 0) return { sx: isMobile ? 0.12 : 0.1, sy: isMobile ? 0.12 : 0.1 };
+          if (idx === 0) return { sx: isMobile ? 0.1 : 0.09, sy: isMobile ? 0.1 : 0.09 };
           if (idx === 1) {
-            const s1 = isMobile ? 0.36 : 0.44;
+            const s1 = isMobile ? 0.52 : 0.68;
             return { sx: s1, sy: s1 };
           }
           if (idx === 2) {
-            const s2 = isMobile ? 0.46 : 0.86;
+            const s2 = isMobile ? 0.52 : 0.88;
             return { sx: s2, sy: s2 };
           }
           if (idx === 3) {
-            const s3 = isMobile ? 0.26 : 0.4;
+            const s3 = isMobile ? 0.42 : 0.62;
             return { sx: s3, sy: s3 };
           }
           if (idx === 4) {
-            const s4 = isMobile ? 0.28 : 0.38;
+            const s4 = isMobile ? 0.6 : 0.94;
             return { sx: s4, sy: s4 };
           }
           if (idx === 5) {
-            const s5 = isMobile ? 0.64 : 1.02;
+            const s5 = isMobile ? 0.62 : 1.0;
             return { sx: s5, sy: s5 };
           }
-          return { sx: isMobile ? 0.28 : 0.38, sy: isMobile ? 0.28 : 0.38 };
+          return { sx: isMobile ? 0.42 : 0.6, sy: isMobile ? 0.42 : 0.6 };
         };
 
         const s0 = scaleXYForSlide(0);
@@ -488,7 +489,11 @@ export default function RythamoSlideStoryPage() {
       };
 
       const onExternalScroll = () => {
-        if (isDrivingScroll || rafId) return;
+        if (isDrivingScroll) return;
+        if (rafId) {
+          window.cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
         renderedY = window.scrollY;
         targetY = window.scrollY;
       };
@@ -653,7 +658,7 @@ export default function RythamoSlideStoryPage() {
           {!isReduced && (
             <div
               ref={mascotRef}
-              className="flex absolute left-0 top-0 z-[80] w-44 h-44 sm:w-64 sm:h-64 items-center justify-center pointer-events-none"
+              className="flex absolute left-0 top-0 z-[80] w-48 h-48 sm:w-72 sm:h-72 items-center justify-center pointer-events-none"
             >
               <div
                 ref={trickLayerRef}
@@ -685,8 +690,31 @@ export default function RythamoSlideStoryPage() {
             data-slide="0"
             className={`${slideContainerCls} bg-[#2329A8] text-[#F2E7E1] z-[10]`}
           >
-            {/* Clearly Visible Diagonally Moving Profile-Style Tech & Brand Icons Background */}
-            <HeroDiagonalMatrix paused={activeSlide !== 0} />
+            {/* Calm Interactive React Bits <PixelBlast /> in Rythamo Palette */}
+            <div className="pointer-events-none absolute inset-0 z-0 opacity-75" aria-hidden="true">
+              <PixelBlast
+                variant="square"
+                pixelSize={4}
+                color="#4B53E8"
+                accentColor="#FF9B29"
+                patternScale={2.4}
+                patternDensity={0.58}
+                softness={0.82}
+                smoothing={1}
+                glow={0.12}
+                twinkle={0.06}
+                speed={0.12}
+                drift={0.04}
+                hoverEffect="reveal"
+                hoverRadius={130}
+                enableRipples={false}
+                edgeFade={0.36}
+                intro={false}
+                transparent={true}
+                dpr={1.25}
+                paused={activeSlide > 1}
+              />
+            </div>
 
             {/* Mobile-only clean unstretched peeking cheerful mascot */}
             <div
@@ -717,29 +745,44 @@ export default function RythamoSlideStoryPage() {
               <BrandLockupHero />
 
               <h1 className="text-[1.6rem] sm:text-4xl lg:text-[2.65rem] font-extrabold tracking-tight leading-[1.12] max-w-5xl px-1 sm:px-0">
+                <span className="sr-only">Rythamo Studio &mdash; </span>
                 Bringing global-level software to businesses in India — and teams worldwide.
               </h1>
 
-              {/* Material 3 Expressive Architectural Button Pair (Zero Pill Capsules) */}
-              <div className="w-full sm:w-auto flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5 pt-2">
-                <button
-                  type="button"
-                  onClick={() => jumpToSlide(1)}
-                  className="m3-btn-primary group min-h-[54px] lg:min-h-[58px] pl-6 pr-3 py-2 bg-[#FF9B29] text-[#161968] font-extrabold text-sm lg:text-base inline-flex items-center justify-between sm:justify-center gap-3.5 cursor-pointer"
-                >
-                  <span>Explore Story</span>
-                  <span className="w-8 h-8 rounded-[6px] bg-[#161968] text-[#FF9B29] flex items-center justify-center">
-                    <ArrowDownRight className="w-4 h-4 stroke-[2.6]" />
-                  </span>
-                </button>
+              {/* Dual React Bits <SlideCommit /> Navigation Sliders */}
+              <div
+                data-hero-slide-commits
+                className="w-full sm:w-auto flex flex-col sm:flex-row items-center justify-center gap-3.5 pt-2"
+              >
+                <SlideCommit
+                  label="Slide to Story"
+                  doneLabel="Opening..."
+                  trackColor="#FF9B29"
+                  handleColor="#161968"
+                  labelColor="#161968"
+                  successColor="#22c55e"
+                  width={224}
+                  height={54}
+                  radius={27}
+                  holdMs={800}
+                  onConfirm={() => jumpToSlide(1)}
+                  className="shadow-[0_12px_30px_rgba(17,20,87,0.28)]"
+                />
 
-                <Link
-                  href="/team"
-                  className="m3-btn-outlined min-h-[54px] lg:min-h-[58px] px-7 py-2 border-2 border-[#FF9B29]/55 bg-[#161968]/75 text-[#F2E7E1] hover:border-[#FF9B29] hover:text-[#FF9B29] font-extrabold text-sm lg:text-base inline-flex items-center justify-between sm:justify-center gap-2.5"
-                >
-                  <span>Meet the Team</span>
-                  <ArrowRight className="w-4 h-4 text-[#FF9B29]" />
-                </Link>
+                <SlideCommit
+                  label="Slide to Meet Team"
+                  doneLabel="Opening..."
+                  trackColor="#161968"
+                  handleColor="#FF9B29"
+                  labelColor="#F2E7E1"
+                  successColor="#22c55e"
+                  width={238}
+                  height={54}
+                  radius={27}
+                  holdMs={800}
+                  onConfirm={() => router.push('/team')}
+                  className="ring-1 ring-[#FF9B29]/60 rounded-full"
+                />
               </div>
             </div>
           </section>
@@ -748,35 +791,30 @@ export default function RythamoSlideStoryPage() {
           <section
             id="stack"
             data-slide="1"
-            className={`${slideBaseCls} bg-[#2329A8] border-t border-[#F2E7E1]/15 text-[#F2E7E1] z-[20] overflow-clip flex flex-col justify-between`}
+            className={`${slideBaseCls} bg-[#2329A8] border-t border-[#F2E7E1]/15 text-[#F2E7E1] z-[20] overflow-clip flex flex-col`}
           >
-            {/* Clean Dedicated Header Strip Above Dome (Zero Collision Over Tiles) */}
-            <div className="relative z-10 w-full flex-shrink-0 border-b border-[#F2E7E1]/14 px-5 sm:px-8 lg:px-14 xl:px-16 pt-[66px] sm:pt-[86px] pb-2.5 sm:pb-3.5 flex items-center justify-between gap-4">
-              <div className="min-w-0">
-                <div className="font-mono text-[10px] sm:text-xs font-bold uppercase tracking-[0.22em] text-[#FF9B29]">
-                  01 &middot; ECOSYSTEM &amp; PLATFORMS
-                </div>
-                <h2 className="text-xl sm:text-3xl lg:text-[2.35rem] font-black tracking-tight leading-tight text-[#F2E7E1] mt-0.5">
-                  Our Technical Stack
-                </h2>
-              </div>
+            {/* Large Top-Right Guiding Mascot Waypoint on Slide 1 */}
+            <div
+              data-mascot-marker="1"
+              className="flex absolute top-[54px] right-4 sm:top-[74px] sm:right-10 lg:right-14 w-24 h-24 sm:w-44 sm:h-44 lg:w-48 lg:h-48 items-center justify-center pointer-events-none z-20"
+              aria-hidden="true"
+            />
 
-              {/* Travelling Mascot Landing Waypoint on Slide 1 */}
-              <div
-                data-mascot-marker="1"
-                className="flex w-14 h-14 sm:w-20 sm:h-20 lg:w-24 lg:h-24 items-center justify-center flex-shrink-0"
-                aria-hidden="true"
-              />
+            {/* Clean Dedicated Heading Above Dome (Zero Numbered Kickers, Zero Collision) */}
+            <div className="relative z-10 w-full flex-shrink-0 border-b border-[#F2E7E1]/14 px-5 sm:px-8 lg:px-14 xl:px-16 pt-[66px] sm:pt-[90px] pb-3.5 sm:pb-5 pr-28 sm:pr-56">
+              <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight text-[#F2E7E1]">
+                Our Technical Stack
+              </h2>
             </div>
 
             {/* Interactive Monochrome 3D Hemisphere of Tech, Cloud, AI & Language Logos */}
             <div className="relative flex-1 min-h-0 w-full overflow-hidden">
               <DomeGallery
                 images={TECH_LOGO_TILES}
-                fit={0.62}
+                fit={0.64}
                 fitBasis="auto"
                 minRadius={280}
-                maxRadius={820}
+                maxRadius={840}
                 padFactor={0.08}
                 overlayBlurColor="#2329A8"
                 maxVerticalRotationDeg={6}
@@ -789,17 +827,9 @@ export default function RythamoSlideStoryPage() {
                 imageBorderRadius="20px"
                 openedImageBorderRadius="26px"
                 grayscale={true}
+                autoRotate={activeSlide === 1}
+                autoRotateSpeed={5.5}
               />
-            </div>
-
-            {/* Minimal Clean Unboxed Footer Label */}
-            <div className="relative z-10 w-full flex-shrink-0 border-t border-[#F2E7E1]/14 px-5 sm:px-8 lg:px-14 xl:px-16 py-2 sm:py-2.5 flex items-center justify-between gap-3">
-              <span className="font-mono text-[11px] sm:text-xs font-bold uppercase tracking-[0.16em] text-[#F2E7E1]/90">
-                Our Technical Stack
-              </span>
-              <span className="font-mono text-[10px] sm:text-[11px] text-[#FF9B29]/90">
-                Drag sphere &middot; Tap any tile
-              </span>
             </div>
           </section>
 

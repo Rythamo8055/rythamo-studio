@@ -125,6 +125,7 @@ export interface CardNavProps {
   onLogoClick?: (event: React.MouseEvent) => void;
   items?: CardNavCardItem[];
   cta?: CardNavCta;
+  ctaCustom?: (narrow: boolean, closeMenu: () => void) => React.ReactNode;
   theme?: 'dark' | 'light';
   surface?: 'glass' | 'solid';
   openOn?: 'click' | 'hover';
@@ -154,6 +155,7 @@ export default function CardNav({
   onLogoClick,
   items = [],
   cta,
+  ctaCustom,
   theme = 'light',
   surface = 'glass',
   openOn = 'click',
@@ -498,7 +500,11 @@ export default function CardNav({
             </LinkComponent>
           )}
 
-          {cta && !narrow && ctaButton(cta, false)}
+          {!narrow && (ctaCustom ? (
+            <div className="justify-self-end">{ctaCustom(false, () => setOpen(false))}</div>
+          ) : (
+            cta && ctaButton(cta, false)
+          ))}
         </div>
 
         <div ref={contentRef} id={contentId} className={CONTENT} aria-hidden={!open}>
@@ -546,13 +552,14 @@ export default function CardNav({
               </div>
             ))}
           </div>
-          {cta && narrow && (
+          {narrow && (ctaCustom || cta) && (
             <div
               ref={(element) => {
                 cardRefs.current[items.length] = element;
               }}
+              className="flex justify-center pt-1"
             >
-              {ctaButton(cta, true)}
+              {ctaCustom ? ctaCustom(true, () => setOpen(false)) : cta && ctaButton(cta, true)}
             </div>
           )}
         </div>

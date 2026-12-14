@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useRef, useState } from 'react';
+import Link from 'next/link';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
@@ -136,10 +137,7 @@ export default function ServicesShowcaseSection({
         {/* Header Row + Scrubbed Wave Divider */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div>
-            <span className="inline-flex items-center font-mono text-xs font-bold uppercase tracking-[0.2em] px-4 py-1.5 rounded-full bg-[#FF9B29] text-[#2329A8]">
-              02 &middot; Capabilities &amp; Services
-            </span>
-            <h2 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mt-4 leading-[1.06]">
+            <h2 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.06]">
               What Rythamo Studio builds.
             </h2>
           </div>
@@ -151,11 +149,8 @@ export default function ServicesShowcaseSection({
               hoverExpression="excited"
               surface="indigo"
               size={84}
-              label="Pushpa-CLI guiding studio services"
+              label="Rythamo guiding studio services"
             />
-            <p className="font-mono text-xs text-[#F2E7E1]/80 max-w-[26ch]">
-              Select any capability card to inspect what ships in every sprint.
-            </p>
           </div>
         </div>
 
@@ -199,18 +194,9 @@ export default function ServicesShowcaseSection({
                       : 'bg-[#161968] text-[#F2E7E1] border-[#F2E7E1]/20 rounded-2xl hover:border-[#FF9B29]'
                   }`}
                 >
-                  <div className="flex items-center justify-between">
-                    <span
-                      className={`font-mono text-xs font-bold px-3 py-1 rounded-full ${
-                        isSelected
-                          ? 'bg-[#2329A8] text-[#F2E7E1]'
-                          : 'bg-[#2329A8] text-[#FF9B29]'
-                      }`}
-                    >
-                      {svc.num}
-                    </span>
+                  <div className="flex items-center justify-end">
                     <Icon
-                      className={`w-5 h-5 ${
+                      className={`w-6 h-6 ${
                         isSelected ? 'text-[#2329A8]' : 'text-[#FF9B29]'
                       }`}
                     />
@@ -237,7 +223,7 @@ export default function ServicesShowcaseSection({
             <div>
               <div className="flex items-center justify-between border-b border-[#2329A8]/15 pb-4">
                 <span className="font-mono text-xs font-bold uppercase tracking-wider">
-                  ACTIVE SCOPE &middot; {active.num}
+                  ACTIVE SCOPE
                 </span>
                 <span className="font-mono text-xs font-bold px-3 py-1 rounded-full bg-[#FF9B29] text-[#2329A8]">
                   PRODUCTION READY
@@ -269,13 +255,13 @@ export default function ServicesShowcaseSection({
               <div className="font-mono text-xs text-[#2329A8]/80">
                 <strong className="uppercase">Built for:</strong> {active.fitFor}
               </div>
-              <a
-                href="#contact-cta"
+              <Link
+                href="/#contact-cta"
                 className="ry-interactive min-h-[48px] px-6 rounded-full bg-[#2329A8] text-[#F2E7E1] hover:bg-[#FF9B29] hover:text-[#2329A8] font-bold text-sm inline-flex items-center justify-between"
               >
                 <span>Start a Project Scope</span>
                 <ArrowRight className="w-4 h-4" />
-              </a>
+              </Link>
             </div>
           </div>
         </div>
