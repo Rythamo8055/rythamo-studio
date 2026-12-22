@@ -38,10 +38,10 @@ export default function MascotStyleBench({
             Studio Mascot Style Selector
           </span>
           <h3 className="text-2xl font-extrabold mt-1">
-            Compare mascot treatments live across the entire site.
+            Compare the 3D mascot finishes live across the entire site.
           </h3>
           <p className="text-sm text-[#F2E7E1]/80 mt-1 max-w-2xl">
-            Switch between all five monochrome &amp; brand styles built in our mascot workshop to test which treatment fits each screen best.
+            Switch between the two approved 3D finishes — Clay Saffron and Khadi Ceramic — to test which treatment fits each screen best.
           </p>
         </div>
 
@@ -66,8 +66,8 @@ export default function MascotStyleBench({
         </div>
       </div>
 
-      {/* 5 Style Cards */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mt-6">
+      {/* 2 Style Cards */}
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-3 mt-6">
         {MASCOT_STYLE_OPTIONS.map((opt) => {
           const active = mascotStyle === opt.id;
           return (

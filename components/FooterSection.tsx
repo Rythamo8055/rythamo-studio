@@ -37,7 +37,7 @@ export default function FooterSection({ mascotStyle }: FooterSectionProps) {
               hoverExpression="wink"
               surface="indigo"
               size={92}
-              label="Pushpa-CLI waving at closing section"
+              label="Rythamo Studio mascot waving at closing section"
             />
           </div>
 
@@ -49,7 +49,7 @@ export default function FooterSection({ mascotStyle }: FooterSectionProps) {
               hoverExpression="excited"
               surface="indigo"
               size={88}
-              label="Pushpa-CLI inviting project inquiry"
+              label="Rythamo Studio mascot inviting project inquiry"
             />
           </div>
 

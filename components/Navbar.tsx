@@ -77,7 +77,7 @@ export default function Navbar({
   }, [mascotStyle, onChangeMascotStyle]);
 
   const activeStyleLabel =
-    MASCOT_STYLE_OPTIONS.find((o) => o.id === mascotStyle)?.label ?? 'Sticker Rim';
+    MASCOT_STYLE_OPTIONS.find((o) => o.id === mascotStyle)?.label ?? 'Clay Saffron';
 
   const items = useMemo<CardNavCardItem[]>(
     () => [

@@ -27,9 +27,6 @@ export const MASCOT_STYLE_OPTIONS: {
   tag: string;
   note: string;
 }[] = [
-  { id: 'solid', label: 'Solid Ink', tag: '01 · Bold Stamp', note: 'High-contrast silhouette inspired by print mascots' },
-  { id: 'tonal', label: 'Tonal Edge', tag: '02 · M3 Elevated', note: 'Tinted M3 body with clean crisp structural border' },
-  { id: 'outline', label: 'Sticker Rim', tag: '03 · Die-Cut Sticker', note: 'Framed card sticker edge for overlays & cards' },
-  { id: 'soft-tonal', label: 'Soft Khadi', tag: '04 · Whisper Seal', note: 'Borderless soft wash for subtle background cues' },
-  { id: 'wireframe', label: 'Wireframe', tag: '05 · Blueprint Trace', note: 'Hollow vector strokes for scroll path tracing' },
+  { id: 'outline', label: 'Clay Saffron', tag: '01 · 3D Clay', note: 'Smooth Saffron clay with an Indigo >_ face — works on Indigo and Khadi' },
+  { id: 'solid', label: 'Khadi Ceramic', tag: '02 · 3D Neumorphic', note: 'Matte Khadi ceramic with Indigo >_ face and Saffron bevel collar' },
 ];

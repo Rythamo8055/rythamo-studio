@@ -20,7 +20,6 @@ import {
   WorkShowcaseSlideContent,
 } from '@/components/SlideSections';
 import ClosingSlideContent from '@/components/ClosingSlideContent';
-import { buildMorphingMascotState } from '@/lib/m3MorphShapes';
 import { TECH_LOGO_TILES } from '@/lib/techLogos';
 import {
   MASCOT_STYLE_OPTIONS,
@@ -96,11 +95,6 @@ export default function RythamoSlideStoryPage() {
   const storyFloatProgressRef = useRef<((progress: number) => void) | null>(null);
   const activeSlideRef = useRef(0);
   const nearFlagsRef = useRef({ story: false, services: false, team: false, work: false, close: false });
-  const morphNodesRef = useRef<{
-    rotGroup: SVGGElement | null;
-    faceGroup: SVGGElement | null;
-    morphPaths: NodeListOf<SVGPathElement> | null;
-  }>({ rotGroup: null, faceGroup: null, morphPaths: null });
 
   const handleWorkProjectChange = useCallback(() => {
     setWorkTrickNonce((n) => n + 1);
@@ -153,43 +147,11 @@ export default function RythamoSlideStoryPage() {
     const mascot = mascotRef.current;
     if (!mascot) return;
 
-    // Hidden inside `>_` on Hero rest (exact=0), popping into view as user begins scrolling
+    // Hidden inside `>_` on Hero rest (exact=0), popping into view as user begins scrolling.
+    // The shared 3D mascot layer reads this element's rect + effective opacity each frame.
     const revealAlpha = exact >= 0.22 ? 1 : Math.max(0, (exact - 0.015) / 0.205);
     mascot.style.opacity = `${revealAlpha.toFixed(3)}`;
     mascot.style.pointerEvents = revealAlpha > 0.2 ? 'auto' : 'none';
-
-    let nodes = morphNodesRef.current;
-    if (!nodes.rotGroup || !nodes.rotGroup.isConnected) {
-      nodes = {
-        rotGroup: mascot.querySelector<SVGGElement>('[data-mascot-morph-rotate]'),
-        faceGroup: mascot.querySelector<SVGGElement>('[data-mascot-morph-face]'),
-        morphPaths: mascot.querySelectorAll<SVGPathElement>('[data-mascot-morph-path]'),
-      };
-      morphNodesRef.current = nodes;
-    }
-    const { rotGroup, faceGroup, morphPaths } = nodes;
-
-    // Settle back into crisp canonical Flower silhouette when aligned with a slide
-    if (Math.abs(exact - nearest) < 0.005) {
-      const { pathD } = buildMorphingMascotState(1, 0);
-      morphPaths?.forEach((el) => el.setAttribute('d', pathD));
-      rotGroup?.setAttribute('transform', 'rotate(0 160 160)');
-      faceGroup?.setAttribute('transform', 'rotate(0 160 160) scale(1)');
-      return;
-    }
-
-    const segIdx = Math.min(SLIDE_COUNT - 1, Math.max(1, Math.floor(exact) + 1));
-    const localU = exact - Math.floor(exact);
-    const { pathD, bodyRotateDeg } = buildMorphingMascotState(segIdx, localU);
-    morphPaths?.forEach((el) => el.setAttribute('d', pathD));
-    rotGroup?.setAttribute('transform', `rotate(${bodyRotateDeg.toFixed(1)} 160 160)`);
-
-    const faceWobble = Math.sin(localU * Math.PI) * 7;
-    const scaleBoost = 1 + Math.sin(localU * Math.PI) * 0.14;
-    faceGroup?.setAttribute(
-      'transform',
-      `translate(160 160) rotate(${faceWobble.toFixed(1)}) scale(${scaleBoost.toFixed(3)}) translate(-160 -160)`
-    );
   }, []);
 
   const jumpToSlide = useCallback(
@@ -565,9 +527,8 @@ export default function RythamoSlideStoryPage() {
     { scope: pinWrapRef, dependencies: [isReduced, syncMorphAtProgress] }
   );
 
-  // Sync mascot contour when style or settled slide changes
+  // Sync mascot expression when style or settled slide changes
   useEffect(() => {
-    morphNodesRef.current = { rotGroup: null, faceGroup: null, morphPaths: null };
     if (isReduced || !tlRef.current) return;
     syncMorphAtProgress(tlRef.current.progress());
   }, [mascotStyle, isReduced, syncMorphAtProgress]);
@@ -703,6 +664,7 @@ export default function RythamoSlideStoryPage() {
           {!isReduced && (
             <div
               ref={mascotRef}
+              data-mascot-fit="true"
               className="flex absolute left-0 top-0 z-[80] w-48 h-48 sm:w-72 sm:h-72 items-center justify-center pointer-events-none"
             >
               <div
@@ -716,7 +678,7 @@ export default function RythamoSlideStoryPage() {
                   hoverExpression="wink"
                   surface={meta.surface}
                   nonScalingStroke={true}
-                  alive={false}
+                  alive={true}
                   size={320}
                   className="w-full h-full"
                   label="Rythamo Studio mascot"

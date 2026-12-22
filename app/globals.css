@@ -171,7 +171,19 @@ body::-webkit-scrollbar {
   animation: mascotBlinkCursor 1.1s steps(2, end) infinite;
 }
 
-/* Lively GPU-composited mascot idle personality across routes & slides */
+/* 3D mascot slots: static 3D poster first; the single shared WebGL layer hides it when live */
+.mascot-slot-poster {
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+.mascot-slot[data-mascot-3d-active="true"] .mascot-slot-poster {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mascot-slot-poster {
+    transition: none;
+  }
+}
 @keyframes mascotAliveFloat {
   0%, 100% {
     transform: translateY(0px) rotate(-3deg) scale(1);

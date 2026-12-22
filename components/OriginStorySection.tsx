@@ -99,7 +99,7 @@ export default function OriginStorySection({ mascotStyle }: OriginStorySectionPr
                   hoverExpression="delight"
                   surface="indigo"
                   size={84}
-                  label="Pushpa-CLI illustrating rhythm synchronization"
+                  label="Rythamo Studio mascot illustrating rhythm synchronization"
                 />
               </div>
             </div>
