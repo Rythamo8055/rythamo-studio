@@ -90,6 +90,7 @@ export default function Navbar({
           { label: 'Tech & Ecosystem', href: '/#stack', slideIdx: 1 },
           { label: 'Why Rythamo', href: '/#story', slideIdx: 2 },
           { label: 'Services Page', href: '/services/' },
+          { label: 'Plans & Pricing', href: '/services/#plans' },
           { label: 'Selected Work Page', href: '/work/' },
         ],
       },

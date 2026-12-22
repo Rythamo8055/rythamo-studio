@@ -7,30 +7,9 @@ import ServicesShowcaseSection from '@/components/ServicesShowcaseSection';
 import PushpaMascot from '@/components/PushpaMascot';
 import type { MascotStyleVariant } from '@/lib/mascotTypes';
 import AnswerBlocks from '@/components/AnswerBlocks';
+import PlansSection from '@/components/PlansSection';
+import { SERVICE_FAQS } from '@/lib/plans';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
-
-const SERVICE_ANSWERS = [
-  {
-    question: "What does Rythamo Studio build?",
-    answer:
-      "Rythamo Studio builds custom mobile apps and web platforms for growing businesses. The flagship offer, Custom Mobile & Web Software, covers one core workflow — app, backend, launch and Play Store pack. The door-opener covers fast Next.js websites and product overhauls.",
-  },
-  {
-    question: "How does pricing work?",
-    answer:
-      "Rythamo Studio does not quote a build price before understanding the scope. A free 20-minute Rhythm Call comes first, then a paid Rhythm Audit — credited to the build if you proceed — and a one-page Blueprint with fixed scope, timeline and price.",
-  },
-  {
-    question: "How long does a project take?",
-    answer:
-      "Websites and product overhauls are fixed packages delivered in 1–3 weeks. App builds and larger platforms get their timeline in the Blueprint. After you accept the build, launch takes 2–5 days for a web deploy or Google Play submission, including handover.",
-  },
-  {
-    question: "What happens after launch?",
-    answer:
-      "Thirty days of launch support are included. For ongoing work, Rhythm Care is an optional monthly plan covering releases, dependency and OS updates, monitoring, store listing updates and small improvements, reviewed once a month. Cancel anytime with 30 days' notice.",
-  },
-];
 
 export default function DedicatedServicesPage() {
   const [mascotStyle, setMascotStyle] = useState<MascotStyleVariant>('outline');
@@ -57,13 +36,23 @@ export default function DedicatedServicesPage() {
               </h1>
 
               <p className="text-base sm:text-lg lg:text-xl text-[#F2E7E1]/88 max-w-2xl leading-relaxed">
-                From Flutter and Kotlin Android apps on Google Play to sub-second Next.js websites, Material 3 Expressive motion, and Python/FastAPI AI workflows &mdash; engineered directly for Indian businesses and global founders.
+                Custom Flutter and Kotlin Android apps, sub-second Next.js websites, Material 3
+                Expressive UI and FastAPI backends for businesses in India and worldwide &mdash;
+                offered as three standard plans starting at ₹75,000 for websites, ₹2,00,000 for
+                custom builds and ₹8,000/mo for care (international: $2,000 / $6,000 / $750/mo).
               </p>
 
               <div className="flex flex-wrap gap-3 pt-1">
                 <Link
-                  href="/work/"
+                  href="#plans"
                   className="m3-btn-primary min-h-[46px] px-6 bg-[#FF9B29] text-[#161968] hover:bg-[#FFFFFF] font-extrabold text-sm inline-flex items-center gap-2"
+                >
+                  <span>See the Three Plans</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+                <Link
+                  href="/work/"
+                  className="m3-btn-outlined min-h-[46px] px-6 border-2 border-[#F2E7E1]/45 text-[#F2E7E1] hover:border-[#FF9B29] hover:text-[#FF9B29] font-extrabold text-sm inline-flex items-center gap-2"
                 >
                   <span>Explore Selected Work</span>
                   <ArrowRight className="w-4 h-4" />
@@ -86,11 +75,13 @@ export default function DedicatedServicesPage() {
           </div>
         </section>
 
+        <PlansSection />
+
         <AnswerBlocks
           id="service-answers"
           title="The short answers."
-          lede="Plain answers to the questions we hear first — the same facts stated in our services, process and structured data."
-          items={SERVICE_ANSWERS}
+          lede="Plain answers on plans, pricing, timelines and what happens after launch — the same facts stated in our structured data."
+          items={SERVICE_FAQS}
         />
 
         <ServicesShowcaseSection mascotStyle={mascotStyle} />

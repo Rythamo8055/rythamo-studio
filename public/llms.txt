@@ -8,7 +8,7 @@ Rythamo (Vishnu Vardhan M) is an AI systems and fullstack engineer who builds ev
 
 - [Home](https://rythamo.qzz.io/): Rythamo Studio overview, services, capabilities, and selected work
 - [Studio Team](https://rythamo.qzz.io/team/): Meet Vishnu Vardhan M (Rythamo) and the engineering bench
-- [Services](https://rythamo.qzz.io/services/): Software and app engineering services
+- [Services, Plans & Pricing](https://rythamo.qzz.io/services/): Three standard plans, starting anchors, add-ons and software engineering services
 - [Work](https://rythamo.qzz.io/work/): Selected apps and platforms
 - [Facts](https://rythamo.qzz.io/facts/): Plain entity record — studio, founder, offers, apps and contact as subject–predicate–object facts
 - [Privacy](https://rythamo.qzz.io/privacy/): Privacy overview for the website and apps
@@ -23,6 +23,15 @@ Rythamo (Vishnu Vardhan M) is an AI systems and fullstack engineer who builds ev
 - **Mobile Applications**: Cross-platform Flutter and native Android/iOS apps (e.g., Rythamo Day on Google Play)
 - **Web Engineering**: High-performance Next.js static and fullstack web applications
 - **Design & Motion**: Material 3 Expressive design systems, kinetic typography, and interactive motion
+
+## Standard Plans & Starting Anchors (India INR / international USD)
+
+- **Website Launch** — from ₹75,000 / $2,000: custom Next.js website or full overhaul (not a template), home + up to 4 supporting pages, mobile-first layouts, speed and Core Web Vitals pass, on-page SEO and AI-search basics (schema, sitemap, robots, llms.txt, answer blocks), contact path, Cloudflare Pages or Vercel deployment with domain/DNS/SSL, handover and 30 days launch support. Typical shape: 1–3 weeks, fixed package.
+- **Custom Build** — from ₹2,00,000 / $6,000: Rhythm Call + paid Rhythm Audit (credited to the build) + one-page Blueprint; one core workflow on one platform (Flutter/Kotlin Android app or Next.js web platform), backend and data model, sign-in/roles only where needed, one core integration, offline where it matters, weekly demos, QA, launch + Play listing pack, source code/docs and 30 days launch support.
+- **Rhythm Audit** — ₹25,000 / $750: paid 2–3 day audit with a one-page Blueprint, credited to the build if you proceed.
+- **Rhythm Care** — from ₹8,000/mo for sites ($750/mo) or ₹15,000/mo for apps ($1,250/mo): one agreed monthly priority (6–8 hrs/mo sites, 8–12 hrs/mo apps), dependency/framework/OS updates, uptime/performance/error monitoring, Play Store listing maintenance, backup checks where supported, starting health check and one-page monthly review. Cancel with 30 days' notice.
+- **Add-ons** — quoted separately and included only when written into the Blueprint or Care scope. Examples: copywriting, brand refresh, extra pages, CMS/blog hub, extra workflow or module, admin dashboard, extra roles, second platform or iOS, payments, eval-gated AI features, extra integrations, notifications, data migration, multi-language, analytics, motion/launch film, security review, ASO, training.
+- **Pricing rule** — anchors are starting points; the final fixed price is written in the one-page Blueprint. Prices exclude GST (India); third-party costs (domain, hosting, API, Play/Apple fees) are billed at actual or paid directly. Payment: websites 50% to start / 50% at launch; builds 40% at Blueprint sign-off / 40% at staging / 20% at launch; Care monthly in advance.
 
 ## Selected Projects
 

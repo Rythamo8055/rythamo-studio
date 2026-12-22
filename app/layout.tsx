@@ -132,29 +132,85 @@ export default function RootLayout({
         makesOffer: [
           {
             "@type": "Offer",
+            name: "Custom Build",
+            url: "https://rythamo.qzz.io/services/#plans",
+            description:
+              "One core workflow, one platform (Flutter/Kotlin Android or Next.js web), backend, one core integration, QA, launch and Play listing pack, source code and 30 days launch support. India from ₹2,00,000; international from $6,000.",
+            priceCurrency: "INR",
+            priceSpecification: {
+              "@type": "PriceSpecification",
+              minPrice: 200000,
+              priceCurrency: "INR",
+            },
             itemOffered: {
               "@type": "Service",
               name: "Custom Mobile & Web Software",
               description:
-                "Custom mobile apps and web platforms for one core workflow — app, backend, launch and store pack included.",
+                "Custom mobile apps and web platforms for one core workflow — app, backend, launch and store pack included. Scoped and fixed in a one-page Blueprint.",
             },
           },
           {
             "@type": "Offer",
+            name: "Website Launch",
+            url: "https://rythamo.qzz.io/services/#plans",
+            description:
+              "Custom Next.js website or full overhaul — home + up to 4 supporting pages, mobile-first layouts, Core Web Vitals pass, on-page SEO and AI-search basics, deployment, handover and 30 days launch support. India from ₹75,000; international from $2,000.",
+            priceCurrency: "INR",
+            priceSpecification: {
+              "@type": "PriceSpecification",
+              minPrice: 75000,
+              priceCurrency: "INR",
+            },
             itemOffered: {
               "@type": "Service",
               name: "High-Performance Websites & Product Overhauls",
               description:
-                "Fast, clean Next.js websites and overhauls delivered as a fixed package in 1–3 weeks.",
+                "Fast, clean Next.js websites and overhauls delivered as a fixed package, usually in 1–3 weeks.",
             },
           },
           {
             "@type": "Offer",
+            name: "Rhythm Audit",
+            url: "https://rythamo.qzz.io/services/#plans",
+            description:
+              "Paid 2–3 day audit with a one-page Blueprint, credited to the build if you proceed. India ₹25,000; international $750.",
+            priceCurrency: "INR",
+            priceSpecification: {
+              "@type": "PriceSpecification",
+              minPrice: 25000,
+              priceCurrency: "INR",
+            },
+            itemOffered: {
+              "@type": "Service",
+              name: "Rhythm Audit",
+              description:
+                "A paid 2–3 day audit and one-page Blueprint defining scope, screens, architecture, timeline and fixed price. Credited to the build if you proceed.",
+            },
+          },
+          {
+            "@type": "Offer",
+            name: "Rhythm Care",
+            url: "https://rythamo.qzz.io/services/#plans",
+            description:
+              "Optional monthly plan: one agreed priority (6–8 hrs site or 8–12 hrs app), dependency and OS updates, monitoring, Play listing upkeep, backup checks where supported, monthly review and 30-day cancellation. India from ₹8,000/mo (site) or ₹15,000/mo (app); international from $750/mo (site) or $1,250/mo (app).",
+            priceCurrency: "INR",
+            priceSpecification: {
+              "@type": "UnitPriceSpecification",
+              minPrice: 8000,
+              priceCurrency: "INR",
+              unitCode: "MON",
+              unitText: "month",
+              referenceQuantity: {
+                "@type": "QuantitativeValue",
+                value: 1,
+                unitCode: "MON",
+              },
+            },
             itemOffered: {
               "@type": "Service",
               name: "Rhythm Care",
               description:
-                "Optional monthly plan for releases, dependency updates, monitoring, store listing updates and small improvements.",
+                "Optional monthly plan for releases, dependency updates, monitoring, store listing updates and small improvements, reviewed once a month.",
             },
           },
         ],

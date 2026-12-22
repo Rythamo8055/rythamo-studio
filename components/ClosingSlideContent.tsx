@@ -157,6 +157,9 @@ export default function ClosingSlideContent({ isActive = true }: { isActive?: bo
           <Link href="/services/" className="hover:text-[#FF9B29]">
             Services
           </Link>
+          <Link href="/services/#plans" className="hover:text-[#FF9B29]">
+            Plans
+          </Link>
           <Link href="/work/" className="hover:text-[#FF9B29]">
             Work
           </Link>

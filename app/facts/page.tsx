@@ -45,7 +45,27 @@ const FACTS = [
   {
     subject: "Rythamo Studio",
     predicate: "offers",
-    object: "Custom Mobile & Web Software, High-Performance Websites & Product Overhauls, and Rhythm Care.",
+    object: "three standard plans — Website Launch (High-Performance Websites & Product Overhauls), Custom Build (Custom Mobile & Web Software), and Rhythm Care — with optional add-ons quoted separately.",
+  },
+  {
+    subject: "Rythamo Studio",
+    predicate: "publishes starting anchors",
+    object: "₹75,000 ($2,000) for Website Launch, ₹2,00,000 ($6,000) for Custom Build, and ₹8,000/mo for site care or ₹15,000/mo for app care ($750 / $1,250/mo).",
+  },
+  {
+    subject: "Rythamo Studio",
+    predicate: "prices the Rhythm Audit at",
+    object: "₹25,000 in India or $750 internationally, credited to the build if the client proceeds.",
+  },
+  {
+    subject: "Rythamo Studio",
+    predicate: "handles add-ons",
+    object: "as optional and quoted separately — included only when written into the Blueprint or Care scope.",
+  },
+  {
+    subject: "Rythamo Studio",
+    predicate: "quotes",
+    object: "a fixed price for the defined scope in the one-page Blueprint; prices exclude GST (India) and third-party costs (domain, hosting, API, Play/Apple fees) are billed at actual or paid directly.",
   },
   {
     subject: "Rythamo Day",
@@ -80,7 +100,7 @@ const FACTS = [
   {
     subject: "Rythamo Studio",
     predicate: "starts projects with",
-    object: "a free 20-minute Rhythm Call, a paid Rhythm Audit and a one-page Blueprint.",
+    object: "a free 20-minute Rhythm Call, a paid Rhythm Audit and a one-page Blueprint with fixed scope, timeline and price.",
   },
   {
     subject: "Rythamo Studio",
@@ -105,7 +125,7 @@ export default function FactsPage() {
     "@type": "AboutPage",
     name: "Rythamo Studio — Facts & Entity Record",
     url: "https://rythamo.qzz.io/facts/",
-    dateModified: "2026-12-22",
+    dateModified: "2026-12-23",
     about: { "@id": "https://rythamo.qzz.io/#studio" },
     mainEntity: { "@id": "https://rythamo.qzz.io/#studio" },
     isPartOf: { "@id": "https://rythamo.qzz.io/#website" },
@@ -163,7 +183,7 @@ export default function FactsPage() {
           A single, crawlable record of who Rythamo Studio is, what it builds, and what it has shipped. Each row states one subject–predicate–object fact so people and language models read the same thing.
         </p>
         <p className="mt-4 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#2329A8]/55">
-          Last reviewed · 22 December 2026
+          Last reviewed · 23 December 2026
         </p>
 
         <div className="mt-10 grid gap-12 lg:grid-cols-[minmax(0,1fr)_286px]">
@@ -213,6 +233,14 @@ export default function FactsPage() {
                   >
                     NewsGram · Ramannapalli on Google Play
                   </a>
+                </li>
+                <li>
+                  <Link
+                    href="/services/#plans"
+                    className="text-[#F2E7E1] underline decoration-[#FF9B29] underline-offset-4 hover:text-[#FF9B29]"
+                  >
+                    Plans, anchors &amp; add-ons
+                  </Link>
                 </li>
                 <li>
                   <Link
