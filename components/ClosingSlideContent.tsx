@@ -15,14 +15,14 @@ export default function ClosingSlideContent({ isActive = true }: { isActive?: bo
   const [copied, setCopied] = useState(false);
 
   const handleCopy = () => {
-    navigator.clipboard?.writeText('mailforservices8055@gmail.com');
+    navigator.clipboard?.writeText('rythamolinux@gmail.com');
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
 
   const handleSlideEmail = async () => {
-    navigator.clipboard?.writeText('mailforservices8055@gmail.com');
-    window.location.href = 'mailto:mailforservices8055@gmail.com';
+    navigator.clipboard?.writeText('rythamolinux@gmail.com');
+    window.location.href = 'mailto:rythamolinux@gmail.com';
   };
 
   return (
@@ -138,7 +138,7 @@ export default function ClosingSlideContent({ isActive = true }: { isActive?: bo
             className="m3-btn-outlined min-h-[48px] sm:min-h-[58px] px-5 sm:px-6 py-2 border-2 border-[#F2E7E1]/60 bg-[#161968]/88 text-[#F2E7E1] hover:border-[#FF9B29] hover:text-[#FF9B29] font-mono text-[11px] sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer backdrop-blur-[2px] shadow-lg"
           >
             {copied ? <Check className="w-4 h-4 text-[#FF9B29]" /> : <Copy className="w-4 h-4" />}
-            <span>{copied ? 'Copied!' : 'Copy mailforservices8055@gmail.com'}</span>
+            <span>{copied ? 'Copied!' : 'Copy rythamolinux@gmail.com'}</span>
           </button>
         </div>
       </div>
@@ -179,6 +179,12 @@ export default function ClosingSlideContent({ isActive = true }: { isActive?: bo
           >
             LinkedIn
           </a>
+          <Link href="/privacy/" className="hover:text-[#FF9B29]">
+            Privacy
+          </Link>
+          <Link href="/terms/" className="hover:text-[#FF9B29]">
+            Terms
+          </Link>
         </nav>
       </footer>
     </div>

@@ -16,7 +16,7 @@ export default function FooterSection({ mascotStyle }: FooterSectionProps) {
   const [copied, setCopied] = useState(false);
 
   const handleCopy = () => {
-    navigator.clipboard?.writeText('mailforservices8055@gmail.com');
+    navigator.clipboard?.writeText('rythamolinux@gmail.com');
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
@@ -67,7 +67,7 @@ export default function FooterSection({ mascotStyle }: FooterSectionProps) {
 
           <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
             <a
-              href="mailto:mailforservices8055@gmail.com"
+              href="mailto:rythamolinux@gmail.com"
               className="ry-interactive min-h-[50px] px-7 py-3 rounded-full bg-[#FF9B29] text-[#2329A8] font-bold text-sm inline-flex items-center gap-2.5 shadow-xl"
             >
               <Mail className="w-4 h-4" />
@@ -80,7 +80,7 @@ export default function FooterSection({ mascotStyle }: FooterSectionProps) {
               className="ry-interactive min-h-[50px] px-6 py-3 rounded-full border-2 border-[#F2E7E1]/35 text-[#F2E7E1] hover:border-[#FF9B29] hover:text-[#FF9B29] font-mono text-xs font-bold inline-flex items-center gap-2 cursor-pointer"
             >
               {copied ? <Check className="w-4 h-4 text-[#FF9B29]" /> : <Copy className="w-4 h-4" />}
-              <span>{copied ? 'Copied: mailforservices8055@gmail.com' : 'Copy mailforservices8055@gmail.com'}</span>
+              <span>{copied ? 'Copied: rythamolinux@gmail.com' : 'Copy rythamolinux@gmail.com'}</span>
             </button>
           </div>
         </div>
@@ -132,6 +132,12 @@ export default function FooterSection({ mascotStyle }: FooterSectionProps) {
           >
             GitHub
           </a>
+          <Link href="/privacy/" className="hover:text-[#FF9B29] transition-colors">
+            Privacy
+          </Link>
+          <Link href="/terms/" className="hover:text-[#FF9B29] transition-colors">
+            Terms
+          </Link>
         </nav>
 
         <div className="text-[#F2E7E1]/65">

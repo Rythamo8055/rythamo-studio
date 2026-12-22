@@ -8,6 +8,12 @@ Rythamo (Vishnu Vardhan M) is an AI systems and fullstack engineer who builds ev
 
 - [Home](https://rythamo.qzz.io/): Rythamo Studio overview, services, capabilities, and selected work
 - [Studio Team](https://rythamo.qzz.io/team/): Meet Vishnu Vardhan M (Rythamo) and the engineering bench
+- [Services](https://rythamo.qzz.io/services/): Software and app engineering services
+- [Work](https://rythamo.qzz.io/work/): Selected apps and platforms
+- [Privacy](https://rythamo.qzz.io/privacy/): Privacy overview for the website and apps
+- [Rythamo Day Privacy Policy](https://rythamo.qzz.io/privacy/rythamo-day/): Local-first journal privacy policy
+- [NewsGram Privacy Policy](https://rythamo.qzz.io/privacy/newsgram/): Community news app privacy policy, including account deletion
+- [Terms of Service](https://rythamo.qzz.io/terms/): Terms for the website and apps
 - [Sitemap](https://rythamo.qzz.io/sitemap.xml): XML sitemap for search crawlers
 
 ## Services & Capabilities
@@ -30,7 +36,7 @@ Rythamo (Vishnu Vardhan M) is an AI systems and fullstack engineer who builds ev
 - [GitHub](https://github.com/Rythamo8055)
 - [LinkedIn](https://linkedin.com/in/vishnu-vardhan8055)
 - [Peerlist](https://peerlist.io/rythamo)
-- [Contact Email](mailto:mailforservices8055@gmail.com)
+- [Contact Email](mailto:rythamolinux@gmail.com)
 
 ## Entity Disambiguation
 

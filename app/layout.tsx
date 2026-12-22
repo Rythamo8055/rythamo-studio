@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import "./legal.css";
 
 const archivo = localFont({
   src: "./fonts/Archivo-Variable.ttf",
@@ -113,7 +114,7 @@ export default function RootLayout({
         url: "https://rythamo.qzz.io",
         logo: "https://rythamo.qzz.io/icon-512.png",
         image: "https://rythamo.qzz.io/og-image.png",
-        email: "mailforservices8055@gmail.com",
+        email: "rythamolinux@gmail.com",
         description:
           "Software & app engineering studio building custom mobile applications, fast websites, and Material 3 UI systems to digitize businesses in rhythm with their customers.",
         areaServed: ["IN", "Global"],
