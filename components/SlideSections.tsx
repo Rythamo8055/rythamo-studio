@@ -319,74 +319,60 @@ export function ServicesSlideContent({
           </div>
         </button>
       );
-
-      if (i === 1) {
-        items.push(
-          <button
-            key="mascot-grid-happy"
-            type="button"
-            onClick={() => setSelected((prev) => (prev + 1) % SERVICE_ITEMS.length)}
-            aria-label="Rythamo mascot tile — cycle capability"
-            className="w-full h-full flex items-center justify-center bg-[#161968] cursor-pointer hover:bg-[#1e2385] transition-colors"
-          >
-            <PushpaMascot
-              styleVariant="solid"
-              surface="indigo"
-              expression="happy"
-              hoverExpression="excited"
-              size={84}
-              alive={true}
-              label="Rythamo mascot inside services grid"
-              className="w-[74%] h-[74%]"
-            />
-          </button>
-        );
-      } else if (i === 5) {
-        items.push(
-          <button
-            key="mascot-grid-wink"
-            type="button"
-            onClick={() => setSelected((prev) => (prev + 1) % SERVICE_ITEMS.length)}
-            aria-label="Rythamo mascot wink tile — cycle capability"
-            className="w-full h-full flex items-center justify-center bg-[#FF9B29] cursor-pointer hover:bg-[#ffaa47] transition-colors"
-          >
-            <PushpaMascot
-              styleVariant="solid"
-              surface="saffron"
-              expression="wink"
-              hoverExpression="excited"
-              size={84}
-              alive={true}
-              label="Rythamo winking mascot inside services grid"
-              className="w-[74%] h-[74%]"
-            />
-          </button>
-        );
-      }
     });
     return items;
   }, [selected]);
 
   return (
     <div className="w-full h-full lg:h-auto mx-0 px-0 flex flex-col justify-between lg:justify-center gap-2 sm:gap-6 lg:gap-8">
-      <div className="px-5 sm:px-8 lg:px-14 xl:px-16 flex items-center sm:items-end justify-between gap-3 sm:gap-6 flex-shrink-0">
-        <div>
-          <h2 className="text-xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[#F2E7E1] leading-tight">
-            What we engineer &amp; deliver.
-          </h2>
-        </div>
-
-        {/* Large guiding mascot landing waypoint on Slide 3 */}
-        <div
-          data-mascot-marker="3"
-          className="flex w-16 h-16 sm:w-36 sm:h-36 lg:w-44 lg:h-44 rounded-2xl flex-shrink-0"
-          aria-hidden="true"
-        />
+      <div className="px-5 sm:px-8 lg:px-14 xl:px-16 flex items-center justify-between gap-3 sm:gap-6 flex-shrink-0">
+        <h2 className="text-xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[#F2E7E1] leading-tight">
+          What we engineer &amp; deliver.
+        </h2>
       </div>
 
       <div className="grid grid-cols-1 grid-rows-[auto_1fr] lg:grid-rows-none lg:grid-cols-12 gap-2.5 sm:gap-6 lg:gap-8 items-stretch flex-1 lg:flex-initial min-h-0">
-        {/* Edge-to-Edge Interactive React Bits <GridMotion /> in Tightly Packed Coherent M3 Shapes + Mascots */}
-        <div className="lg:col-span-6 relative w-full h-[132px] sm:h-[380px] lg:h-[545px]">
+        {/* Mobile: clean readable capability selector (no cropped/tilted tiles) */}
+        <div className="sm:hidden grid grid-cols-2 gap-2.5 px-5">
+          {SERVICE_ITEMS.map((item, idx) => {
+            const isSel = selected === idx;
+            const meta = SERVICE_TAB_META[idx];
+            const Icon = meta.Icon;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setSelected(idx)}
+                aria-pressed={isSel}
+                className={`flex items-center gap-3 rounded-[18px] border-2 px-3.5 py-3 text-left transition-colors ${
+                  isSel
+                    ? 'bg-[#FF9B29] border-[#F2E7E1] text-[#161968]'
+                    : 'bg-[#161968] border-[#F2E7E1]/20 text-[#F2E7E1]'
+                }`}
+              >
+                <span className="relative flex h-9 w-9 flex-shrink-0 items-center justify-center">
+                  <svg viewBox="0 0 1 1" className="absolute inset-0 h-full w-full" aria-hidden="true">
+                    <path
+                      d={M3_COHERENT_SHAPES_UNIT[meta.shape]}
+                      fill={isSel ? '#161968' : '#FF9B29'}
+                    />
+                  </svg>
+                  <Icon
+                    className={`relative h-3.5 w-3.5 stroke-[2.4] ${
+                      isSel ? 'text-[#FF9B29]' : 'text-[#161968]'
+                    }`}
+                  />
+                </span>
+                <span className="text-[12px] font-extrabold leading-tight tracking-tight">
+                  {item.title}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Tablet / desktop: Edge-to-Edge Interactive React Bits <GridMotion /> in Coherent M3 Shapes */}
+        <div className="hidden sm:block lg:col-span-6 relative w-full h-[380px] lg:h-[545px]">
           <GridMotion
             items={gridItems}
             rows={3}
@@ -412,8 +398,14 @@ export function ServicesSlideContent({
 
         {/* Enlarged Right Khadi Service Card (fits comfortably on mobile + desktop) */}
         <div className="lg:col-span-6 px-0 sm:px-8 lg:pl-0 lg:pr-14 xl:pr-16 flex flex-1 lg:flex-initial min-h-0">
-          <div className="w-full flex-1 lg:flex-initial rounded-t-[24px] rounded-b-none sm:rounded-[32px] lg:rounded-[34px] bg-[#F2E7E1] text-[#2329A8] px-5 pt-4 pb-5 sm:p-8 lg:p-11 lg:min-h-[545px] flex flex-col justify-between gap-2.5 sm:gap-6">
-            <div>
+          <div className="relative w-full flex-1 lg:flex-initial rounded-t-[24px] rounded-b-none sm:rounded-[32px] lg:rounded-[34px] bg-[#F2E7E1] text-[#2329A8] px-5 pt-4 pb-5 sm:p-8 lg:p-11 lg:min-h-[545px] flex flex-col justify-between gap-2.5 sm:gap-6">
+            {/* Travelling 3D mascot lands inside the card on this slide and roams here */}
+            <div
+              data-mascot-marker="3"
+              className="pointer-events-none absolute right-3 top-[55%] -translate-y-1/2 sm:right-5 sm:top-[56%] lg:right-7 flex h-16 w-16 sm:h-24 sm:w-24 lg:h-28 lg:w-28 items-center justify-center rounded-2xl"
+              aria-hidden="true"
+            />
+            <div className="relative z-10">
               {/* Compact Sculpted Material 3 Expressive Capability Dock */}
               <div
                 className="flex items-center gap-2 sm:gap-3.5 mb-2.5 sm:mb-6"
@@ -469,10 +461,10 @@ export function ServicesSlideContent({
               <h3 className="text-xl sm:text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight">
                 {active.title}
               </h3>
-              <p className="text-[13px] sm:text-lg lg:text-xl text-[#2329A8]/85 mt-1.5 sm:mt-4 leading-snug sm:leading-relaxed max-w-xl">
+              <p className="mt-1.5 max-w-[68%] text-[13px] leading-snug text-[#2329A8]/85 sm:mt-4 sm:max-w-[64%] sm:text-lg sm:leading-relaxed lg:text-xl">
                 {active.summary}
               </p>
-              <p className="font-mono text-[10px] sm:text-xs font-bold uppercase tracking-[0.14em] text-[#2329A8]/65 mt-2 sm:mt-4">
+              <p className="mt-2 max-w-[68%] font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#2329A8]/65 sm:mt-4 sm:max-w-[64%] sm:text-xs">
                 {active.scope}
               </p>
             </div>
@@ -500,7 +492,13 @@ export function ServicesSlideContent({
   );
 }
 
-export function TeamSlideContent({ isActive = true }: { isActive?: boolean }) {
+export function TeamSlideContent({
+  isActive = true,
+  mascotStyle = 'outline',
+}: {
+  isActive?: boolean;
+  mascotStyle?: MascotStyleVariant;
+}) {
   const [activeIdx, setActiveIdx] = useState(0);
   const maker = TEAM_MAKERS[activeIdx] ?? TEAM_MAKERS[0];
 
@@ -554,7 +552,7 @@ export function TeamSlideContent({ isActive = true }: { isActive?: boolean }) {
                 }`}
               >
                 <PushpaMascot
-                  styleVariant="solid"
+                  styleVariant={mascotStyle}
                   surface={isSel ? 'saffron' : 'khadi'}
                   expression={m.expression}
                   alive={false}

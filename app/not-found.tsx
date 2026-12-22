@@ -32,7 +32,7 @@ export default function NotFoundPage() {
         {/* Free-floating lively mascot without container box */}
         <div className="lg:col-span-5 flex flex-col items-center justify-center">
           <PushpaMascot
-            styleVariant="solid"
+            styleVariant="outline"
             expression={exp}
             hoverExpression="wink"
             surface="indigo"

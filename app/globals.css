@@ -178,6 +178,7 @@ body::-webkit-scrollbar {
 }
 .mascot-slot[data-mascot-3d-active="true"] .mascot-slot-poster {
   opacity: 0;
+  transition-duration: 0.08s;
 }
 @media (prefers-reduced-motion: reduce) {
   .mascot-slot-poster {

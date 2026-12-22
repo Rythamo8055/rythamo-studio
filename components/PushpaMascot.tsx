@@ -45,14 +45,11 @@ function resolvePreset(
   styleVariant: MascotStyleVariant,
   surface: MascotSurface
 ): Mascot3DPreset {
+  // One consistent finish by default: Clay Saffron everywhere.
+  // Khadi Ceramic is only used for contrast on Saffron tiles or when the user
+  // toggles the companion finish globally.
   if (surface === 'saffron') return 'neumorphic';
-  if (
-    (styleVariant === 'solid' || styleVariant === 'soft-tonal') &&
-    surface !== 'khadi' &&
-    surface !== 'mono-light'
-  ) {
-    return 'neumorphic';
-  }
+  if (styleVariant === 'solid' || styleVariant === 'soft-tonal') return 'neumorphic';
   return 'clay';
 }
 
@@ -65,7 +62,7 @@ function resolvePreset(
  * the live procedural 3D mascot — one renderer for the whole page.
  */
 export default function PushpaMascot({
-  styleVariant = 'solid',
+  styleVariant = 'outline',
   expression = 'ready',
   hoverExpression,
   surface = 'indigo',

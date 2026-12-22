@@ -869,7 +869,7 @@ export default function RythamoSlideStoryPage() {
             data-slide="4"
             className={`${slideContainerCls} bg-[#F2E7E1] z-[50]`}
           >
-            <TeamSlideContent isActive={isNearTeam} />
+            <TeamSlideContent isActive={isNearTeam} mascotStyle={mascotStyle} />
           </section>
 
           {/* SLIDE 5: 04. SELECTED WORK SHOWCASE (FLOWING MENU + HEATWAVE + MASCOT TRICKS) */}

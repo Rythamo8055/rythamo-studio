@@ -153,7 +153,7 @@ export default function TeamSection({
                   }`}
                 >
                   <PushpaMascot
-                    styleVariant="solid"
+                    styleVariant={mascotStyle}
                     surface={isSel ? 'saffron' : 'khadi'}
                     expression={m.expression}
                     alive={false}

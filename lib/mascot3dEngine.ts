@@ -166,6 +166,28 @@ function normalizeExpression(expression: string): string {
   return 'happy';
 }
 
+type ShapeKey = 'flower_brace' | 'very_sunny' | 'cookie9' | 'clover4' | 'soft_burst';
+
+const SHAPE_FOR_EXPRESSION: Record<string, ShapeKey> = {
+  happy: 'flower_brace',
+  wink: 'flower_brace',
+  ready: 'very_sunny',
+  thinking: 'very_sunny',
+  excited: 'cookie9',
+  focused: 'cookie9',
+  rhythm: 'clover4',
+  delight: 'soft_burst',
+  surprised: 'soft_burst',
+};
+
+const SHAPE_CYCLE: ShapeKey[] = ['flower_brace', 'very_sunny', 'cookie9', 'clover4', 'soft_burst'];
+
+function easeOutBack(t: number): number {
+  const c1 = 1.65;
+  const c3 = c1 + 1;
+  return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+}
+
 function meanRadius(arr: Float32Array): number {
   let sum = 0;
   for (let i = 0; i < arr.length; i++) sum += arr[i];
@@ -317,8 +339,14 @@ export function createMascot3DEngine(
 
   const initialShape = DATA.shapes.flower_brace;
   const currentRadii = new Float32Array(initialShape);
-  const cachedWideRadii = smoothRadiiPeriodic(currentRadii, 52);
-  const cachedMeanRadius = meanRadius(currentRadii);
+  const targetRadii = new Float32Array(initialShape);
+  const startRadii = new Float32Array(initialShape);
+  let cachedWideRadii = smoothRadiiPeriodic(currentRadii, 52);
+  let cachedMeanRadius = meanRadius(currentRadii);
+  const syncSurfaceCache = () => {
+    cachedWideRadii = smoothRadiiPeriodic(currentRadii, 52);
+    cachedMeanRadius = meanRadius(currentRadii);
+  };
 
   const samplePolarRadius = (theta: number): number => {
     const twoPi = Math.PI * 2;
@@ -588,10 +616,11 @@ export function createMascot3DEngine(
   const baseEyePos = new THREE.Vector3();
   const baseMouthPos = new THREE.Vector3();
 
-  const state: { preset: Mascot3DPreset; expression: string; alive: boolean } = {
+  const state: { preset: Mascot3DPreset; expression: string; alive: boolean; shape: ShapeKey } = {
     preset: 'clay',
     expression: 'happy',
     alive: true,
+    shape: 'flower_brace',
   };
 
   const computeGroupCenter = (
@@ -861,7 +890,10 @@ export function createMascot3DEngine(
   let twirlProgress = 0;
   let tempExpr: string | null = null;
   let tempExprUntil = 0;
+  let tempShape: ShapeKey | null = null;
   let currentRequestedExpr = 'happy';
+  let morphProgress = 1;
+  let swirlProgress = 0;
   const lookTarget = new THREE.Vector2(0, 0);
   const lookSmooth = new THREE.Vector2(0, 0);
 
@@ -874,6 +906,17 @@ export function createMascot3DEngine(
   let smoothBankZ = 0;
   let smoothTiltX = 0;
   const scaleVec = new THREE.Vector3();
+
+  const morphToShape = (shapeKey: ShapeKey, spin = true) => {
+    if (state.shape === shapeKey) return;
+    const target = DATA.shapes[shapeKey];
+    if (!target) return;
+    state.shape = shapeKey;
+    startRadii.set(currentRadii);
+    targetRadii.set(target);
+    morphProgress = 0;
+    if (spin) swirlProgress = 1;
+  };
 
   const setExpression = (exprKey: string) => {
     if (state.expression === exprKey) return;
@@ -889,6 +932,10 @@ export function createMascot3DEngine(
     burstSparkles(celebrate ? 1.25 : 0.95);
     tempExpr = celebrate ? 'delight' : 'excited';
     tempExprUntil = performance.now() + (celebrate ? 920 : 620);
+    const baseShape = SHAPE_FOR_EXPRESSION[currentRequestedExpr] ?? 'flower_brace';
+    const nextIdx = (SHAPE_CYCLE.indexOf(baseShape) + 1) % SHAPE_CYCLE.length;
+    tempShape = celebrate ? 'soft_burst' : SHAPE_CYCLE[nextIdx];
+    swirlProgress = 1;
     setExpression(tempExpr);
   };
 
@@ -905,9 +952,28 @@ export function createMascot3DEngine(
 
     const requested = normalizeExpression(frame.expression);
     if (requested !== currentRequestedExpr) currentRequestedExpr = requested;
-    if (tempExpr && now >= tempExprUntil) tempExpr = null;
+    if (tempExpr && now >= tempExprUntil) {
+      tempExpr = null;
+      tempShape = null;
+    }
     const activeExpr = tempExpr ?? requested;
     if (activeExpr !== state.expression) setExpression(activeExpr);
+
+    const baseShape = SHAPE_FOR_EXPRESSION[requested] ?? 'flower_brace';
+    const targetShape = tempExpr && tempShape ? tempShape : baseShape;
+    if (targetShape !== state.shape) morphToShape(targetShape, true);
+
+    // Smooth Material 3 shape morph (Flower × {} ↔ VerySunny ↔ Cookie9 ↔ Clover4 ↔ SoftBurst).
+    if (morphProgress < 1) {
+      morphProgress = Math.min(1, morphProgress + dt * 2.2);
+      const k = easeOutBack(morphProgress);
+      for (let i = 0; i < N_ANG; i++) {
+        currentRadii[i] = startRadii[i] + (targetRadii[i] - startRadii[i]) * k;
+      }
+      syncSurfaceCache();
+      updatePillowGeometry(bodyGeo, currentRadii);
+      if (morphProgress >= 1) rebuildFace(state.expression);
+    }
 
     const span = visibleSpanAtZ0();
     const w = Math.max(1, window.innerWidth);
@@ -954,13 +1020,25 @@ export function createMascot3DEngine(
       const u = 1.0 - twirlProgress;
       extraTwirl = (u * u * (3 - 2 * u)) * Math.PI * 2;
     }
+    let extraSwirl = 0;
+    if (swirlProgress > 0) {
+      swirlProgress = Math.max(0, swirlProgress - dt * 1.35);
+      const u = 1.0 - swirlProgress;
+      extraSwirl = (u * u * (3 - 2 * u)) * Math.PI * 2;
+    }
 
-    mascotRoot.rotation.y = smoothTurnY + extraTwirl;
+    mascotRoot.rotation.y = smoothTurnY + extraTwirl + extraSwirl;
     mascotRoot.rotation.z = smoothBankZ;
     mascotRoot.rotation.x = smoothTiltX;
 
     const hoverScale = frame.hovered ? 1.05 : 1.0;
-    mascotRoot.position.y = (state.alive ? Math.sin(t * 2.0) * 0.065 : 0) * baseSc;
+    // Gentle bounded roam so the mascot feels alive inside its own slot/box.
+    const sizeWorld = baseSc * MODEL_DIAMETER;
+    const roamAmp = 0.075 * sizeWorld;
+    mascotRoot.position.x = state.alive ? Math.sin(t * 0.72) * roamAmp : 0;
+    const roamY = state.alive ? Math.cos(t * 0.94) * roamAmp * 0.72 : 0;
+    mascotRoot.position.y =
+      (state.alive ? Math.sin(t * 2.0) * 0.065 : 0) * baseSc + roamY;
     if (clickHop > 0) {
       clickHop = Math.max(0, clickHop - dt * 2.4);
       const s = Math.sin(clickHop * Math.PI);

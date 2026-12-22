@@ -110,6 +110,21 @@ function getMeasureRect(el: HTMLElement): DOMRect {
   return (fitEl ?? el).getBoundingClientRect();
 }
 
+function isCoveredByAnotherSlide(el: HTMLElement, rect: DOMRect): boolean {
+  // Homepage slides stack over each other; a covered slide's mascot slot must not
+  // hijack the single shared 3D canvas (prevents "double mascot" ghosts).
+  const slide = el.closest('[data-slide]');
+  if (!slide) return false;
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+  const cx = Math.min(vw - 1, Math.max(0, rect.left + rect.width / 2));
+  const cy = Math.min(vh - 1, Math.max(0, rect.top + rect.height / 2));
+  const top = document.elementFromPoint(cx, cy);
+  if (!top) return false;
+  const topSlide = top.closest('[data-slide]');
+  return Boolean(topSlide && topSlide !== slide);
+}
+
 function pickCandidate(): Candidate | null {
   if (typeof window === 'undefined') return null;
   const vw = window.innerWidth;
@@ -121,6 +136,7 @@ function pickCandidate(): Candidate | null {
     if (props.ghostWhite) continue;
     if (!isEffectivelyVisible(el)) continue;
     const rect = getMeasureRect(el);
+    if (isCoveredByAnotherSlide(el, rect)) continue;
     if (rect.width < 4 || rect.height < 4) continue;
     const minDim = Math.min(rect.width, rect.height);
     if (minDim < MIN_SLOT_PX) continue;
