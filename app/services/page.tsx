@@ -38,8 +38,8 @@ export default function DedicatedServicesPage() {
               <p className="text-base sm:text-lg lg:text-xl text-[#F2E7E1]/88 max-w-2xl leading-relaxed">
                 Custom Flutter and Kotlin Android apps, sub-second Next.js websites, Material 3
                 Expressive UI and FastAPI backends for businesses in India and worldwide &mdash;
-                offered as three standard plans starting at ₹75,000 for websites, ₹2,00,000 for
-                custom builds and ₹8,000/mo for care (international: $2,000 / $6,000 / $750/mo).
+                offered as three standard plans starting at ₹1,00,000 for websites, ₹2,00,000 for
+                custom builds and ₹12,000/mo for care (international: $2,500 / $6,000 / $1,000/mo).
               </p>
 
               <div className="flex flex-wrap gap-3 pt-1">

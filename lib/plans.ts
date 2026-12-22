@@ -29,8 +29,8 @@ export const PLANS: Plan[] = [
     offer: 'High-Performance Websites & Product Overhauls',
     forWho: 'A business with no site, a slow site or a template that breaks when real users arrive.',
     price: {
-      primary: 'from ₹75,000',
-      intl: 'International from $2,000',
+      primary: 'from ₹1,00,000',
+      intl: 'International from $2,500',
     },
     shape: '1–3 weeks · fixed package',
     priceNote: 'Final fixed price in your Blueprint',
@@ -79,10 +79,10 @@ export const PLANS: Plan[] = [
     offer: 'Monthly maintenance & improvements',
     forWho: 'A live site or app that needs steady fixes, updates and one clear priority every month.',
     price: {
-      primary: 'from ₹8,000/mo',
+      primary: 'from ₹12,000/mo',
       suffix: 'site',
-      secondary: 'App from ₹15,000/mo',
-      intl: 'International from $750/mo site · $1,250/mo app',
+      secondary: 'App from ₹25,000/mo',
+      intl: 'International from $1,000/mo site · $1,500/mo app',
     },
     shape: 'Monthly · cancel with 30 days’ notice',
     priceNote: 'Scope agreed before starting',
@@ -185,7 +185,7 @@ export const SERVICE_FAQS: ServiceFaq[] = [
   {
     question: 'How much does a website or app cost?',
     answer:
-      'Starting anchors: Website Launch from ₹75,000 in India or $2,000 internationally; Custom Build from ₹2,00,000 in India or $6,000 internationally; Rhythm Care from ₹8,000/mo for sites or ₹15,000/mo for apps ($750 / $1,250/mo internationally). For Custom Build, the paid Rhythm Audit is ₹25,000 / $750 and is credited to the build if you proceed. Your exact fixed price is written in the one-page Blueprint. Prices exclude GST; third-party costs are extra.',
+      'Starting anchors: Website Launch from ₹1,00,000 in India or $2,500 internationally; Custom Build from ₹2,00,000 in India or $6,000 internationally; Rhythm Care from ₹12,000/mo for sites or ₹25,000/mo for apps ($1,000 / $1,500/mo internationally). For Custom Build, the paid Rhythm Audit is ₹25,000 / $750 and is credited to the build if you proceed. Your exact fixed price is written in the one-page Blueprint. Prices exclude GST; third-party costs are extra.',
   },
   {
     question: 'How does pricing work?',

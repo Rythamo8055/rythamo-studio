@@ -50,7 +50,7 @@ const FACTS = [
   {
     subject: "Rythamo Studio",
     predicate: "publishes starting anchors",
-    object: "₹75,000 ($2,000) for Website Launch, ₹2,00,000 ($6,000) for Custom Build, and ₹8,000/mo for site care or ₹15,000/mo for app care ($750 / $1,250/mo).",
+    object: "₹1,00,000 ($2,500) for Website Launch, ₹2,00,000 ($6,000) for Custom Build, and ₹12,000/mo for site care or ₹25,000/mo for app care ($1,000 / $1,500/mo).",
   },
   {
     subject: "Rythamo Studio",

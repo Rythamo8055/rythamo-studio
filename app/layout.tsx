@@ -154,11 +154,11 @@ export default function RootLayout({
             name: "Website Launch",
             url: "https://rythamo.qzz.io/services/#plans",
             description:
-              "Custom Next.js website or full overhaul — home + up to 4 supporting pages, mobile-first layouts, Core Web Vitals pass, on-page SEO and AI-search basics, deployment, handover and 30 days launch support. India from ₹75,000; international from $2,000.",
+              "Custom Next.js website or full overhaul — home + up to 4 supporting pages, mobile-first layouts, Core Web Vitals pass, on-page SEO and AI-search basics, deployment, handover and 30 days launch support. India from ₹1,00,000; international from $2,500.",
             priceCurrency: "INR",
             priceSpecification: {
               "@type": "PriceSpecification",
-              minPrice: 75000,
+              minPrice: 100000,
               priceCurrency: "INR",
             },
             itemOffered: {
@@ -192,11 +192,11 @@ export default function RootLayout({
             name: "Rhythm Care",
             url: "https://rythamo.qzz.io/services/#plans",
             description:
-              "Optional monthly plan: one agreed priority (6–8 hrs site or 8–12 hrs app), dependency and OS updates, monitoring, Play listing upkeep, backup checks where supported, monthly review and 30-day cancellation. India from ₹8,000/mo (site) or ₹15,000/mo (app); international from $750/mo (site) or $1,250/mo (app).",
+              "Optional monthly plan: one agreed priority (6–8 hrs site or 8–12 hrs app), dependency and OS updates, monitoring, Play listing upkeep, backup checks where supported, monthly review and 30-day cancellation. India from ₹12,000/mo (site) or ₹25,000/mo (app); international from $1,000/mo (site) or $1,500/mo (app).",
             priceCurrency: "INR",
             priceSpecification: {
               "@type": "UnitPriceSpecification",
-              minPrice: 8000,
+              minPrice: 12000,
               priceCurrency: "INR",
               unitCode: "MON",
               unitText: "month",

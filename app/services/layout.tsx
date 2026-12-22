@@ -4,7 +4,7 @@ import { SERVICE_FAQS } from "@/lib/plans";
 export const metadata: Metadata = {
   title: "Services, Plans & Pricing",
   description:
-    "Rythamo Studio plans: Website Launch from ₹75,000 ($2,000), Custom Build from ₹2,00,000 ($6,000), Rhythm Care from ₹8,000/mo for sites or ₹15,000/mo for apps ($750 / $1,250/mo). Final fixed price in the one-page Blueprint.",
+    "Rythamo Studio plans: Website Launch from ₹1,00,000 ($2,500), Custom Build from ₹2,00,000 ($6,000), Rhythm Care from ₹12,000/mo for sites or ₹25,000/mo for apps ($1,000 / $1,500/mo). Final fixed price in the one-page Blueprint.",
   alternates: {
     canonical: "/services/",
   },
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Services, Plans & Pricing | Rythamo Studio",
     description:
-      "Website Launch from ₹75,000, Custom Build from ₹2,00,000, Rhythm Care from ₹8,000/mo. Add-ons quoted separately; final price fixed in the Blueprint.",
+      "Website Launch from ₹1,00,000 ($2,500), Custom Build from ₹2,00,000 ($6,000), Rhythm Care from ₹12,000/mo for sites or ₹25,000/mo for apps ($1,000 / $1,500/mo). Add-ons quoted separately; final price fixed in the Blueprint.",
     images: ["https://rythamo.qzz.io/og-image.png"],
   },
 };
