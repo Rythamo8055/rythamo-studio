@@ -7,6 +7,7 @@ import ProjectsExhibitionSection from '@/components/ProjectsExhibitionSection';
 import PushpaMascot from '@/components/PushpaMascot';
 import type { MascotStyleVariant } from '@/lib/mascotTypes';
 import AnswerBlocks from '@/components/AnswerBlocks';
+import ScrollHighlightText from '@/components/ScrollHighlightText';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 
 const WORK_ANSWERS = [
@@ -56,9 +57,13 @@ export default function DedicatedWorkPage() {
                 Shipped Mobile Apps &amp; Web Platforms.
               </h1>
 
-              <p className="text-base sm:text-lg lg:text-xl text-[#F2E7E1]/88 max-w-2xl leading-relaxed">
-                Public Google Play Android releases and production websites engineered by Rythamo Studio &mdash; built cleanly for speed, offline resilience, and everyday real users.
-              </p>
+              <ScrollHighlightText
+                block
+                className="text-base sm:text-lg lg:text-xl text-[#F2E7E1]/88 max-w-2xl leading-relaxed"
+                before=""
+                highlight="Public Google Play Android releases"
+                after=" and production websites engineered by Rythamo Studio — built cleanly for speed, offline resilience, and everyday real users."
+              />
 
               <div className="flex flex-wrap gap-3 pt-1">
                 <Link

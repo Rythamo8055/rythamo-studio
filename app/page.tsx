@@ -93,6 +93,8 @@ export default function RythamoSlideStoryPage() {
   const tlRef = useRef<gsap.core.Timeline | null>(null);
   const cancelWheelDragRef = useRef<(() => void) | null>(null);
   const storyFloatProgressRef = useRef<((progress: number) => void) | null>(null);
+  const storyHighlightProgressRef = useRef<((progress: number) => void) | null>(null);
+  const progressRef = useRef<HTMLDivElement>(null);
   const activeSlideRef = useRef(0);
   const nearFlagsRef = useRef({ story: false, services: false, team: false, work: false, close: false });
 
@@ -143,6 +145,10 @@ export default function RythamoSlideStoryPage() {
 
     const storyFloatU = Math.max(0, Math.min(1, (exact - 1.02) / 0.88));
     storyFloatProgressRef.current?.(storyFloatU);
+    storyHighlightProgressRef.current?.(storyFloatU);
+    if (progressRef.current) {
+      progressRef.current.style.transform = `scaleX(${Math.max(0, Math.min(1, p)).toFixed(4)})`;
+    }
 
     const mascot = mascotRef.current;
     if (!mascot) return;
@@ -194,7 +200,7 @@ export default function RythamoSlideStoryPage() {
         }
 
         const slides = gsap.utils.toArray<HTMLElement>('[data-slide]', stage);
-        gsap.set(slides, { clearProps: 'transform,yPercent' });
+        gsap.set(slides, { clearProps: 'transform,yPercent,scale,opacity' });
         gsap.set(mascot, { clearProps: 'x,y,scale,rotation' });
 
         const stageRect = stage.getBoundingClientRect();
@@ -277,6 +283,7 @@ export default function RythamoSlideStoryPage() {
         tlRef.current = tl;
 
         for (let i = 1; i < SLIDE_COUNT; i++) {
+          // Incoming slide rises over the outgoing chapter.
           tl.to(
             slides[i],
             {
@@ -286,6 +293,38 @@ export default function RythamoSlideStoryPage() {
             },
             i - 1
           );
+
+          // Outgoing chapter recedes into depth instead of sitting static behind.
+          tl.to(
+            slides[i - 1],
+            {
+              scale: 0.935,
+              opacity: 0.52,
+              yPercent: -4.5,
+              duration: 1,
+              ease: 'none',
+            },
+            i - 1
+          );
+
+          // Inner content settles slightly slower than the sheet for layered depth.
+          if (i >= 2 && i <= 5) {
+            const inner = slides[i].firstElementChild as HTMLElement | null;
+            if (inner) {
+              tl.fromTo(
+                inner,
+                { yPercent: 9, scale: 1.028, opacity: 0.55 },
+                {
+                  yPercent: 0,
+                  scale: 1,
+                  opacity: 1,
+                  duration: 1,
+                  ease: 'none',
+                },
+                i - 1
+              );
+            }
+          }
 
           const prev = points[i - 1];
           const curr = points[i];
@@ -849,6 +888,7 @@ export default function RythamoSlideStoryPage() {
             <OriginStorySlideContent
               isActive={isNearStory}
               storyProgressRef={storyFloatProgressRef}
+              storyHighlightProgressRef={storyHighlightProgressRef}
             />
           </section>
 
@@ -892,6 +932,20 @@ export default function RythamoSlideStoryPage() {
           >
             <ClosingSlideContent isActive={isNearClose} />
           </section>
+
+          {/* Reading / rhythm progress line for the scroll deck */}
+          {!isReduced && (
+            <div
+              className="pointer-events-none absolute inset-x-0 bottom-0 z-[75] h-[3px] bg-[#F2E7E1]/10"
+              aria-hidden="true"
+            >
+              <div
+                ref={progressRef}
+                className="h-full w-full origin-left bg-[#FF9B29]"
+                style={{ transform: 'scaleX(0)' }}
+              />
+            </div>
+          )}
         </div>
       </main>
     </div>

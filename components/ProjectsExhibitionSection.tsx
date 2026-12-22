@@ -1,9 +1,14 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useGSAP } from '@gsap/react';
 import PushpaMascot from '@/components/PushpaMascot';
 import type { MascotStyleVariant } from '@/lib/mascotTypes';
 import { ExternalLink, Globe, Smartphone, Sparkles } from 'lucide-react';
+
+gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 interface ProjectSlot {
   id: string;
@@ -97,15 +102,67 @@ export default function ProjectsExhibitionSection({
   mascotStyle,
 }: ProjectsExhibitionSectionProps) {
   const [filter, setFilter] = useState<'all' | 'mobile' | 'web'>('all');
+  const sectionRef = useRef<HTMLElement>(null);
 
   const items =
     filter === 'all'
       ? PROJECT_SLOTS
       : PROJECT_SLOTS.filter((p) => p.category === filter);
 
+  useGSAP(
+    () => {
+      const root = sectionRef.current;
+      if (!root) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const cards = gsap.utils.toArray<HTMLElement>('[data-work-card]', root);
+      cards.forEach((card, index) => {
+        gsap.fromTo(
+          card,
+          { y: 34, opacity: 0.65, scale: 0.985 },
+          {
+            y: 0,
+            opacity: 1,
+            scale: 1,
+            duration: 0.65,
+            ease: 'power3.out',
+            delay: (index % 2) * 0.06,
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: card,
+              start: 'top 86%',
+              once: true,
+            },
+          }
+        );
+        const shots = card.querySelectorAll<HTMLElement>('[data-work-shot]');
+        if (shots.length) {
+          gsap.fromTo(
+            shots,
+            { scale: 0.93, y: 8 },
+            {
+              scale: 1,
+              y: 0,
+              duration: 0.55,
+              ease: 'power2.out',
+              stagger: 0.08,
+              clearProps: 'transform',
+              scrollTrigger: {
+                trigger: card,
+                start: 'top 82%',
+                once: true,
+              },
+            }
+          );
+        }
+      });
+    },
+    { scope: sectionRef, dependencies: [filter] }
+  );
+
   return (
     <section
       id="work"
+      ref={sectionRef}
       className="relative py-24 md:py-32 px-6 md:px-10 bg-white text-[#2329A8]"
     >
       <div className="max-w-6xl mx-auto">
@@ -157,6 +214,7 @@ export default function ProjectsExhibitionSection({
             return (
               <article
                 key={proj.id}
+                data-work-card
                 className={`ry-interactive group rounded-[2rem] p-7 sm:p-9 border-2 flex flex-col justify-between gap-6 ${tiltClass} ${
                   darkCard
                     ? 'bg-[#2329A8] text-[#F2E7E1] border-[#2329A8]'
@@ -185,6 +243,7 @@ export default function ProjectsExhibitionSection({
 
                   {/* Brand Logo + Exhibition Strip inside Card */}
                   <div
+                    data-work-shot
                     className={`mt-6 rounded-2xl p-5 border flex items-center justify-between gap-4 ${
                       darkCard
                         ? 'bg-[#161968] border-[#F2E7E1]/20'
@@ -229,6 +288,7 @@ export default function ProjectsExhibitionSection({
                         // eslint-disable-next-line @next/next/no-img-element
                         <img
                           key={shot}
+                          data-work-shot
                           src={shot}
                           alt={`${proj.title} screenshot ${sIdx + 1}`}
                           className="h-28 w-auto rounded-xl border border-[#2329A8]/20 bg-[#111633] object-cover"

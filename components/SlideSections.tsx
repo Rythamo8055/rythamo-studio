@@ -15,6 +15,7 @@ import type { FlowingMenuItem } from '@/components/FlowingMenu';
 import type { HeatwaveSource } from '@/components/Heatwave';
 import PushpaMascot from '@/components/PushpaMascot';
 import ScrollFloat from '@/components/ScrollFloat';
+import ScrollHighlightText from '@/components/ScrollHighlightText';
 import TeamMorphStage, { TEAM_MAKERS } from '@/components/TeamMorphStage';
 import { CompactFullLogo } from '@/components/MascotTraceLoader';
 
@@ -175,9 +176,11 @@ export const SHOWCASE_ITEMS: ShowcaseProjectItem[] = [
 export function OriginStorySlideContent({
   isActive = true,
   storyProgressRef,
+  storyHighlightProgressRef,
 }: {
   isActive?: boolean;
   storyProgressRef?: React.MutableRefObject<((progress: number) => void) | null>;
+  storyHighlightProgressRef?: React.MutableRefObject<((progress: number) => void) | null>;
 }) {
   return (
     <div className="w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-8 lg:gap-14 items-center pl-0 pr-5 sm:pr-8 lg:pr-14 xl:pr-16">
@@ -255,9 +258,14 @@ export function OriginStorySlideContent({
         >
           Digitizing India with software that moves in coherent rhythm.
         </ScrollFloat>
-        <p className="text-[13px] sm:text-lg lg:text-xl leading-snug sm:leading-relaxed text-[#2329A8]/85 max-w-2xl">
-          Rythamo Studio began with a direct mission: make fast, reliable software accessible to Indian businesses and founders worldwide — bridging engineering clarity with how real customers work every day.
-        </p>
+        <ScrollHighlightText
+          className="max-w-2xl text-[13px] leading-snug text-[#2329A8]/85 sm:leading-relaxed sm:text-lg lg:text-xl"
+          before="Rythamo Studio began with a direct mission: make fast, reliable software accessible to Indian businesses and founders worldwide — bridging "
+          highlight="engineering clarity"
+          after=" with how real customers work every day."
+          tone="saffron"
+          externalProgressRef={storyHighlightProgressRef}
+        />
       </div>
     </div>
   );

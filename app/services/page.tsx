@@ -8,6 +8,8 @@ import PushpaMascot from '@/components/PushpaMascot';
 import type { MascotStyleVariant } from '@/lib/mascotTypes';
 import AnswerBlocks from '@/components/AnswerBlocks';
 import PlansSection from '@/components/PlansSection';
+import ProcessTimeline from '@/components/ProcessTimeline';
+import ScrollHighlightText from '@/components/ScrollHighlightText';
 import { SERVICE_FAQS } from '@/lib/plans';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 
@@ -35,12 +37,13 @@ export default function DedicatedServicesPage() {
                 Software &amp; App Engineering Services.
               </h1>
 
-              <p className="text-base sm:text-lg lg:text-xl text-[#F2E7E1]/88 max-w-2xl leading-relaxed">
-                Custom Flutter and Kotlin Android apps, sub-second Next.js websites, Material 3
-                Expressive UI and FastAPI backends for businesses in India and worldwide &mdash;
-                offered as three standard plans starting at ₹1,00,000 for websites, ₹2,00,000 for
-                custom builds and ₹12,000/mo for care (international: $2,500 / $6,000 / $1,000/mo).
-              </p>
+              <ScrollHighlightText
+                block
+                className="text-base sm:text-lg lg:text-xl text-[#F2E7E1]/88 max-w-2xl leading-relaxed"
+                before="Custom Flutter and Kotlin Android apps, sub-second Next.js websites, Material 3 Expressive UI and FastAPI backends for businesses in India and worldwide — offered as "
+                highlight="three standard plans"
+                after=" starting at ₹1,00,000 for websites, ₹2,00,000 for custom builds and ₹12,000/mo for care (international: $2,500 / $6,000 / $1,000/mo)."
+              />
 
               <div className="flex flex-wrap gap-3 pt-1">
                 <Link
@@ -76,6 +79,8 @@ export default function DedicatedServicesPage() {
         </section>
 
         <PlansSection />
+
+        <ProcessTimeline />
 
         <AnswerBlocks
           id="service-answers"

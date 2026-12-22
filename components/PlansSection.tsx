@@ -1,6 +1,12 @@
-import React from 'react';
+'use client';
+
+import React, { useRef } from 'react';
 import Link from 'next/link';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useGSAP } from '@gsap/react';
 import { ArrowRight, Check } from 'lucide-react';
+import ScrollHighlightText from '@/components/ScrollHighlightText';
 import {
   ADDON_GROUPS,
   COMMON_BASELINE,
@@ -9,10 +15,44 @@ import {
   PLAN_TERMS,
 } from '@/lib/plans';
 
+gsap.registerPlugin(ScrollTrigger, useGSAP);
+
 export default function PlansSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useGSAP(
+    () => {
+      const root = sectionRef.current;
+      if (!root) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const cards = gsap.utils.toArray<HTMLElement>('[data-plan-card]', root);
+      if (!cards.length) return;
+      gsap.fromTo(
+        cards,
+        { y: 30, opacity: 0.62, scale: 0.985 },
+        {
+          y: 0,
+          opacity: 1,
+          scale: 1,
+          duration: 0.65,
+          ease: 'power3.out',
+          stagger: 0.09,
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: root,
+            start: 'top 70%',
+            once: true,
+          },
+        }
+      );
+    },
+    { scope: sectionRef }
+  );
+
   return (
     <section
       id="plans"
+      ref={sectionRef}
       aria-labelledby="plans-heading"
       className="relative scroll-mt-24 border-y-2 border-[#2329A8]/12 bg-[#F2E7E1] px-5 py-20 text-[#2329A8] sm:px-8 md:py-28 lg:px-14 xl:px-16"
     >
@@ -30,11 +70,13 @@ export default function PlansSection() {
               Three ways to work with Rythamo Studio.
             </h2>
           </div>
-          <p className="text-sm leading-relaxed text-[#2329A8]/82 sm:text-base lg:col-span-4">
-            Default inclusions for any growing business, plus optional add-ons you negotiate per
-            project. Prices below are starting anchors — your final fixed price is written in the
-            one-page Blueprint.
-          </p>
+          <ScrollHighlightText
+            block
+            className="text-sm leading-relaxed text-[#2329A8]/82 sm:text-base lg:col-span-4"
+            before="Default inclusions for any growing business, plus optional add-ons you negotiate per project. Prices below are starting anchors — your "
+            highlight="final fixed price"
+            after=" is written in the one-page Blueprint."
+          />
         </div>
 
         {/* Common baseline */}
@@ -68,6 +110,7 @@ export default function PlansSection() {
             return (
               <article
                 key={plan.id}
+                data-plan-card
                 className={`flex flex-col rounded-[2rem] border-2 p-6 sm:p-7 ${
                   flagship
                     ? 'border-[#2329A8] bg-[#2329A8] text-[#F2E7E1] shadow-2xl'

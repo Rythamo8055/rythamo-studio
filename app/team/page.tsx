@@ -7,6 +7,7 @@ import TeamSection from '@/components/TeamSection';
 import PushpaMascot from '@/components/PushpaMascot';
 import type { MascotExpression, MascotStyleVariant } from '@/lib/mascotTypes';
 import AnswerBlocks from '@/components/AnswerBlocks';
+import ScrollHighlightText from '@/components/ScrollHighlightText';
 import { ArrowLeft } from 'lucide-react';
 
 const TEAM_EXPS: MascotExpression[] = ['delight', 'happy', 'excited', 'wink', 'rhythm'];
@@ -54,9 +55,13 @@ export default function DedicatedTeamPage() {
                 Small team. Global-level performance.
               </h1>
 
-              <p className="text-base sm:text-lg lg:text-xl text-[#F2E7E1]/85 max-w-2xl leading-relaxed">
-                Rythamo Studio brings together Indian engineers, product designers, and specialists building accessible software directly with clients.
-              </p>
+              <ScrollHighlightText
+                block
+                className="text-base sm:text-lg lg:text-xl text-[#F2E7E1]/85 max-w-2xl leading-relaxed"
+                before="Rythamo Studio brings together Indian engineers, product designers, and specialists building accessible software "
+                highlight="directly with clients"
+                after="."
+              />
             </div>
 
             <div className="lg:col-span-5 flex flex-col items-center justify-center">
