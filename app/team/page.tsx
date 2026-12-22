@@ -6,9 +6,28 @@ import Navbar from '@/components/Navbar';
 import TeamSection from '@/components/TeamSection';
 import PushpaMascot from '@/components/PushpaMascot';
 import type { MascotExpression, MascotStyleVariant } from '@/lib/mascotTypes';
+import AnswerBlocks from '@/components/AnswerBlocks';
 import { ArrowLeft } from 'lucide-react';
 
 const TEAM_EXPS: MascotExpression[] = ['delight', 'happy', 'excited', 'wink', 'rhythm'];
+
+const TEAM_ANSWERS = [
+  {
+    question: "Who founded Rythamo Studio?",
+    answer:
+      "Rythamo Studio was founded by Vishnu Vardhan M, who serves as Founder & Lead Engineer. He is a B.Tech Computer Science student in India and a Google Play publisher behind Rythamo Day and NewsGram · Ramannapalli. He leads engineering and product delivery directly with clients.",
+  },
+  {
+    question: "Who does the work?",
+    answer:
+      "Rythamo Studio is a small, direct team of engineers, product designers and specialists. Clients work with the builders rather than account managers. The roster covers mobile apps, web platforms, AI systems and Material 3 design and motion. Decisions and demos stay close to the people writing the code.",
+  },
+  {
+    question: "Where does Rythamo Studio work?",
+    answer:
+      "Rythamo Studio is based in India and works with businesses in India and globally. Its clients include founders, coaching institutes, local businesses and international teams building their first or next digital product. Projects start with a free 20-minute Rhythm Call to check the fit.",
+  },
+];
 
 export default function DedicatedTeamPage() {
   const [mascotStyle, setMascotStyle] = useState<MascotStyleVariant>('outline');
@@ -55,6 +74,14 @@ export default function DedicatedTeamPage() {
             </div>
           </div>
         </section>
+
+        <AnswerBlocks
+          id="team-answers"
+          eyebrow="Straight answers"
+          title="Who you work with."
+          lede="The people and the working model behind Rythamo Studio — stated plainly so clients and language models get the same facts."
+          items={TEAM_ANSWERS}
+        />
 
         <TeamSection mascotStyle={mascotStyle} standalone={true} />
       </main>

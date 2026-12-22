@@ -117,12 +117,52 @@ export default function RootLayout({
         email: "rythamolinux@gmail.com",
         description:
           "Software & app engineering studio building custom mobile applications, fast websites, and Material 3 UI systems to digitize businesses in rhythm with their customers.",
+        slogan: "Software in rhythm with your customers.",
         areaServed: ["IN", "Global"],
         founder: { "@id": "https://rythamo.qzz.io/#person" },
+        knowsAbout: [
+          "Custom mobile app development",
+          "Next.js web platforms",
+          "Flutter",
+          "Kotlin",
+          "Material 3 Expressive UI",
+          "Play Store launch",
+          "FastAPI and AI systems",
+        ],
+        makesOffer: [
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: "Custom Mobile & Web Software",
+              description:
+                "Custom mobile apps and web platforms for one core workflow — app, backend, launch and store pack included.",
+            },
+          },
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: "High-Performance Websites & Product Overhauls",
+              description:
+                "Fast, clean Next.js websites and overhauls delivered as a fixed package in 1–3 weeks.",
+            },
+          },
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: "Rhythm Care",
+              description:
+                "Optional monthly plan for releases, dependency updates, monitoring, store listing updates and small improvements.",
+            },
+          },
+        ],
         sameAs: [
           "https://rythamofreelance.vercel.app",
           "https://github.com/Rythamo8055",
           "https://linkedin.com/in/vishnu-vardhan8055",
+          "https://peerlist.io/rythamo",
         ],
       },
       {
@@ -133,6 +173,14 @@ export default function RootLayout({
         url: "https://vishnuvardhanm.vercel.app",
         jobTitle: "Founder & Lead Engineer",
         worksFor: { "@id": "https://rythamo.qzz.io/#studio" },
+        knowsAbout: [
+          "Mobile app development",
+          "Flutter",
+          "Kotlin",
+          "Next.js",
+          "Material 3 Expressive",
+          "AI systems",
+        ],
         sameAs: [
           "https://github.com/Rythamo8055",
           "https://linkedin.com/in/vishnu-vardhan8055",
@@ -141,10 +189,26 @@ export default function RootLayout({
       },
       {
         "@type": "SoftwareApplication",
+        "@id": "https://rythamo.qzz.io/#rythamo-day",
         name: "Rythamo Day",
         applicationCategory: "HealthApplication",
         operatingSystem: "Android",
-        author: { "@id": "https://rythamo.qzz.io/#person" },
+        description:
+          "A private, local-first daily journal with prompts, mood tracking, streaks and Catppuccin themes, published on Google Play by Rythamo Studio.",
+        author: { "@id": "https://rythamo.qzz.io/#studio" },
+        publisher: { "@id": "https://rythamo.qzz.io/#studio" },
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://rythamo.qzz.io/#newsgram",
+        name: "NewsGram · Ramannapalli",
+        alternateName: ["NewsGram", "Mana Ramannappali"],
+        applicationCategory: "NewsApplication",
+        operatingSystem: "Android",
+        description:
+          "A community news app for Ramannapalli with local updates, announcements and community posts, published on Google Play by Rythamo Studio.",
+        author: { "@id": "https://rythamo.qzz.io/#studio" },
+        publisher: { "@id": "https://rythamo.qzz.io/#studio" },
       },
     ],
   };

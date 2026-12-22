@@ -6,7 +6,31 @@ import Navbar from '@/components/Navbar';
 import ProjectsExhibitionSection from '@/components/ProjectsExhibitionSection';
 import PushpaMascot from '@/components/PushpaMascot';
 import type { MascotStyleVariant } from '@/lib/mascotTypes';
+import AnswerBlocks from '@/components/AnswerBlocks';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
+
+const WORK_ANSWERS = [
+  {
+    question: "What apps has Rythamo Studio shipped?",
+    answer:
+      "Rythamo Studio publishes Rythamo Day, a private local-first daily journal, and NewsGram · Ramannapalli, a community news app, both live on Google Play. The studio also delivered a production EdTech mobile app for a paying client. Both apps were designed, engineered and published by Rythamo Studio.",
+  },
+  {
+    question: "What client work is on record?",
+    answer:
+      "Rythamo Studio's delivery record includes a production EdTech mobile app delivered for a paying client, HealthMetro healthcare platform engineering, 10+ client builds, and 7 merged pull requests in the sktime open-source project. Only checkable items appear on this page, and every item is verifiable.",
+  },
+  {
+    question: "What does Rythamo Day do?",
+    answer:
+      "Rythamo Day is a private, local-first wellness journal for Android. It offers daily prompts, mood tracking, streaks, history, custom avatars and Catppuccin themes. Entries stay on your device: no account, no cloud storage and no server copy of your journal.",
+  },
+  {
+    question: "What does NewsGram · Ramannapalli do?",
+    answer:
+      "NewsGram · Ramannapalli is a community news app for Ramannapalli. Residents read local updates, announcements and community posts in one Android app; the editorial team publishes broadcasts and manages posts. It is live on Google Play and built for everyday phones and local networks.",
+  },
+];
 
 export default function DedicatedWorkPage() {
   const [mascotStyle, setMascotStyle] = useState<MascotStyleVariant>('outline');
@@ -61,6 +85,14 @@ export default function DedicatedWorkPage() {
             </div>
           </div>
         </section>
+
+        <AnswerBlocks
+          id="work-answers"
+          eyebrow="Straight answers"
+          title="What we shipped, in plain words."
+          lede="Short, checkable facts about the apps and client work on our record. The same facts appear on Google Play, in our structured data and on the Facts page."
+          items={WORK_ANSWERS}
+        />
 
         <ProjectsExhibitionSection mascotStyle={mascotStyle} />
       </main>

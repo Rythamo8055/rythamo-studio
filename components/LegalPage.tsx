@@ -6,6 +6,7 @@ const topNav = [
   { href: "/", label: "Home" },
   { href: "/services/", label: "Services" },
   { href: "/work/", label: "Work" },
+  { href: "/facts/", label: "Facts" },
   { href: "/privacy/", label: "Privacy" },
   { href: "/terms/", label: "Terms" },
 ];
