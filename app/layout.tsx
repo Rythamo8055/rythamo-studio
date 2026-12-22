@@ -20,11 +20,11 @@ const sourceCodePro = localFont({
 
 export const metadata: Metadata = {
   title: {
-    default: "Rythamo Studio — Indian Digital Product, Software & Web Agency",
+    default: "Rythamo Studio — Software & App Engineering",
     template: "%s | Rythamo Studio",
   },
   description:
-    "Rythamo Studio builds custom mobile apps, fast Next.js websites, and Material 3 Expressive design systems so Indian and global businesses move in coherent rhythm with their customers.",
+    "Rythamo Studio is a software and app engineering studio in India building custom mobile apps, fast Next.js websites and web platforms for growing businesses in India and globally. Software in rhythm with your customers.",
   keywords: [
     "Rythamo",
     "Rythamo Studio",
@@ -42,9 +42,9 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: "Rythamo Studio — Software in Rhythm With Your Customers",
+    title: "Rythamo Studio — Software & App Engineering",
     description:
-      "Accessible software, mobile apps, and modern web systems built to help businesses serve customers smoothly.",
+      "Custom mobile apps, fast Next.js websites and web platforms engineered for growing businesses in India and globally. Software in rhythm with your customers.",
     url: "https://rythamo.qzz.io",
     siteName: "Rythamo Studio",
     locale: "en_US",
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
         url: "https://rythamo.qzz.io/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Rythamo Studio — Digital Product & Software Agency",
+        alt: "Rythamo Studio — Software & App Engineering",
         type: "image/png",
       },
       {
@@ -68,9 +68,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Rythamo Studio — Software in Rhythm With Your Customers",
+    title: "Rythamo Studio — Software & App Engineering",
     description:
-      "Digital product & software engineering studio building mobile apps, fast websites, and Material 3 motion systems.",
+      "Custom mobile apps, fast Next.js websites and web platforms engineered for growing businesses. Software in rhythm with your customers.",
     creator: "@Rythamo8055",
     images: ["https://rythamo.qzz.io/og-image.png"],
   },

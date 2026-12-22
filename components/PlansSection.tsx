@@ -366,6 +366,33 @@ export default function PlansSection() {
             </div>
           </div>
         </div>
+
+        <nav
+          aria-label="Service details and guides"
+          className="mt-6 flex flex-col gap-3 rounded-2xl border-2 border-[#2329A8]/15 bg-[#2329A8]/5 p-5 sm:p-6 lg:flex-row lg:items-center lg:justify-between"
+        >
+          <div className="font-mono text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#2329A8]/70">
+            Go deeper
+          </div>
+          <div className="flex flex-wrap gap-2.5">
+            {[
+              { href: '/services/mobile-apps/', label: 'Custom Mobile Apps' },
+              { href: '/services/web-platforms/', label: 'Next.js Web Platforms' },
+              { href: '/services/rhythm-care/', label: 'Rhythm Care details' },
+              { href: '/guides/', label: 'Guides & case studies' },
+              { href: '/press/', label: 'Press kit' },
+            ].map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#2329A8]/25 bg-[#F2E7E1] px-3 py-2 text-xs font-bold text-[#2329A8] transition-colors hover:border-[#2329A8] hover:bg-[#2329A8] hover:text-[#F2E7E1]"
+              >
+                <span>{item.label}</span>
+                <ArrowRight className="h-3.5 w-3.5 text-[#FF9B29]" aria-hidden="true" />
+              </Link>
+            ))}
+          </div>
+        </nav>
       </div>
     </section>
   );

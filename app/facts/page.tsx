@@ -112,7 +112,9 @@ const FACTS = [
 const nav = [
   { href: "/", label: "Home" },
   { href: "/services/", label: "Services" },
+  { href: "/guides/", label: "Guides" },
   { href: "/work/", label: "Work" },
+  { href: "/press/", label: "Press" },
   { href: "/team/", label: "Team" },
   { href: "/facts/", label: "Facts" },
   { href: "/privacy/", label: "Privacy" },

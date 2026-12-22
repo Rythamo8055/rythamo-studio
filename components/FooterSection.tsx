@@ -121,6 +121,12 @@ export default function FooterSection({ mascotStyle }: FooterSectionProps) {
           <Link href="/services/#plans" className="hover:text-[#FF9B29] transition-colors">
             Plans
           </Link>
+          <Link href="/guides/" className="hover:text-[#FF9B29] transition-colors">
+            Guides
+          </Link>
+          <Link href="/press/" className="hover:text-[#FF9B29] transition-colors">
+            Press
+          </Link>
           <Link href="/team" className="hover:text-[#FF9B29] transition-colors">
             Team
           </Link>

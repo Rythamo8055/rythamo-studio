@@ -34,5 +34,58 @@ export const metadata: Metadata = {
 };
 
 export default function WorkLayout({ children }: { children: React.ReactNode }) {
-  return <>{children}</>;
+  const workUrl = "https://rythamo.qzz.io/work/";
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": `${workUrl}#page`,
+        url: workUrl,
+        name: "Selected Work & Case Studies | Rythamo Studio",
+        description:
+          "Shipped Android apps on Google Play and production web platforms engineered by Rythamo Studio, with case studies for Rythamo Day and NewsGram · Ramannapalli.",
+        isPartOf: { "@id": "https://rythamo.qzz.io/#website" },
+        about: { "@id": "https://rythamo.qzz.io/#studio" },
+        mainEntity: { "@id": `${workUrl}#items` },
+      },
+      {
+        "@type": "ItemList",
+        "@id": `${workUrl}#items`,
+        name: "Rythamo Studio case studies",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Rythamo Day — local-first Flutter journal",
+            url: `${workUrl}rythamo-day/`,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "NewsGram · Ramannapalli — community news app",
+            url: `${workUrl}newsgram/`,
+          },
+        ],
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${workUrl}#breadcrumb`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: "https://rythamo.qzz.io/" },
+          { "@type": "ListItem", position: 2, name: "Work", item: workUrl },
+        ],
+      },
+    ],
+  };
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      {children}
+    </>
+  );
 }

@@ -92,6 +92,8 @@ export default function Navbar({
           { label: 'Services Page', href: '/services/' },
           { label: 'Plans & Pricing', href: '/services/#plans' },
           { label: 'Selected Work Page', href: '/work/' },
+          { label: 'Guides & Case Studies', href: '/guides/' },
+          { label: 'Press Kit', href: '/press/' },
         ],
       },
       {

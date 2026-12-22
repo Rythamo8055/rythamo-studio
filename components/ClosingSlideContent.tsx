@@ -114,6 +114,17 @@ export default function ClosingSlideContent({ isActive = true }: { isActive?: bo
           Bring your product into rhythm — reach out directly for a custom app, high-speed Next.js site, or sprint.
         </p>
 
+        <div className="mx-auto w-full max-w-2xl rounded-2xl border border-[#F2E7E1]/25 bg-[#161968]/60 px-4 py-3 text-left backdrop-blur-[2px] sm:px-5 sm:py-4">
+          <h2 className="font-mono text-[9.5px] font-bold uppercase tracking-[0.15em] text-[#FF9B29] sm:text-[11px]">
+            What Rythamo Studio builds
+          </h2>
+          <p className="mt-1 text-[11px] leading-snug text-[#F2E7E1]/88 sm:text-sm sm:leading-relaxed">
+            Rythamo Studio builds custom mobile apps and web platforms for growing businesses — one
+            core workflow, one launch, fixed price in the Blueprint. Website Launch starts from
+            ₹1,00,000; Custom Build from ₹2,00,000; Rhythm Care from ₹12,000/mo.
+          </p>
+        </div>
+
         {/* High-Contrast Radiant Saffron <SlideCommit /> CTA + Copy Action */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-3.5 pt-1 w-full">
           <SlideCommit
@@ -159,6 +170,12 @@ export default function ClosingSlideContent({ isActive = true }: { isActive?: bo
           </Link>
           <Link href="/services/#plans" className="hover:text-[#FF9B29]">
             Plans
+          </Link>
+          <Link href="/guides/" className="hover:text-[#FF9B29]">
+            Guides
+          </Link>
+          <Link href="/press/" className="hover:text-[#FF9B29]">
+            Press
           </Link>
           <Link href="/work/" className="hover:text-[#FF9B29]">
             Work

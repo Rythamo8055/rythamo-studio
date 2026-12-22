@@ -99,6 +99,67 @@ export default function DedicatedWorkPage() {
           items={WORK_ANSWERS}
         />
 
+        <section
+          aria-labelledby="work-case-studies-heading"
+          className="bg-[#2329A8] px-5 pb-16 text-[#F2E7E1] sm:px-8 md:pb-20 lg:px-14 xl:px-16"
+        >
+          <div className="mx-auto max-w-6xl border-t border-[#F2E7E1]/18 pt-10">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <div className="flex items-center gap-3 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#FF9B29]">
+                  <span className="h-3 w-3 bg-[#FF9B29]" aria-hidden="true" />
+                  Case studies
+                </div>
+                <h2
+                  id="work-case-studies-heading"
+                  className="mt-3 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl"
+                >
+                  Two shipped apps, in plain detail.
+                </h2>
+              </div>
+              <Link
+                href="/guides/"
+                className="inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-[#F2E7E1]/72 hover:text-[#FF9B29]"
+              >
+                <span>All guides &amp; case studies</span>
+                <ArrowRight className="h-4 w-4 text-[#FF9B29]" aria-hidden="true" />
+              </Link>
+            </div>
+
+            <div className="mt-6 grid gap-5 md:grid-cols-2">
+              {[
+                {
+                  href: '/work/rythamo-day/',
+                  title: 'Rythamo Day — local-first Flutter journal',
+                  note: 'Private, on-device journal live on Google Play: no account, no cloud storage and no server copy. Daily prompts, mood tracking, streaks and Catppuccin themes.',
+                },
+                {
+                  href: '/work/newsgram/',
+                  title: 'NewsGram · Ramannapalli — community news app',
+                  note: 'Local updates, announcements and community posts in one Android app, with an editorial workflow, Firebase backend and a public account-deletion path.',
+                },
+              ].map((study) => (
+                <Link
+                  key={study.href}
+                  href={study.href}
+                  className="group flex flex-col justify-between gap-5 rounded-[1.75rem] bg-[#F2E7E1] p-6 text-[#2329A8] transition-transform hover:-translate-y-0.5 sm:p-7"
+                >
+                  <div>
+                    <h3 className="text-xl font-extrabold leading-snug tracking-tight sm:text-2xl">
+                      {study.title}
+                    </h3>
+                    <p className="mt-2.5 text-sm leading-relaxed text-[#2329A8]/80">{study.note}</p>
+                  </div>
+                  <span className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider">
+                    Read the case study
+                    <ArrowRight className="h-4 w-4 text-[#FF9B29] transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <ProjectsExhibitionSection mascotStyle={mascotStyle} />
       </main>
     </div>

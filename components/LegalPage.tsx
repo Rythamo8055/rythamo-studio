@@ -5,7 +5,9 @@ import Link from "next/link";
 const topNav = [
   { href: "/", label: "Home" },
   { href: "/services/", label: "Services" },
+  { href: "/guides/", label: "Guides" },
   { href: "/work/", label: "Work" },
+  { href: "/press/", label: "Press" },
   { href: "/facts/", label: "Facts" },
   { href: "/privacy/", label: "Privacy" },
   { href: "/terms/", label: "Terms" },
