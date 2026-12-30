@@ -16,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${site}/guides/flutter-vs-kotlin-for-small-business-apps/`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
     { url: `${site}/guides/nextjs-website-cost-and-timeline/`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
     { url: `${site}/work/`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.9 },
+    { url: `${site}/work/think-tank-academy/`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
     { url: `${site}/work/rythamo-day/`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.75 },
     { url: `${site}/work/newsgram/`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.75 },
     { url: `${site}/team/`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.85 },

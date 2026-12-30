@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     "Mobile App Development",
     "EdTech Platforms",
   ],
-  authors: [{ name: "Vishnu Vardhan M", url: "https://vishnuvardhanm.vercel.app" }],
+  authors: [{ name: "Vishnu Vardhan M", url: "https://me.rythamo.com" }],
   creator: "Rythamo Studio",
   metadataBase: new URL("https://rythamo.com"),
   alternates: {
@@ -215,7 +215,7 @@ export default function RootLayout({
           },
         ],
         sameAs: [
-          "https://rythamofreelance.vercel.app",
+          "https://me.rythamo.com",
           "https://github.com/Rythamo8055",
           "https://linkedin.com/in/vishnu-vardhan8055",
           "https://peerlist.io/rythamo",
@@ -226,7 +226,7 @@ export default function RootLayout({
         "@id": "https://rythamo.com/#person",
         name: "Vishnu Vardhan M",
         alternateName: ["Rythamo", "Rythamo8055"],
-        url: "https://vishnuvardhanm.vercel.app",
+        url: "https://me.rythamo.com",
         jobTitle: "Founder & Lead Engineer",
         worksFor: { "@id": "https://rythamo.com/#studio" },
         knowsAbout: [
@@ -238,10 +238,22 @@ export default function RootLayout({
           "AI systems",
         ],
         sameAs: [
+          "https://me.rythamo.com",
           "https://github.com/Rythamo8055",
           "https://linkedin.com/in/vishnu-vardhan8055",
           "https://peerlist.io/rythamo",
         ],
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://rythamo.com/#think-tank-academy",
+        name: "Think Tank Academy",
+        applicationCategory: "EducationalApplication",
+        operatingSystem: "Android",
+        description:
+          "A commissioned bilingual (Telugu and English) competitive-exam Android app and custom Next.js + Cloudflare D1/R2 content studio engineered by Rythamo Studio for a paying EdTech client.",
+        author: { "@id": "https://rythamo.com/#studio" },
+        creator: { "@id": "https://rythamo.com/#studio" },
       },
       {
         "@type": "SoftwareApplication",

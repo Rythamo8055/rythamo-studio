@@ -14,12 +14,17 @@ const WORK_ANSWERS = [
   {
     question: "What apps has Rythamo Studio shipped?",
     answer:
-      "Rythamo Studio publishes Rythamo Day, a private local-first daily journal, and NewsGram · Ramannapalli, a community news app, both live on Google Play. The studio also delivered a production EdTech mobile app for a paying client. Both apps were designed, engineered and published by Rythamo Studio.",
+      "Rythamo Studio publishes Rythamo Day, a private local-first daily journal, and NewsGram · Ramannapalli, a community news app, both live on Google Play. The studio also engineered Think Tank Academy, a commissioned bilingual EdTech Android app and custom Next.js + Cloudflare content studio for a paying client.",
   },
   {
     question: "What client work is on record?",
     answer:
-      "Rythamo Studio's delivery record includes a production EdTech mobile app delivered for a paying client, HealthMetro healthcare platform engineering, 10+ client builds, and 7 merged pull requests in the sktime open-source project. Only checkable items appear on this page, and every item is verifiable.",
+      "Rythamo Studio's delivery record includes Think Tank Academy (a commissioned bilingual EdTech platform with a Flutter app, Cloudflare D1/R2 backend, 36,300+ MCQs and a custom content studio), HealthMetro healthcare platform engineering, and 10+ client builds. Only checkable items appear on this page.",
+  },
+  {
+    question: "What does Think Tank Academy do?",
+    answer:
+      "Think Tank Academy is a bilingual Telugu and English competitive-exam platform built for a paying client. It combines a Flutter Android app for chapter tests, mock tests and protected PDFs with a custom Next.js admin content studio running on Cloudflare Workers, D1 and private R2 storage.",
   },
   {
     question: "What does Rythamo Day do?",
@@ -114,7 +119,7 @@ export default function DedicatedWorkPage() {
                   id="work-case-studies-heading"
                   className="mt-3 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl"
                 >
-                  Two shipped apps, in plain detail.
+                  Three builds, in plain detail.
                 </h2>
               </div>
               <Link
@@ -126,8 +131,13 @@ export default function DedicatedWorkPage() {
               </Link>
             </div>
 
-            <div className="mt-6 grid gap-5 md:grid-cols-2">
+            <div className="mt-6 grid gap-5 md:grid-cols-3">
               {[
+                {
+                  href: '/work/think-tank-academy/',
+                  title: 'Think Tank Academy — client EdTech platform',
+                  note: 'Commissioned bilingual (Telugu & English) Flutter Android app paired with a Next.js content studio on Cloudflare Workers, D1 and R2 — 36,300+ MCQs, protected PDFs and an 18-tool MCP server.',
+                },
                 {
                   href: '/work/rythamo-day/',
                   title: 'Rythamo Day — local-first Flutter journal',

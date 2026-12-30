@@ -16,12 +16,17 @@ const TEAM_ANSWERS = [
   {
     question: "Who founded Rythamo Studio?",
     answer:
-      "Rythamo Studio was founded by Vishnu Vardhan M, who serves as Founder & Lead Engineer. He is a B.Tech Computer Science student in India and a Google Play publisher behind Rythamo Day and NewsGram · Ramannapalli. He leads engineering and product delivery directly with clients.",
+      "Rythamo Studio was founded by Vishnu Vardhan M, who serves as Founder & Lead Engineer. He is a B.Tech Computer Science student in India and a Google Play publisher behind Rythamo Day and NewsGram · Ramannapalli, and lead engineer on the commissioned Think Tank Academy platform.",
   },
   {
     question: "Who does the work?",
     answer:
-      "Rythamo Studio is a small, direct team of engineers, product designers and specialists. Clients work with the builders rather than account managers. The roster covers mobile apps, web platforms, AI systems and Material 3 design and motion. Decisions and demos stay close to the people writing the code.",
+      "Rythamo Studio operates on a principal-led studio model: clients work directly with the lead engineer and a small bench of specialist builders rather than account managers or junior hand-offs. Decisions, architecture and weekly demos stay with the people writing the code.",
+  },
+  {
+    question: "What happens if I need ongoing support, handover or scale?",
+    answer:
+      "Every build transfers full Git repository ownership, deployment access, database migrations and plain operational documentation directly to the client — zero vendor lock-in. After the included 30-day launch support, teams can add Rhythm Care for ongoing updates, monitoring and Play Store upkeep with 30 days' cancellation notice.",
   },
   {
     question: "Where does Rythamo Studio work?",

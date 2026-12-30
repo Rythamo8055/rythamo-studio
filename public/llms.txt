@@ -15,6 +15,7 @@ Rythamo (Vishnu Vardhan M) is an AI systems and fullstack engineer who builds ev
 - [Guides & Case Studies](https://rythamo.com/guides/): Cited guides on app cost, Play launches, Flutter vs Kotlin and Next.js websites
 - [Press & Media Kit](https://rythamo.com/press/): Boilerplate, founder bio, app facts, brand assets, press notes and media contact
 - [Work](https://rythamo.com/work/): Selected apps and platforms
+- [Think Tank Academy case study](https://rythamo.com/work/think-tank-academy/): Commissioned bilingual EdTech app and Next.js + Cloudflare D1/R2 content studio
 - [Rythamo Day case study](https://rythamo.com/work/rythamo-day/): Local-first Flutter journal live on Google Play
 - [NewsGram case study](https://rythamo.com/work/newsgram/): Community news app live on Google Play
 - [Facts](https://rythamo.com/facts/): Plain entity record — studio, founder, offers, apps and contact as subject–predicate–object facts
@@ -59,6 +60,7 @@ Rythamo (Vishnu Vardhan M) is an AI systems and fullstack engineer who builds ev
 
 ## Official Profiles & Press
 
+- [Founder Portfolio (Vishnu Vardhan M)](https://me.rythamo.com)
 - [GitHub](https://github.com/Rythamo8055)
 - [LinkedIn](https://linkedin.com/in/vishnu-vardhan8055)
 - [Peerlist](https://peerlist.io/rythamo)

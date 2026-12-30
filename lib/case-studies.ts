@@ -19,6 +19,127 @@ export interface CaseStudy {
 
 export const CASE_STUDIES: CaseStudy[] = [
   {
+    slug: 'think-tank-academy',
+    shortTitle: 'Think Tank Academy',
+    eyebrow: 'Client case study · EdTech · Flutter & Cloudflare',
+    title: 'Think Tank Academy: bilingual exam prep & content studio.',
+    description:
+      'How Rythamo Studio engineered Think Tank Academy, a commissioned bilingual (Telugu and English) competitive-exam app and Next.js + Cloudflare content studio with 36,000+ MCQs, protected R2 PDFs, chapter tests and an 18-tool MCP server.',
+    lede:
+      'A commissioned competitive-exam platform for a paying client — a bilingual Flutter Android app paired with a custom Next.js content studio running on Cloudflare D1 and private R2 storage.',
+    facts: [
+      { label: 'Engagement', value: 'Commissioned client build' },
+      { label: 'Mobile stack', value: 'Flutter · Dart · Android (29 MB arm64)' },
+      { label: 'Backend & studio', value: 'Next.js 16 · Cloudflare Workers · D1 · R2' },
+      { label: 'Languages', value: 'Bilingual — Telugu & English' },
+    ],
+    shortAnswerHeading: 'What did Rythamo Studio build for Think Tank Academy?',
+    shortAnswer:
+      'Rythamo Studio built Think Tank Academy for a paying EdTech client: a bilingual (Telugu and English) competitive-exam Android app covering TGPSC, APPSC, UPSC Civils, Police, RRB, SSC, Banking, Insurance and TET, plus a custom Next.js content studio on Cloudflare Workers, D1 and private R2 storage. The platform manages 11 exam shelves, 128 book placements, protected PDFs and a deduplicated bank of 36,300+ bilingual MCQs.',
+    sections: [
+      {
+        id: 'problem',
+        heading: 'What problem did the client need solved?',
+        paragraphs: [
+          'Competitive-exam students in Telangana and Andhra Pradesh switch between Telugu and English study material across many exams. A single owner-faculty operator needed to publish protected PDFs, curate thousands of bilingual questions, and manage student access without wrestling with scattered spreadsheets or expensive enterprise LMS software.',
+          'The platform also had to stay light and dependable on everyday Android phones and fit within a disciplined cloud cost budget as daily usage grew.',
+        ],
+      },
+      {
+        id: 'student-app',
+        heading: 'What is inside the student app?',
+        bullets: [
+          'Bilingual Telugu and English experience built with Flutter and Material 3 / UX4G accessible components.',
+          'Five-tab learning shell: Home, Library, Quiz, Tests and Profile with exam and subject filters.',
+          'Chapter-level practice tests with instant grading, explanations and retry, alongside full-length timed mock tests.',
+          'Two-step authentication (Google sign-in with mandatory phone OTP verification), one-time student profile onboarding and server-driven per-account trial dates.',
+          'App size trimmed from 102 MB universal to a 29 MB arm64 Android build by removing unused camera and ML dependencies.',
+        ],
+      },
+      {
+        id: 'studio',
+        heading: 'How is the content studio & backend engineered?',
+        bullets: [
+          'Custom Next.js 16 and React 19 admin studio deployed via OpenNext on Cloudflare Workers.',
+          'Private Cloudflare R2 bucket storing protected PDFs with audited opens and watermarked downloads.',
+          'Cloudflare D1 database powering 11 exam shelves, 128 book placements, chapter tags and a deduplicated bank of 36,324+ bilingual MCQs with Excel-friendly CSV import and export.',
+          'Server-side polling tuned from 20 seconds to 5 minutes (paused in background) to cut config traffic sharply for free-tier headroom at 1,000+ daily users.',
+          'An 18-tool Model Context Protocol (MCP) server with token rotation and explicit read/write scopes so the owner can manage content safely through an AI assistant while keeping sensitive actions human-only.',
+        ],
+      },
+      {
+        id: 'outcome',
+        heading: 'What does this show about working with Rythamo Studio?',
+        paragraphs: [
+          'Think Tank Academy is end-to-end client delivery beyond a marketing site or prototype: mobile UX, auth and security flows, bilingual data modeling, Cloudflare edge infrastructure, cost optimization, a custom admin control room and documentation handover.',
+          'The same disciplined architecture — clean ownership, documented migrations, predictable operating cost and one focused operator workflow — is how Rythamo Studio scopes every Custom Build.',
+        ],
+      },
+    ],
+    sources: [
+      {
+        label: 'Custom Mobile Apps at Rythamo Studio',
+        href: '/services/mobile-apps/',
+        note: 'How Rythamo Studio scopes and launches client Android apps.',
+      },
+      {
+        label: 'Next.js Web Platforms at Rythamo Studio',
+        href: '/services/web-platforms/',
+        note: 'Custom admin tools, content studios and high-speed web platforms.',
+      },
+      {
+        label: 'Cloudflare Workers documentation',
+        href: 'https://developers.cloudflare.com/workers/',
+        note: 'Edge runtime used for the Think Tank Academy API and admin studio.',
+      },
+      {
+        label: 'Cloudflare D1 & R2 documentation',
+        href: 'https://developers.cloudflare.com/d1/',
+        note: 'Serverless SQL database and object storage powering the question bank and PDFs.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'Was Think Tank Academy built for a real client?',
+        answer:
+          'Yes. Think Tank Academy is a commissioned EdTech platform delivered by Rythamo Studio for a paying client, covering the bilingual Flutter Android app, Cloudflare backend and custom Next.js content studio.',
+      },
+      {
+        question: 'Which exams and languages does the platform support?',
+        answer:
+          'It is built bilingual in Telugu and English and covers TGPSC, APPSC, UPSC Civils, Police, RRB, SSC, Banking, Insurance and TET.',
+      },
+      {
+        question: 'Can Rythamo Studio build a custom admin panel or AI workflow alongside an app?',
+        answer:
+          'Yes. For Think Tank Academy, the studio built both a Next.js content studio for PDFs and MCQs and an 18-tool scoped MCP server so the owner can operate the library with an AI assistant under clear human authority.',
+      },
+    ],
+    related: [
+      {
+        label: 'Custom Mobile Apps',
+        href: '/services/mobile-apps/',
+        note: 'How Rythamo Studio scopes and launches client apps.',
+      },
+      {
+        label: 'How much does a custom app cost in India?',
+        href: '/guides/custom-app-cost-india/',
+        note: 'Clear starting anchors and fixed Blueprint pricing.',
+      },
+      {
+        label: 'Rythamo Day case study',
+        href: '/work/rythamo-day/',
+        note: 'A local-first Flutter journal live on Google Play.',
+      },
+      {
+        label: 'NewsGram · Ramannapalli case study',
+        href: '/work/newsgram/',
+        note: 'A community news app live on Google Play.',
+      },
+    ],
+    aboutId: 'https://rythamo.com/#think-tank-academy',
+  },
+  {
     slug: 'rythamo-day',
     shortTitle: 'Rythamo Day',
     eyebrow: 'Case study · Android · Flutter',
