@@ -52,6 +52,7 @@ Rythamo (Vishnu Vardhan M) is an AI systems and fullstack engineer who builds ev
 
 - [Rythamo Day case study](https://rythamo.com/work/rythamo-day/): Local-first Flutter personal wellness journal published on Google Play by Rythamo Studio
 - [NewsGram · Ramannapalli case study](https://rythamo.com/work/newsgram/): Community news app for Ramannapalli, live on Google Play
+- [Think Tank Academy on Google Play](https://play.google.com/store/apps/details?id=com.thinktankacademy.thinktank_stream): Live bilingual competitive-exam Android app engineered by Rythamo Studio
 - [Rythamo Day on GitHub](https://github.com/Rythamo8055/rythamo-day): Source repository for the Flutter local-first journal
 - [1MB Arcade](https://github.com/Rythamo8055/1mb-arcade): 100 complete arcade games in a sub-1MB C + raylib binary
 - [Ryth Browser](https://github.com/Rythamo8055/ryth-browser): Minimal Linux browser shell in C/GTK3 on WebKitGTK (sub-100KB)

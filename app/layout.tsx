@@ -250,8 +250,10 @@ export default function RootLayout({
         name: "Think Tank Academy",
         applicationCategory: "EducationalApplication",
         operatingSystem: "Android",
+        installUrl: "https://play.google.com/store/apps/details?id=com.thinktankacademy.thinktank_stream",
+        sameAs: ["https://play.google.com/store/apps/details?id=com.thinktankacademy.thinktank_stream"],
         description:
-          "A commissioned bilingual (Telugu and English) competitive-exam Android app and custom Next.js + Cloudflare D1/R2 content studio engineered by Rythamo Studio for a paying EdTech client.",
+          "A commissioned bilingual (Telugu and English) competitive-exam Android app live on Google Play, paired with a custom Next.js + Cloudflare D1/R2 content studio engineered by Rythamo Studio.",
         author: { "@id": "https://rythamo.com/#studio" },
         creator: { "@id": "https://rythamo.com/#studio" },
       },

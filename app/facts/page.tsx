@@ -261,6 +261,16 @@ export default function FactsPage() {
                   </Link>
                 </li>
                 <li>
+                  <a
+                    href="https://play.google.com/store/apps/details?id=com.thinktankacademy.thinktank_stream"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#F2E7E1] underline decoration-[#FF9B29] underline-offset-4 hover:text-[#FF9B29]"
+                  >
+                    Think Tank Academy on Google Play
+                  </a>
+                </li>
+                <li>
                   <Link
                     href="/work/think-tank-academy/"
                     className="text-[#F2E7E1] underline decoration-[#FF9B29] underline-offset-4 hover:text-[#FF9B29]"

@@ -26,6 +26,24 @@ interface ProjectSlot {
 
 const PROJECT_SLOTS: ProjectSlot[] = [
   {
+    id: 'think-tank-academy',
+    slot: 'CLIENT · GOOGLE PLAY LIVE',
+    category: 'mobile',
+    title: 'Think Tank Academy',
+    badge: 'Live Client App',
+    logo: '/projects/think-tank-academy-logo.webp',
+    screenshots: [
+      '/projects/think-tank-academy-shot-1.webp',
+      '/projects/think-tank-academy-shot-3.webp',
+      '/projects/think-tank-academy-shot-4.webp',
+    ],
+    url: 'https://play.google.com/store/apps/details?id=com.thinktankacademy.thinktank_stream',
+    summary:
+      'Bilingual (Telugu & English) competitive-exam app and custom Next.js + Cloudflare D1/R2 content studio with 36,300+ MCQs, protected PDFs and timed mocks.',
+    stack: 'Flutter · Next.js 16 · Cloudflare D1 & R2 · Google Play',
+    frameAccent: '#FF9B29',
+  },
+  {
     id: 'rythamo-day',
     slot: 'GOOGLE PLAY LIVE',
     category: 'mobile',

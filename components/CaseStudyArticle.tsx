@@ -67,6 +67,30 @@ export default function CaseStudyArticle({ study }: { study: CaseStudy }) {
           {study.lede}
         </p>
 
+        {(study.logo || study.playStoreUrl) && (
+          <div className="mt-6 flex flex-wrap items-center gap-4">
+            {study.logo && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={study.logo}
+                alt={`${study.shortTitle} app icon`}
+                className="h-14 w-14 rounded-2xl border-2 border-[#2329A8]/18 bg-white object-cover shadow-sm"
+              />
+            )}
+            {study.playStoreUrl && (
+              <a
+                href={study.playStoreUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="m3-btn-primary inline-flex min-h-[46px] items-center gap-2 bg-[#2329A8] px-5 text-sm font-extrabold text-[#F2E7E1] hover:bg-[#FF9B29] hover:text-[#161968]"
+              >
+                <span>Open on Google Play</span>
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+            )}
+          </div>
+        )}
+
         <dl className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {study.facts.map((fact) => (
             <div key={fact.label} className="rounded-2xl border-2 border-[#2329A8]/16 bg-[#2329A8]/5 p-4">
@@ -77,6 +101,30 @@ export default function CaseStudyArticle({ study }: { study: CaseStudy }) {
             </div>
           ))}
         </dl>
+
+        {study.screenshots && study.screenshots.length > 0 && (
+          <section aria-label={`${study.shortTitle} app screenshots`} className="mt-8">
+            <div className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#2329A8]/68">
+              Play Store screenshots
+            </div>
+            <div className="mt-3 grid grid-cols-2 gap-4 lg:grid-cols-4">
+              {study.screenshots.map((shot) => (
+                <figure
+                  key={shot.src}
+                  className="overflow-hidden rounded-2xl border-2 border-[#2329A8]/18 bg-[#161968] shadow-md"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={shot.src}
+                    alt={shot.alt}
+                    loading="lazy"
+                    className="h-auto w-full object-cover"
+                  />
+                </figure>
+              ))}
+            </div>
+          </section>
+        )}
 
         <div className="mt-8 max-w-4xl rounded-[1.75rem] bg-[#2329A8] p-6 text-[#F2E7E1] sm:p-8">
           <div className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#FF9B29]">

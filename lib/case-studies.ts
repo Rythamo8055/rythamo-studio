@@ -15,20 +15,43 @@ export interface CaseStudy {
   faqs: FaqItem[];
   related: RelatedLink[];
   aboutId: string;
+  logo?: string;
+  playStoreUrl?: string;
+  screenshots?: { src: string; alt: string }[];
 }
 
 export const CASE_STUDIES: CaseStudy[] = [
   {
     slug: 'think-tank-academy',
     shortTitle: 'Think Tank Academy',
-    eyebrow: 'Client case study · EdTech · Flutter & Cloudflare',
+    eyebrow: 'Client case study · EdTech · Google Play',
     title: 'Think Tank Academy: bilingual exam prep & content studio.',
     description:
-      'How Rythamo Studio engineered Think Tank Academy, a commissioned bilingual (Telugu and English) competitive-exam app and Next.js + Cloudflare content studio with 36,000+ MCQs, protected R2 PDFs, chapter tests and an 18-tool MCP server.',
+      'How Rythamo Studio engineered Think Tank Academy, a live Google Play bilingual (Telugu and English) competitive-exam app and Next.js + Cloudflare content studio with 36,000+ MCQs, protected R2 PDFs, chapter tests and an 18-tool MCP server.',
     lede:
-      'A commissioned competitive-exam platform for a paying client — a bilingual Flutter Android app paired with a custom Next.js content studio running on Cloudflare D1 and private R2 storage.',
+      'A commissioned competitive-exam platform live on Google Play — a bilingual Flutter Android app paired with a custom Next.js content studio running on Cloudflare D1 and private R2 storage.',
+    logo: '/projects/think-tank-academy-logo.webp',
+    playStoreUrl: 'https://play.google.com/store/apps/details?id=com.thinktankacademy.thinktank_stream',
+    screenshots: [
+      {
+        src: '/projects/think-tank-academy-shot-1.webp',
+        alt: 'Think Tank Academy home screen showing study streak, current books, and 14 exam posts',
+      },
+      {
+        src: '/projects/think-tank-academy-shot-2.webp',
+        alt: 'Think Tank Academy digital library with subject filters and 68 exam-mapped books',
+      },
+      {
+        src: '/projects/think-tank-academy-shot-3.webp',
+        alt: 'Think Tank Academy chapter practice MCQ screen with instant server-graded explanation',
+      },
+      {
+        src: '/projects/think-tank-academy-shot-4.webp',
+        alt: 'Think Tank Academy full-length timed mock test screen with question palette and negative marking',
+      },
+    ],
     facts: [
-      { label: 'Engagement', value: 'Commissioned client build' },
+      { label: 'Status', value: 'Live on Google Play' },
       { label: 'Mobile stack', value: 'Flutter · Dart · Android (29 MB arm64)' },
       { label: 'Backend & studio', value: 'Next.js 16 · Cloudflare Workers · D1 · R2' },
       { label: 'Languages', value: 'Bilingual — Telugu & English' },
@@ -78,6 +101,11 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     sources: [
       {
+        label: 'Think Tank Academy on Google Play',
+        href: 'https://play.google.com/store/apps/details?id=com.thinktankacademy.thinktank_stream',
+        note: 'Live Android app listing on Google Play.',
+      },
+      {
         label: 'Custom Mobile Apps at Rythamo Studio',
         href: '/services/mobile-apps/',
         note: 'How Rythamo Studio scopes and launches client Android apps.',
@@ -91,11 +119,6 @@ export const CASE_STUDIES: CaseStudy[] = [
         label: 'Cloudflare Workers documentation',
         href: 'https://developers.cloudflare.com/workers/',
         note: 'Edge runtime used for the Think Tank Academy API and admin studio.',
-      },
-      {
-        label: 'Cloudflare D1 & R2 documentation',
-        href: 'https://developers.cloudflare.com/d1/',
-        note: 'Serverless SQL database and object storage powering the question bank and PDFs.',
       },
     ],
     faqs: [
