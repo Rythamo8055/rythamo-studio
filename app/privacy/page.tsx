@@ -14,7 +14,7 @@ export default function PrivacyHubPage() {
     <LegalPage
       eyebrow="Legal · Privacy"
       title="Privacy at Rythamo Studio."
-      summary="One studio, two very different apps. Here is how information is handled across rythamo.qzz.io, Rythamo Day, and NewsGram · Ramannapalli."
+      summary="One studio, two very different apps. Here is how information is handled across rythamo.com, Rythamo Day, and NewsGram · Ramannapalli."
       updated="22 December 2026"
     >
       <div className="legal-callout">
@@ -24,7 +24,7 @@ export default function PrivacyHubPage() {
 
       <h2>1. The studio website</h2>
       <p>
-        <strong>rythamo.qzz.io</strong> is a static website. It does not offer accounts, newsletters, comments, or payments, and it does not run advertising trackers or third-party analytics scripts.
+        <strong>rythamo.com</strong> is a static website. It does not offer accounts, newsletters, comments, or payments, and it does not run advertising trackers or third-party analytics scripts.
       </p>
       <p>
         Like most websites, our hosting provider (Cloudflare) processes standard technical information such as your IP address, browser type, requested page, and timestamps to deliver the site, keep it secure, and prevent abuse. We may also see aggregated, non-identifying request statistics.

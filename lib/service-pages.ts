@@ -169,11 +169,11 @@ export const SERVICE_PAGES: ServicePageData[] = [
     serviceType: 'Custom mobile app development',
     serviceDescription:
       'Flutter and Kotlin Android apps for one core workflow: backend, data model, one core integration, QA, Google Play launch and a Play listing pack. Scoped and fixed in a one-page Blueprint after the Rhythm Audit.',
-    serviceId: 'https://rythamo.qzz.io/services/mobile-apps/#service',
+    serviceId: 'https://rythamo.com/services/mobile-apps/#service',
     serviceOffers: {
       '@type': 'Offer',
       name: 'Custom Build',
-      url: 'https://rythamo.qzz.io/services/#plans',
+      url: 'https://rythamo.com/services/#plans',
       priceCurrency: 'INR',
       priceSpecification: {
         '@type': 'PriceSpecification',
@@ -341,11 +341,11 @@ export const SERVICE_PAGES: ServicePageData[] = [
     serviceType: 'Next.js website and web platform development',
     serviceDescription:
       'Custom Next.js website or full overhaul — home plus up to 4 supporting pages, mobile-first layouts, Core Web Vitals pass, on-page SEO and AI-search basics, deployment, handover and 30 days of launch support.',
-    serviceId: 'https://rythamo.qzz.io/services/web-platforms/#service',
+    serviceId: 'https://rythamo.com/services/web-platforms/#service',
     serviceOffers: {
       '@type': 'Offer',
       name: 'Website Launch',
-      url: 'https://rythamo.qzz.io/services/#plans',
+      url: 'https://rythamo.com/services/#plans',
       priceCurrency: 'INR',
       priceSpecification: {
         '@type': 'PriceSpecification',
@@ -481,12 +481,12 @@ export const SERVICE_PAGES: ServicePageData[] = [
     serviceType: 'Monthly website and app maintenance and improvements',
     serviceDescription:
       'Optional monthly plan: one agreed monthly priority, dependency and OS updates, monitoring, Play Store listing maintenance, backup checks where supported, starting health check, one-page monthly review and 30-day cancellation. Site care from ₹12,000/mo ($1,000/mo); app care from ₹25,000/mo ($1,500/mo).',
-    serviceId: 'https://rythamo.qzz.io/services/rhythm-care/#service',
+    serviceId: 'https://rythamo.com/services/rhythm-care/#service',
     serviceOffers: [
       {
         '@type': 'Offer',
         name: 'Site Care',
-        url: 'https://rythamo.qzz.io/services/#plans',
+        url: 'https://rythamo.com/services/#plans',
         priceCurrency: 'INR',
         priceSpecification: {
           '@type': 'UnitPriceSpecification',
@@ -500,7 +500,7 @@ export const SERVICE_PAGES: ServicePageData[] = [
       {
         '@type': 'Offer',
         name: 'App / Platform Care',
-        url: 'https://rythamo.qzz.io/services/#plans',
+        url: 'https://rythamo.com/services/#plans',
         priceCurrency: 'INR',
         priceSpecification: {
           '@type': 'UnitPriceSpecification',

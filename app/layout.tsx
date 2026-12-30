@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Vishnu Vardhan M", url: "https://vishnuvardhanm.vercel.app" }],
   creator: "Rythamo Studio",
-  metadataBase: new URL("https://rythamo.qzz.io"),
+  metadataBase: new URL("https://rythamo.com"),
   alternates: {
     canonical: "/",
   },
@@ -45,20 +45,20 @@ export const metadata: Metadata = {
     title: "Rythamo Studio — Software & App Engineering",
     description:
       "Custom mobile apps, fast Next.js websites and web platforms engineered for growing businesses in India and globally. Software in rhythm with your customers.",
-    url: "https://rythamo.qzz.io",
+    url: "https://rythamo.com",
     siteName: "Rythamo Studio",
     locale: "en_US",
     type: "website",
     images: [
       {
-        url: "https://rythamo.qzz.io/og-image.png",
+        url: "https://rythamo.com/og-image.png",
         width: 1200,
         height: 630,
         alt: "Rythamo Studio — Software & App Engineering",
         type: "image/png",
       },
       {
-        url: "https://rythamo.qzz.io/icon-512.png",
+        url: "https://rythamo.com/icon-512.png",
         width: 512,
         height: 512,
         alt: "Rythamo Studio Logo",
@@ -72,7 +72,7 @@ export const metadata: Metadata = {
     description:
       "Custom mobile apps, fast Next.js websites and web platforms engineered for growing businesses. Software in rhythm with your customers.",
     creator: "@Rythamo8055",
-    images: ["https://rythamo.qzz.io/og-image.png"],
+    images: ["https://rythamo.com/og-image.png"],
   },
   other: {
     "google-site-verification": "zOOj--hb4C2SawK-7BPeqrCavYMLjEHaIXc7wpvULZ8",
@@ -102,24 +102,24 @@ export default function RootLayout({
     "@graph": [
       {
         "@type": "WebSite",
-        "@id": "https://rythamo.qzz.io/#website",
+        "@id": "https://rythamo.com/#website",
         name: "Rythamo Studio",
-        url: "https://rythamo.qzz.io",
-        publisher: { "@id": "https://rythamo.qzz.io/#studio" },
+        url: "https://rythamo.com",
+        publisher: { "@id": "https://rythamo.com/#studio" },
       },
       {
         "@type": "ProfessionalService",
-        "@id": "https://rythamo.qzz.io/#studio",
+        "@id": "https://rythamo.com/#studio",
         name: "Rythamo Studio",
-        url: "https://rythamo.qzz.io",
-        logo: "https://rythamo.qzz.io/icon-512.png",
-        image: "https://rythamo.qzz.io/og-image.png",
+        url: "https://rythamo.com",
+        logo: "https://rythamo.com/icon-512.png",
+        image: "https://rythamo.com/og-image.png",
         email: "rythamolinux@gmail.com",
         description:
           "Software & app engineering studio building custom mobile applications, fast websites, and Material 3 UI systems to digitize businesses in rhythm with their customers.",
         slogan: "Software in rhythm with your customers.",
         areaServed: ["IN", "Global"],
-        founder: { "@id": "https://rythamo.qzz.io/#person" },
+        founder: { "@id": "https://rythamo.com/#person" },
         knowsAbout: [
           "Custom mobile app development",
           "Next.js web platforms",
@@ -133,7 +133,7 @@ export default function RootLayout({
           {
             "@type": "Offer",
             name: "Custom Build",
-            url: "https://rythamo.qzz.io/services/#plans",
+            url: "https://rythamo.com/services/#plans",
             description:
               "One core workflow, one platform (Flutter/Kotlin Android or Next.js web), backend, one core integration, QA, launch and Play listing pack, source code and 30 days launch support. India from ₹2,00,000; international from $6,000.",
             priceCurrency: "INR",
@@ -152,7 +152,7 @@ export default function RootLayout({
           {
             "@type": "Offer",
             name: "Website Launch",
-            url: "https://rythamo.qzz.io/services/#plans",
+            url: "https://rythamo.com/services/#plans",
             description:
               "Custom Next.js website or full overhaul — home + up to 4 supporting pages, mobile-first layouts, Core Web Vitals pass, on-page SEO and AI-search basics, deployment, handover and 30 days launch support. India from ₹1,00,000; international from $2,500.",
             priceCurrency: "INR",
@@ -171,7 +171,7 @@ export default function RootLayout({
           {
             "@type": "Offer",
             name: "Rhythm Audit",
-            url: "https://rythamo.qzz.io/services/#plans",
+            url: "https://rythamo.com/services/#plans",
             description:
               "Paid 2–3 day audit with a one-page Blueprint, credited to the build if you proceed. India ₹25,000; international $750.",
             priceCurrency: "INR",
@@ -190,7 +190,7 @@ export default function RootLayout({
           {
             "@type": "Offer",
             name: "Rhythm Care",
-            url: "https://rythamo.qzz.io/services/#plans",
+            url: "https://rythamo.com/services/#plans",
             description:
               "Optional monthly plan: one agreed priority (6–8 hrs site or 8–12 hrs app), dependency and OS updates, monitoring, Play listing upkeep, backup checks where supported, monthly review and 30-day cancellation. India from ₹12,000/mo (site) or ₹25,000/mo (app); international from $1,000/mo (site) or $1,500/mo (app).",
             priceCurrency: "INR",
@@ -223,12 +223,12 @@ export default function RootLayout({
       },
       {
         "@type": "Person",
-        "@id": "https://rythamo.qzz.io/#person",
+        "@id": "https://rythamo.com/#person",
         name: "Vishnu Vardhan M",
         alternateName: ["Rythamo", "Rythamo8055"],
         url: "https://vishnuvardhanm.vercel.app",
         jobTitle: "Founder & Lead Engineer",
-        worksFor: { "@id": "https://rythamo.qzz.io/#studio" },
+        worksFor: { "@id": "https://rythamo.com/#studio" },
         knowsAbout: [
           "Mobile app development",
           "Flutter",
@@ -245,26 +245,26 @@ export default function RootLayout({
       },
       {
         "@type": "SoftwareApplication",
-        "@id": "https://rythamo.qzz.io/#rythamo-day",
+        "@id": "https://rythamo.com/#rythamo-day",
         name: "Rythamo Day",
         applicationCategory: "HealthApplication",
         operatingSystem: "Android",
         description:
           "A private, local-first daily journal with prompts, mood tracking, streaks and Catppuccin themes, published on Google Play by Rythamo Studio.",
-        author: { "@id": "https://rythamo.qzz.io/#studio" },
-        publisher: { "@id": "https://rythamo.qzz.io/#studio" },
+        author: { "@id": "https://rythamo.com/#studio" },
+        publisher: { "@id": "https://rythamo.com/#studio" },
       },
       {
         "@type": "SoftwareApplication",
-        "@id": "https://rythamo.qzz.io/#newsgram",
+        "@id": "https://rythamo.com/#newsgram",
         name: "NewsGram · Ramannapalli",
         alternateName: ["NewsGram", "Mana Ramannappali"],
         applicationCategory: "NewsApplication",
         operatingSystem: "Android",
         description:
           "A community news app for Ramannapalli with local updates, announcements and community posts, published on Google Play by Rythamo Studio.",
-        author: { "@id": "https://rythamo.qzz.io/#studio" },
-        publisher: { "@id": "https://rythamo.qzz.io/#studio" },
+        author: { "@id": "https://rythamo.com/#studio" },
+        publisher: { "@id": "https://rythamo.com/#studio" },
       },
     ],
   };

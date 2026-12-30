@@ -14,12 +14,12 @@ export const metadata: Metadata = {
     title: 'Press & Media Kit | Rythamo Studio',
     description:
       'Boilerplate, founder bio, app facts, brand assets, screenshots and press notes for Rythamo Studio.',
-    url: 'https://rythamo.qzz.io/press/',
+    url: 'https://rythamo.com/press/',
     siteName: 'Rythamo Studio',
     type: 'website',
     images: [
       {
-        url: 'https://rythamo.qzz.io/og-image.png',
+        url: 'https://rythamo.com/og-image.png',
         width: 1200,
         height: 630,
         alt: 'Rythamo Studio — Press & Media Kit',
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     title: 'Press & Media Kit | Rythamo Studio',
     description:
       'Boilerplate, founder bio, app facts, brand assets and press notes for Rythamo Studio.',
-    images: ['https://rythamo.qzz.io/og-image.png'],
+    images: ['https://rythamo.com/og-image.png'],
   },
 };
 
@@ -94,7 +94,7 @@ const PRESS_NOTES = [
 ];
 
 export default function PressPage() {
-  const pressUrl = 'https://rythamo.qzz.io/press/';
+  const pressUrl = 'https://rythamo.com/press/';
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -105,8 +105,8 @@ export default function PressPage() {
         name: 'Press & Media Kit | Rythamo Studio',
         description:
           'Rythamo Studio press kit: boilerplate, founder bio, app facts, official brand assets, screenshots, press notes and media contact.',
-        isPartOf: { '@id': 'https://rythamo.qzz.io/#website' },
-        about: { '@id': 'https://rythamo.qzz.io/#studio' },
+        isPartOf: { '@id': 'https://rythamo.com/#website' },
+        about: { '@id': 'https://rythamo.com/#studio' },
         mainEntity: { '@id': `${pressUrl}#items` },
         inLanguage: 'en-IN',
       },
@@ -125,7 +125,7 @@ export default function PressPage() {
         '@type': 'BreadcrumbList',
         '@id': `${pressUrl}#breadcrumb`,
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://rythamo.qzz.io/' },
+          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://rythamo.com/' },
           { '@type': 'ListItem', position: 2, name: 'Press', item: pressUrl },
         ],
       },

@@ -1,7 +1,7 @@
 RYTHAMO STUDIO — PRESS KIT
 Updated: 23 December 2026
 Media contact: rythamolinux@gmail.com
-Website: https://rythamo.qzz.io
+Website: https://rythamo.com
 
 QUICK FACTS
 - Official name: Rythamo Studio
@@ -27,12 +27,12 @@ Vishnu Vardhan M (Rythamo) is Founder & Lead Engineer at Rythamo Studio. He lead
 APPS LIVE ON GOOGLE PLAY
 Rythamo Day — a private, local-first daily journal for Android built with Flutter. Daily prompts, mood tracking, streaks, history, custom avatars and Catppuccin themes. Entries stay on the device: no account, no cloud storage and no server copy of the journal.
 - Google Play: https://play.google.com/store/apps/details?id=com.rythamo.journal.journal_app
-- Privacy policy: https://rythamo.qzz.io/privacy/rythamo-day/
+- Privacy policy: https://rythamo.com/privacy/rythamo-day/
 - Source repository: https://github.com/Rythamo8055/rythamo-day
 
 NewsGram · Ramannapalli — a community news app for Ramannapalli on Android. Residents read local updates, announcements and community posts in one app; the editorial team publishes broadcasts and manages posts. Built with Firebase Authentication, Cloud Firestore, Firebase Cloud Messaging and Cloudflare R2.
 - Google Play: https://play.google.com/store/apps/details?id=cc.rythamo.newsgram
-- Privacy policy & account deletion: https://rythamo.qzz.io/privacy/newsgram/
+- Privacy policy & account deletion: https://rythamo.com/privacy/newsgram/
 - Account deletion requests: email rythamolinux@gmail.com from the registered address with subject “NewsGram account deletion request”.
 
 DELIVERY RECORD
@@ -47,24 +47,24 @@ PLANS & STARTING ANCHORS (India INR / international USD, as of 23 December 2026)
 - Rhythm Care — from ₹12,000/mo for sites ($1,000/mo) or ₹25,000/mo for apps ($1,500/mo): optional monthly plan with one agreed monthly priority, updates, monitoring, Play listing upkeep, backup checks where supported and a monthly review. Cancel with 30 days’ notice.
 Starting anchors are not final quotes; the final fixed price is written in the one-page Blueprint. Prices exclude GST (India); third-party costs are billed at actual or paid directly.
 
-BRAND ASSETS (all in this pack and at rythamo.qzz.io)
-- Official lockup V1 — Indigo: https://rythamo.qzz.io/brand/lockup-v1-indigo.svg
-- Official lockup V2 — Indigo: https://rythamo.qzz.io/brand/lockup-v2-indigo.svg
-- Studio icon 512×512: https://rythamo.qzz.io/icon-512.png
-- Studio icon 192×192: https://rythamo.qzz.io/icon-192.png
-- Open Graph image 1200×630: https://rythamo.qzz.io/og-image.png
-- Rythamo Day app icon: https://rythamo.qzz.io/projects/rythamo-day-logo.webp
-- Rythamo Day screenshots: https://rythamo.qzz.io/projects/rythamo-day-shot-1.webp and https://rythamo.qzz.io/projects/rythamo-day-shot-2.webp
-- NewsGram app icon: https://rythamo.qzz.io/projects/newsgram-logo.webp
+BRAND ASSETS (all in this pack and at rythamo.com)
+- Official lockup V1 — Indigo: https://rythamo.com/brand/lockup-v1-indigo.svg
+- Official lockup V2 — Indigo: https://rythamo.com/brand/lockup-v2-indigo.svg
+- Studio icon 512×512: https://rythamo.com/icon-512.png
+- Studio icon 192×192: https://rythamo.com/icon-192.png
+- Open Graph image 1200×630: https://rythamo.com/og-image.png
+- Rythamo Day app icon: https://rythamo.com/projects/rythamo-day-logo.webp
+- Rythamo Day screenshots: https://rythamo.com/projects/rythamo-day-shot-1.webp and https://rythamo.com/projects/rythamo-day-shot-2.webp
+- NewsGram app icon: https://rythamo.com/projects/newsgram-logo.webp
 Usage: use the official lockups unaltered; do not recolour or stretch them. Keep the name spelled “Rythamo Studio”, descriptor “Software & App Engineering”, and tagline “Software in rhythm with your customers.”
 
-PRESS NOTES (canonical copies: https://rythamo.qzz.io/press/)
+PRESS NOTES (canonical copies: https://rythamo.com/press/)
 1) Rythamo Studio’s Rythamo Day brings a private, local-first journal to Android
-Rythamo Studio has released Rythamo Day, a private daily journal for Android, on Google Play. Entries stay on the device: there is no account, no cloud storage and no server copy of the journal. The app offers daily prompts, mood tracking, streaks, history, custom avatars and Catppuccin themes. Rythamo Day is built with Flutter and published by Rythamo Studio. More at https://rythamo.qzz.io/work/rythamo-day/.
+Rythamo Studio has released Rythamo Day, a private daily journal for Android, on Google Play. Entries stay on the device: there is no account, no cloud storage and no server copy of the journal. The app offers daily prompts, mood tracking, streaks, history, custom avatars and Catppuccin themes. Rythamo Day is built with Flutter and published by Rythamo Studio. More at https://rythamo.com/work/rythamo-day/.
 Founder quote: “A journal is one of the most personal things on a phone, so Rythamo Day is built to keep every entry on the device — no account, no cloud copy,” said Vishnu Vardhan M, Founder & Lead Engineer at Rythamo Studio.
 
 2) NewsGram · Ramannapalli brings village news and announcements into one Android app
-Rythamo Studio has released NewsGram · Ramannapalli, a community news app for Ramannapalli, on Google Play. Residents read local updates, announcements and community posts in one Android app while the editorial team publishes broadcasts and manages posts. The app uses Firebase Authentication, Cloud Firestore, Firebase Cloud Messaging and Cloudflare R2, and its privacy policy explains data practices and account deletion. More at https://rythamo.qzz.io/work/newsgram/.
+Rythamo Studio has released NewsGram · Ramannapalli, a community news app for Ramannapalli, on Google Play. Residents read local updates, announcements and community posts in one Android app while the editorial team publishes broadcasts and manages posts. The app uses Firebase Authentication, Cloud Firestore, Firebase Cloud Messaging and Cloudflare R2, and its privacy policy explains data practices and account deletion. More at https://rythamo.com/work/newsgram/.
 Founder quote: “NewsGram gives Ramannapalli residents one Android app for local updates, announcements and community posts, with an editorial team able to publish and manage them,” said Vishnu Vardhan M, Founder & Lead Engineer at Rythamo Studio.
 
 MEDIA CONTACT

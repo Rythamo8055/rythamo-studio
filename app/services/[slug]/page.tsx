@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
   const data = getServicePage(slug);
   if (!data) return {};
 
-  const url = `https://rythamo.qzz.io${data.path}`;
+  const url = `https://rythamo.com${data.path}`;
   return {
     title: data.seoTitle,
     description: data.description,
@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
       type: 'website',
       images: [
         {
-          url: 'https://rythamo.qzz.io/og-image.png',
+          url: 'https://rythamo.com/og-image.png',
           width: 1200,
           height: 630,
           alt: 'Rythamo Studio — Software & App Engineering',
@@ -43,7 +43,7 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
       card: 'summary_large_image',
       title: `${data.seoTitle} | Rythamo Studio`,
       description: data.description,
-      images: ['https://rythamo.qzz.io/og-image.png'],
+      images: ['https://rythamo.com/og-image.png'],
     },
   };
 }

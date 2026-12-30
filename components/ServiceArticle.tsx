@@ -7,7 +7,7 @@ import ProseSections from '@/components/ProseSections';
 import type { ServicePageData } from '@/lib/service-pages';
 
 export default function ServiceArticle({ data }: { data: ServicePageData }) {
-  const pageUrl = `https://rythamo.qzz.io${data.path}`;
+  const pageUrl = `https://rythamo.com${data.path}`;
   const breadcrumbs = [
     { label: 'Home', href: '/' },
     { label: 'Services', href: '/services/' },
@@ -21,7 +21,7 @@ export default function ServiceArticle({ data }: { data: ServicePageData }) {
       url: pageUrl,
       name: `${data.title} | Rythamo Studio`,
       description: data.description,
-      isPartOf: { '@id': 'https://rythamo.qzz.io/#website' },
+      isPartOf: { '@id': 'https://rythamo.com/#website' },
       about: { '@id': data.serviceId },
       breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
       inLanguage: 'en-IN',
@@ -35,9 +35,9 @@ export default function ServiceArticle({ data }: { data: ServicePageData }) {
       url: pageUrl,
       provider: {
         '@type': 'ProfessionalService',
-        '@id': 'https://rythamo.qzz.io/#studio',
+        '@id': 'https://rythamo.com/#studio',
         name: 'Rythamo Studio',
-        url: 'https://rythamo.qzz.io',
+        url: 'https://rythamo.com',
       },
       areaServed: ['India', 'Global'],
       offers: data.serviceOffers,
@@ -50,13 +50,13 @@ export default function ServiceArticle({ data }: { data: ServicePageData }) {
           '@type': 'ListItem',
           position: 1,
           name: 'Home',
-          item: 'https://rythamo.qzz.io/',
+          item: 'https://rythamo.com/',
         },
         {
           '@type': 'ListItem',
           position: 2,
           name: 'Services',
-          item: 'https://rythamo.qzz.io/services/',
+          item: 'https://rythamo.com/services/',
         },
         {
           '@type': 'ListItem',

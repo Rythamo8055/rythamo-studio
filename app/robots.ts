@@ -24,6 +24,6 @@ export default function robots(): MetadataRoute.Robots {
         allow: "/",
       },
     ],
-    sitemap: "https://rythamo.qzz.io/sitemap.xml",
+    sitemap: "https://rythamo.com/sitemap.xml",
   };
 }

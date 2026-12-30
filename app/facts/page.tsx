@@ -11,12 +11,12 @@ export const metadata: Metadata = {
     title: "Rythamo Studio — Facts & Entity Record",
     description:
       "Plain, verifiable facts about Rythamo Studio, its apps, founder and record.",
-    url: "https://rythamo.qzz.io/facts/",
+    url: "https://rythamo.com/facts/",
     siteName: "Rythamo Studio",
     type: "website",
     images: [
       {
-        url: "https://rythamo.qzz.io/og-image.png",
+        url: "https://rythamo.com/og-image.png",
         width: 1200,
         height: 630,
         alt: "Rythamo Studio — Software & App Engineering",
@@ -126,11 +126,11 @@ export default function FactsPage() {
     "@context": "https://schema.org",
     "@type": "AboutPage",
     name: "Rythamo Studio — Facts & Entity Record",
-    url: "https://rythamo.qzz.io/facts/",
+    url: "https://rythamo.com/facts/",
     dateModified: "2026-12-23",
-    about: { "@id": "https://rythamo.qzz.io/#studio" },
-    mainEntity: { "@id": "https://rythamo.qzz.io/#studio" },
-    isPartOf: { "@id": "https://rythamo.qzz.io/#website" },
+    about: { "@id": "https://rythamo.com/#studio" },
+    mainEntity: { "@id": "https://rythamo.com/#studio" },
+    isPartOf: { "@id": "https://rythamo.com/#website" },
   };
 
   return (

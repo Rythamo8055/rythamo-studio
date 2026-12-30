@@ -7,7 +7,7 @@ import ProseSections from '@/components/ProseSections';
 import type { CaseStudy } from '@/lib/case-studies';
 
 export default function CaseStudyArticle({ study }: { study: CaseStudy }) {
-  const pageUrl = `https://rythamo.qzz.io/work/${study.slug}/`;
+  const pageUrl = `https://rythamo.com/work/${study.slug}/`;
   const breadcrumbs = [
     { label: 'Home', href: '/' },
     { label: 'Work', href: '/work/' },
@@ -21,7 +21,7 @@ export default function CaseStudyArticle({ study }: { study: CaseStudy }) {
       url: pageUrl,
       name: `${study.title} | Rythamo Studio`,
       description: study.description,
-      isPartOf: { '@id': 'https://rythamo.qzz.io/#website' },
+      isPartOf: { '@id': 'https://rythamo.com/#website' },
       about: { '@id': study.aboutId },
       mainEntity: { '@id': study.aboutId },
       breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
@@ -31,8 +31,8 @@ export default function CaseStudyArticle({ study }: { study: CaseStudy }) {
       '@type': 'BreadcrumbList',
       '@id': `${pageUrl}#breadcrumb`,
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://rythamo.qzz.io/' },
-        { '@type': 'ListItem', position: 2, name: 'Work', item: 'https://rythamo.qzz.io/work/' },
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://rythamo.com/' },
+        { '@type': 'ListItem', position: 2, name: 'Work', item: 'https://rythamo.com/work/' },
         { '@type': 'ListItem', position: 3, name: study.shortTitle, item: pageUrl },
       ],
     },

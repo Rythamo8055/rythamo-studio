@@ -66,7 +66,7 @@ export const CASE_STUDIES: CaseStudy[] = [
           'Catppuccin Flutter theming and Lottie animations; Awesome Notifications for optional reminders.',
           'No account system and no cloud backend for journal content.',
           'Public source repository on GitHub at github.com/Rythamo8055/rythamo-day.',
-          'Published by Rythamo Studio on Google Play; the privacy policy is live at rythamo.qzz.io/privacy/rythamo-day/.',
+          'Published by Rythamo Studio on Google Play; the privacy policy is live at rythamo.com/privacy/rythamo-day/.',
         ],
       },
       {
@@ -91,7 +91,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       },
       {
         label: 'Rythamo Day privacy policy',
-        href: 'https://rythamo.qzz.io/privacy/rythamo-day/',
+        href: 'https://rythamo.com/privacy/rythamo-day/',
         note: 'Local-only data handling explained for users.',
       },
       {
@@ -139,7 +139,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         note: 'A community news app live on Google Play.',
       },
     ],
-    aboutId: 'https://rythamo.qzz.io/#rythamo-day',
+    aboutId: 'https://rythamo.com/#rythamo-day',
   },
   {
     slug: 'newsgram',
@@ -179,7 +179,7 @@ export const CASE_STUDIES: CaseStudy[] = [
           'Posts, media references, comments, reactions and profile data stored in Cloud Firestore.',
           'Push notifications via Firebase Cloud Messaging; users can turn notifications off in Android settings.',
           'Uploaded media stored in Cloudflare R2 and delivered through Cloudflare Workers.',
-          'Privacy policy and account deletion published at rythamo.qzz.io/privacy/newsgram/.',
+          'Privacy policy and account deletion published at rythamo.com/privacy/newsgram/.',
         ],
       },
       {
@@ -206,7 +206,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       },
       {
         label: 'NewsGram privacy policy',
-        href: 'https://rythamo.qzz.io/privacy/newsgram/',
+        href: 'https://rythamo.com/privacy/newsgram/',
         note: 'Data collected, purposes, retention and account deletion.',
       },
       {
@@ -259,7 +259,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         note: 'Data practices and the account-deletion process.',
       },
     ],
-    aboutId: 'https://rythamo.qzz.io/#newsgram',
+    aboutId: 'https://rythamo.com/#newsgram',
   },
 ];
 

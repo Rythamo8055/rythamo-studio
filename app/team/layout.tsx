@@ -11,12 +11,12 @@ export const metadata: Metadata = {
     title: "Studio Team | Rythamo Studio",
     description:
       "Meet Vishnu Vardhan M (Rythamo) and the Rythamo Studio engineering bench building mobile apps, websites, and M3 Expressive product systems.",
-    url: "https://rythamo.qzz.io/team/",
+    url: "https://rythamo.com/team/",
     siteName: "Rythamo Studio",
     type: "website",
     images: [
       {
-        url: "https://rythamo.qzz.io/og-image.png",
+        url: "https://rythamo.com/og-image.png",
         width: 1200,
         height: 630,
         alt: "Rythamo Studio — Studio Team",
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     title: "Studio Team | Rythamo Studio",
     description:
       "Meet Vishnu Vardhan M (Rythamo) and the Rythamo Studio engineering bench.",
-    images: ["https://rythamo.qzz.io/og-image.png"],
+    images: ["https://rythamo.com/og-image.png"],
   },
 };
 

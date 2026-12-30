@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: GuidePageProps): Promise<Meta
   const guide = getGuide(slug);
   if (!guide) return {};
 
-  const url = `https://rythamo.qzz.io/guides/${guide.slug}/`;
+  const url = `https://rythamo.com/guides/${guide.slug}/`;
   return {
     title: guide.title,
     description: guide.description,
@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: GuidePageProps): Promise<Meta
       modifiedTime: guide.dateModified,
       images: [
         {
-          url: 'https://rythamo.qzz.io/og-image.png',
+          url: 'https://rythamo.com/og-image.png',
           width: 1200,
           height: 630,
           alt: 'Rythamo Studio — Software & App Engineering',
@@ -45,7 +45,7 @@ export async function generateMetadata({ params }: GuidePageProps): Promise<Meta
       card: 'summary_large_image',
       title: `${guide.title} | Rythamo Studio`,
       description: guide.description,
-      images: ['https://rythamo.qzz.io/og-image.png'],
+      images: ['https://rythamo.com/og-image.png'],
     },
   };
 }

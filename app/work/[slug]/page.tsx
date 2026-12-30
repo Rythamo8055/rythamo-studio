@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: CaseStudyPageProps): Promise<
   const study = getCaseStudy(slug);
   if (!study) return {};
 
-  const url = `https://rythamo.qzz.io/work/${study.slug}/`;
+  const url = `https://rythamo.com/work/${study.slug}/`;
   return {
     title: study.title,
     description: study.description,
@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: CaseStudyPageProps): Promise<
       type: 'article',
       images: [
         {
-          url: 'https://rythamo.qzz.io/og-image.png',
+          url: 'https://rythamo.com/og-image.png',
           width: 1200,
           height: 630,
           alt: 'Rythamo Studio — Software & App Engineering',
@@ -43,7 +43,7 @@ export async function generateMetadata({ params }: CaseStudyPageProps): Promise<
       card: 'summary_large_image',
       title: `${study.title} | Rythamo Studio`,
       description: study.description,
-      images: ['https://rythamo.qzz.io/og-image.png'],
+      images: ['https://rythamo.com/og-image.png'],
     },
   };
 }

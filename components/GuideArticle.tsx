@@ -7,7 +7,7 @@ import ProseSections from '@/components/ProseSections';
 import type { Guide } from '@/lib/guides';
 
 export default function GuideArticle({ guide }: { guide: Guide }) {
-  const pageUrl = `https://rythamo.qzz.io/guides/${guide.slug}/`;
+  const pageUrl = `https://rythamo.com/guides/${guide.slug}/`;
   const breadcrumbs = [
     { label: 'Home', href: '/' },
     { label: 'Guides', href: '/guides/' },
@@ -25,21 +25,21 @@ export default function GuideArticle({ guide }: { guide: Guide }) {
       inLanguage: 'en-IN',
       author: {
         '@type': 'Person',
-        '@id': 'https://rythamo.qzz.io/#person',
+        '@id': 'https://rythamo.com/#person',
         name: 'Vishnu Vardhan M',
-        url: 'https://rythamo.qzz.io/team/',
+        url: 'https://rythamo.com/team/',
       },
       publisher: {
         '@type': 'Organization',
-        '@id': 'https://rythamo.qzz.io/#studio',
+        '@id': 'https://rythamo.com/#studio',
         name: 'Rythamo Studio',
         logo: {
           '@type': 'ImageObject',
-          url: 'https://rythamo.qzz.io/icon-512.png',
+          url: 'https://rythamo.com/icon-512.png',
         },
       },
       mainEntityOfPage: { '@type': 'WebPage', '@id': pageUrl },
-      isPartOf: { '@id': 'https://rythamo.qzz.io/#website' },
+      isPartOf: { '@id': 'https://rythamo.com/#website' },
     },
     {
       '@type': 'BreadcrumbList',
@@ -49,13 +49,13 @@ export default function GuideArticle({ guide }: { guide: Guide }) {
           '@type': 'ListItem',
           position: 1,
           name: 'Home',
-          item: 'https://rythamo.qzz.io/',
+          item: 'https://rythamo.com/',
         },
         {
           '@type': 'ListItem',
           position: 2,
           name: 'Guides',
-          item: 'https://rythamo.qzz.io/guides/',
+          item: 'https://rythamo.com/guides/',
         },
         {
           '@type': 'ListItem',

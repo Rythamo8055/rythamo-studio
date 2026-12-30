@@ -14,12 +14,12 @@ export const metadata: Metadata = {
     title: 'Guides & Case Studies | Rythamo Studio',
     description:
       'Answer-first guides on app cost, Play Store launches, Flutter vs Kotlin and Next.js websites, plus case studies of apps live on Google Play.',
-    url: 'https://rythamo.qzz.io/guides/',
+    url: 'https://rythamo.com/guides/',
     siteName: 'Rythamo Studio',
     type: 'website',
     images: [
       {
-        url: 'https://rythamo.qzz.io/og-image.png',
+        url: 'https://rythamo.com/og-image.png',
         width: 1200,
         height: 630,
         alt: 'Rythamo Studio — Guides & Case Studies',
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     title: 'Guides & Case Studies | Rythamo Studio',
     description:
       'Answer-first guides on app cost, Play Store launches, Flutter vs Kotlin and Next.js websites.',
-    images: ['https://rythamo.qzz.io/og-image.png'],
+    images: ['https://rythamo.com/og-image.png'],
   },
 };
 
@@ -73,10 +73,10 @@ const CORE_PAGES = [
 ];
 
 export default function GuidesHubPage() {
-  const guideUrl = 'https://rythamo.qzz.io/guides/';
+  const guideUrl = 'https://rythamo.com/guides/';
   const caseStudies = CASE_STUDIES.map((item) => ({
     '@type': 'ListItem',
-    url: `https://rythamo.qzz.io${item.href}`,
+    url: `https://rythamo.com${item.href}`,
     name: item.label,
   }));
 
@@ -90,8 +90,8 @@ export default function GuidesHubPage() {
         name: 'Guides & Case Studies | Rythamo Studio',
         description:
           'Answer-first guides on app cost, Play Store launches, Flutter vs Kotlin and Next.js websites, plus shipped app case studies.',
-        isPartOf: { '@id': 'https://rythamo.qzz.io/#website' },
-        about: { '@id': 'https://rythamo.qzz.io/#studio' },
+        isPartOf: { '@id': 'https://rythamo.com/#website' },
+        about: { '@id': 'https://rythamo.com/#studio' },
         mainEntity: { '@id': `${guideUrl}#items` },
       },
       {
@@ -101,7 +101,7 @@ export default function GuidesHubPage() {
         itemListElement: [
           ...GUIDES.map((guide) => ({
             '@type': 'ListItem',
-            url: `https://rythamo.qzz.io/guides/${guide.slug}/`,
+            url: `https://rythamo.com/guides/${guide.slug}/`,
             name: guide.title,
           })),
           ...caseStudies,
@@ -111,7 +111,7 @@ export default function GuidesHubPage() {
         '@type': 'BreadcrumbList',
         '@id': `${guideUrl}#breadcrumb`,
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://rythamo.qzz.io/' },
+          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://rythamo.com/' },
           { '@type': 'ListItem', position: 2, name: 'Guides', item: guideUrl },
         ],
       },

@@ -6,23 +6,23 @@ Rythamo (Vishnu Vardhan M) is an AI systems and fullstack engineer who builds ev
 
 ## Canonical Pages
 
-- [Home](https://rythamo.qzz.io/): Rythamo Studio overview, services, capabilities, and selected work
-- [Studio Team](https://rythamo.qzz.io/team/): Meet Vishnu Vardhan M (Rythamo) and the engineering bench
-- [Services, Plans & Pricing](https://rythamo.qzz.io/services/): Three standard plans, starting anchors, add-ons and software engineering services
-- [Custom Mobile Apps](https://rythamo.qzz.io/services/mobile-apps/): Pillar page for Flutter/Kotlin app builds, scope, launch and Play listing pack
-- [Next.js Web Platforms](https://rythamo.qzz.io/services/web-platforms/): Pillar page for custom Next.js websites, speed, SEO and AI-search basics
-- [Rhythm Care](https://rythamo.qzz.io/services/rhythm-care/): Monthly care for live sites and apps — scope, capacity, anchors and cancellation
-- [Guides & Case Studies](https://rythamo.qzz.io/guides/): Cited guides on app cost, Play launches, Flutter vs Kotlin and Next.js websites
-- [Press & Media Kit](https://rythamo.qzz.io/press/): Boilerplate, founder bio, app facts, brand assets, press notes and media contact
-- [Work](https://rythamo.qzz.io/work/): Selected apps and platforms
-- [Rythamo Day case study](https://rythamo.qzz.io/work/rythamo-day/): Local-first Flutter journal live on Google Play
-- [NewsGram case study](https://rythamo.qzz.io/work/newsgram/): Community news app live on Google Play
-- [Facts](https://rythamo.qzz.io/facts/): Plain entity record — studio, founder, offers, apps and contact as subject–predicate–object facts
-- [Privacy](https://rythamo.qzz.io/privacy/): Privacy overview for the website and apps
-- [Rythamo Day Privacy Policy](https://rythamo.qzz.io/privacy/rythamo-day/): Local-first journal privacy policy
-- [NewsGram Privacy Policy](https://rythamo.qzz.io/privacy/newsgram/): Community news app privacy policy, including account deletion
-- [Terms of Service](https://rythamo.qzz.io/terms/): Terms for the website and apps
-- [Sitemap](https://rythamo.qzz.io/sitemap.xml): XML sitemap for search crawlers
+- [Home](https://rythamo.com/): Rythamo Studio overview, services, capabilities, and selected work
+- [Studio Team](https://rythamo.com/team/): Meet Vishnu Vardhan M (Rythamo) and the engineering bench
+- [Services, Plans & Pricing](https://rythamo.com/services/): Three standard plans, starting anchors, add-ons and software engineering services
+- [Custom Mobile Apps](https://rythamo.com/services/mobile-apps/): Pillar page for Flutter/Kotlin app builds, scope, launch and Play listing pack
+- [Next.js Web Platforms](https://rythamo.com/services/web-platforms/): Pillar page for custom Next.js websites, speed, SEO and AI-search basics
+- [Rhythm Care](https://rythamo.com/services/rhythm-care/): Monthly care for live sites and apps — scope, capacity, anchors and cancellation
+- [Guides & Case Studies](https://rythamo.com/guides/): Cited guides on app cost, Play launches, Flutter vs Kotlin and Next.js websites
+- [Press & Media Kit](https://rythamo.com/press/): Boilerplate, founder bio, app facts, brand assets, press notes and media contact
+- [Work](https://rythamo.com/work/): Selected apps and platforms
+- [Rythamo Day case study](https://rythamo.com/work/rythamo-day/): Local-first Flutter journal live on Google Play
+- [NewsGram case study](https://rythamo.com/work/newsgram/): Community news app live on Google Play
+- [Facts](https://rythamo.com/facts/): Plain entity record — studio, founder, offers, apps and contact as subject–predicate–object facts
+- [Privacy](https://rythamo.com/privacy/): Privacy overview for the website and apps
+- [Rythamo Day Privacy Policy](https://rythamo.com/privacy/rythamo-day/): Local-first journal privacy policy
+- [NewsGram Privacy Policy](https://rythamo.com/privacy/newsgram/): Community news app privacy policy, including account deletion
+- [Terms of Service](https://rythamo.com/terms/): Terms for the website and apps
+- [Sitemap](https://rythamo.com/sitemap.xml): XML sitemap for search crawlers
 
 ## Services & Capabilities
 
@@ -42,31 +42,31 @@ Rythamo (Vishnu Vardhan M) is an AI systems and fullstack engineer who builds ev
 
 ## Guides & Case Studies
 
-- [How much does a custom app cost in India?](https://rythamo.qzz.io/guides/custom-app-cost-india/): Custom Build starts from ₹2,00,000 ($6,000) for one platform, one core workflow, backend, one core integration, QA, launch and 30 days support. Rhythm Audit ₹25,000 ($750), credited to the build if you proceed. Final fixed price in the Blueprint.
-- [Google Play launch checklist](https://rythamo.qzz.io/guides/play-store-launch-checklist/): Developer account, target API level, privacy policy, Data safety, content rating, listing assets, testing and review — with links to official Google Play and Android documentation.
-- [Flutter vs Kotlin for a small business app](https://rythamo.qzz.io/guides/flutter-vs-kotlin-for-small-business-apps/): Kotlin for Android-only with direct platform access; Flutter for one codebase and a future iOS option. Custom Build covers one platform; iOS or a second platform is a quoted add-on.
-- [Next.js website cost and timeline](https://rythamo.qzz.io/guides/nextjs-website-cost-and-timeline/): Website Launch starts from ₹1,00,000 ($2,500), typical shape 1–3 weeks, custom Next.js or overhaul, home + up to 4 pages, Core Web Vitals pass, SEO and AI-search basics, deployment and 30 days support.
+- [How much does a custom app cost in India?](https://rythamo.com/guides/custom-app-cost-india/): Custom Build starts from ₹2,00,000 ($6,000) for one platform, one core workflow, backend, one core integration, QA, launch and 30 days support. Rhythm Audit ₹25,000 ($750), credited to the build if you proceed. Final fixed price in the Blueprint.
+- [Google Play launch checklist](https://rythamo.com/guides/play-store-launch-checklist/): Developer account, target API level, privacy policy, Data safety, content rating, listing assets, testing and review — with links to official Google Play and Android documentation.
+- [Flutter vs Kotlin for a small business app](https://rythamo.com/guides/flutter-vs-kotlin-for-small-business-apps/): Kotlin for Android-only with direct platform access; Flutter for one codebase and a future iOS option. Custom Build covers one platform; iOS or a second platform is a quoted add-on.
+- [Next.js website cost and timeline](https://rythamo.com/guides/nextjs-website-cost-and-timeline/): Website Launch starts from ₹1,00,000 ($2,500), typical shape 1–3 weeks, custom Next.js or overhaul, home + up to 4 pages, Core Web Vitals pass, SEO and AI-search basics, deployment and 30 days support.
 
 ## Selected Projects
 
-- [Rythamo Day case study](https://rythamo.qzz.io/work/rythamo-day/): Local-first Flutter personal wellness journal published on Google Play by Rythamo Studio
-- [NewsGram · Ramannapalli case study](https://rythamo.qzz.io/work/newsgram/): Community news app for Ramannapalli, live on Google Play
+- [Rythamo Day case study](https://rythamo.com/work/rythamo-day/): Local-first Flutter personal wellness journal published on Google Play by Rythamo Studio
+- [NewsGram · Ramannapalli case study](https://rythamo.com/work/newsgram/): Community news app for Ramannapalli, live on Google Play
 - [Rythamo Day on GitHub](https://github.com/Rythamo8055/rythamo-day): Source repository for the Flutter local-first journal
 - [1MB Arcade](https://github.com/Rythamo8055/1mb-arcade): 100 complete arcade games in a sub-1MB C + raylib binary
 - [Ryth Browser](https://github.com/Rythamo8055/ryth-browser): Minimal Linux browser shell in C/GTK3 on WebKitGTK (sub-100KB)
 - [BreachKit](https://github.com/Rythamo8055/breachkit-redteam-lab): OWASP LLM Top 10 attack & eval-gated defense lab
-- [ShipGraph](https://shipgraph.rythamo.qzz.io): Delivery graph explorer in Next.js and Neo4j
+- [ShipGraph](https://shipgraph.rythamo.com): Delivery graph explorer in Next.js and Neo4j
 
 ## Official Profiles & Press
 
 - [GitHub](https://github.com/Rythamo8055)
 - [LinkedIn](https://linkedin.com/in/vishnu-vardhan8055)
 - [Peerlist](https://peerlist.io/rythamo)
-- [Press & Media Kit](https://rythamo.qzz.io/press/): Boilerplate, founder bio, app facts, logos, screenshots and press notes
+- [Press & Media Kit](https://rythamo.com/press/): Boilerplate, founder bio, app facts, logos, screenshots and press notes
 - [Contact Email](mailto:rythamolinux@gmail.com)
 
 ## Entity Disambiguation
 
-- "Rythamo" refers to Vishnu Vardhan M and Rythamo Studio (`https://rythamo.qzz.io`).
+- "Rythamo" refers to Vishnu Vardhan M and Rythamo Studio (`https://rythamo.com`).
 - "Rythamo Day" is a wellness app created by Rythamo (Vishnu Vardhan M), not the studio itself.
 - Rythamo Studio is not affiliated with unrelated products spelled "Rythmo".

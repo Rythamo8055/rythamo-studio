@@ -23,7 +23,7 @@ export default function TermsPage() {
       </p>
       <p>
         They apply to the website at{" "}
-        <a href="https://rythamo.qzz.io/">rythamo.qzz.io</a>, the Android apps we publish — including <strong>Rythamo Day</strong> and{" "}
+        <a href="https://rythamo.com/">rythamo.com</a>, the Android apps we publish — including <strong>Rythamo Day</strong> and{" "}
         <strong>NewsGram · Ramannapalli</strong> — and any related features, content, or services that link to these Terms (together, the “Services”).
       </p>
       <p>
@@ -156,7 +156,7 @@ export default function TermsPage() {
       <p>
         Questions about these Terms or the Services? Email{" "}
         <a href="mailto:rythamolinux@gmail.com">rythamolinux@gmail.com</a> or visit{" "}
-        <a href="https://rythamo.qzz.io/">rythamo.qzz.io</a>.
+        <a href="https://rythamo.com/">rythamo.com</a>.
       </p>
     </LegalPage>
   );
