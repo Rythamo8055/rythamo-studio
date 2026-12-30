@@ -150,6 +150,15 @@ export default function PressPage() {
 
       <div className="mt-8 flex flex-wrap gap-3">
         <a
+          href="/rythamo-studio-capability-deck.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="m3-btn-primary inline-flex min-h-[46px] items-center gap-2 bg-[#2329A8] px-5 text-sm font-extrabold text-[#F2E7E1] hover:bg-[#FF9B29] hover:text-[#161968]"
+        >
+          <Download className="h-4 w-4" aria-hidden="true" />
+          <span>Capability deck (.pdf)</span>
+        </a>
+        <a
           href="/press/rythamo-studio-press-assets.zip"
           download
           className="m3-btn-primary inline-flex min-h-[46px] items-center gap-2 bg-[#FF9B29] px-5 text-sm font-extrabold text-[#161968] hover:bg-[#FFFFFF]"

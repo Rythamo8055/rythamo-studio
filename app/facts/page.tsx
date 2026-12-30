@@ -321,6 +321,12 @@ export default function FactsPage() {
               </div>
               <div className="mt-4 flex flex-col gap-3 text-sm font-semibold">
                 <a
+                  href="/rythamo-studio-capability-deck.pdf"
+                  className="text-[#2329A8]/85 underline decoration-[#FF9B29] decoration-2 underline-offset-4"
+                >
+                  Capability deck (.pdf)
+                </a>
+                <a
                   href="/llms.txt"
                   className="text-[#2329A8]/85 underline decoration-[#FF9B29] decoration-2 underline-offset-4"
                 >
